@@ -5,19 +5,20 @@ Portable Zero-Dependency Verifier for Foundation-0/bayt-al-hikma.
 Supports two explicitly distinguished modes:
 
 1. Offline mode (default):
-   - Verifies exact SHA-256 parity on all 47/47 pinned repository files
+   - Verifies exact SHA-256 parity on all 60/60 pinned repository files
      (fetch_corpora.py, PREREGISTERED_HYPOTHESES.md, test_verify_all_standalone.py,
-     and all 44 study files).
+     and all 57 study files, plus all 42 seminar package files via SEMINAR_MANIFEST.json).
    - Verifies fetch_corpora.py --manifest-json parses strictly zero-float
      (9 pinned primary corpora) and matches its pinned digest.
    - Recomputes every mathematical claim in polymath-lineage/,
      veins-and-branches/, heritage-corpus-atlas/, heritage-exact-operators/,
-     and raw-arabic-scientific-mesh/ from scratch under isolated `-I -B -W error`
-     and confirms byte-identical parity with their committed JSON certificates.
+     raw-arabic-scientific-mesh/, and socratic-operator-seminar/ from scratch
+     under isolated `-I -B -W error` and confirms byte-identical parity with
+     their committed JSON certificates.
    - Runs arabic-continuum/ and arabic-lexicon/ in `--standalone` mode
      (pinned-fixture invariant replay; reads NO corpus file;
      `arabic_live_corpora_recounted: false`).
-   - Runs all 7 assertion-free R5 + known-answer test suites under
+   - Runs all 8 assertion-free R5 + known-answer test suites under
      `-I -O -B -W error`.
 
 2. Live corpus recount mode (`--live` or `--corpus-dir <path>`):
@@ -56,7 +57,7 @@ ROOT_FILES_EXPECTED_SHA256: dict[str, str] = {
         "606353db2207ea75ad20d7b5f5b1f608242f617cae81ce8d434c5172d59677e0"
     ),
     "test_verify_all_standalone.py": (
-        "d7a0aaa214443ef990954af0b1d0f0fa09cc28b8d6c79292e461ed2b8b9d0637"
+        "5f6d32019856b2e663997118b036caee1e123b5936b1db73a89f9adf4045476a"
     ),
 }
 
@@ -311,6 +312,61 @@ STUDY_SPECS: tuple[dict[str, Any], ...] = (
             ),
             "verify_s92_raw_arabic_mesh.py": (
                 "f5d736ecf50e36eda4fcd71cf528cf804650d0de9bd7d0e82da4df3b8c588965"
+            ),
+        },
+    },
+    {
+        "audit_id": "SOCRATIC-SEMINAR",
+        "study_dir": "socratic-operator-seminar",
+        "cert_script": "verify_all_seminar.py",
+        "cert_args": ["--json"],
+        "test_script": "tests/test_verify_all_seminar_r5.py",
+        "committed_certificate_file": "certificates/seminar_unified_certificate.json",
+        "recomputes_from_scratch_offline": True,
+        "supports_live_corpus_recount": False,
+        "expected_standalone_stdout_sha256": (
+            "c7b1484b500cb10d918593097ab7a034f65be892f359ee6c8ccfad0db4447efc"
+        ),
+        "expected_live_stdout_sha256": None,
+        "expected_file_sha256": {
+            "README.md": (
+                "87c9d922a577fe8ca7e0dedfebe549fd95f4170ce797b68196298da361ba3f2a"
+            ),
+            "SEMINAR_MANIFEST.json": (
+                "f1862e224bd3c47c2c7727dd7a8e9c77e2a5a18c9eee4055927878b9025c5b45"
+            ),
+            "certificates/ablation_scorecard_certificate.json": (
+                "436ec03628a6f7ba00286c1297f4a39f36037735ca0fca0f81f16164a5f8f288"
+            ),
+            "certificates/pilot1_theorems_certificate.json": (
+                "bf1a1b7f18fdc57ea58ad1a95eae80a2e10a6035447fd38ebed7ad31a544e8d2"
+            ),
+            "certificates/seminar_harness_certificate.json": (
+                "552467381026f06c74ebb804c3fdeeee0d97cb12e615734841e454326412fa27"
+            ),
+            "certificates/seminar_unified_certificate.json": (
+                "c7b1484b500cb10d918593097ab7a034f65be892f359ee6c8ccfad0db4447efc"
+            ),
+            "lean_pilot1_theorems/s150_lean_theorems_certificate.json": (
+                "72f6d6733a454879dbb83507a0b7571992d8e227721b77dc9acd9fe11ee92fcf"
+            ),
+            "lean_pilot1_theorems/verify_s150_lean_theorems.py": (
+                "633c063f82e72a83bf3703219c427886401cd68b9b68f2c762f19797d91faf4e"
+            ),
+            "socratic_operator_seminar.py": (
+                "e4f39de6d9fbb1a16265e8622e2ccf988f96654973a9c0930ab29437185eb196"
+            ),
+            "tests/test_verify_all_seminar_r5.py": (
+                "d285b3455f01bc6228ad12624fde3669af31c573b1be04eecd203d6547e92f11"
+            ),
+            "verify_ablation_scorecard.py": (
+                "688106cdc2476e3f937eb34ff5c0995053692a3aebbd7012d14ab84cc242b237"
+            ),
+            "verify_all_seminar.py": (
+                "a164c59acbf33efe87b6e6cf8c3206b3a6373d621aecd9388b0cb081f0cc8519"
+            ),
+            "verify_pilot1_theorems.py": (
+                "d927eff59ce74b8f4b31b994354b3cb40807caec226e5b2a349a7667bc77fc85"
             ),
         },
     },
@@ -868,9 +924,9 @@ def main(argv: list[str] | None = None) -> int:
         if not use_live:
             print(
                 "NOTE: Offline mode recomputes polymath-lineage, veins-and-branches, "
-                "heritage-corpus-atlas, heritage-exact-operators & raw-arabic-scientific-mesh "
-                "from scratch, and replays pinned fixtures (reading NO corpus text) for "
-                "arabic-continuum & arabic-lexicon."
+                "heritage-corpus-atlas, heritage-exact-operators, raw-arabic-scientific-mesh & "
+                "socratic-operator-seminar from scratch, and replays pinned fixtures (reading NO "
+                "corpus text) for arabic-continuum & arabic-lexicon."
             )
             print(
                 "      Run `python3 fetch_corpora.py --dest ./corpora && "

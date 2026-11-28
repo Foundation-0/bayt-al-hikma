@@ -650,6 +650,7 @@ def test_mocked_subprocess_guards_full_coverage() -> None:
             r = vas.verify_study(base_spec, tmp_root, True, corpus_dir)
             _check(any("LIVE_SHA256_MISMATCH" in e for e in r["errors"]), "M041 missed")
             _check(any("LIVE_STDOUT_MISMATCH_VS_COMMITTED_CERTIFICATE" in e for e in r["errors"]), "M042 missed")
+            _check(r["live_corpus_recounted"] is False, "live_corpus_recounted must stay False when SHA/diff fails")
             _check(r["live_corpus_recounted"] is False, "live_sha mismatch must keep live_corpus_recounted False")
 
             # M042 isolated (expected_live_stdout_sha256 matches alt_lv, committed differs)
@@ -855,6 +856,8 @@ def test_live_root_files_pass() -> None:
     _check(root_res["passed"] is True and root_res["errors"] == [], f"root files failed: {root_res}")
     _check(root_res["root_files_verified"] == len(vas.ROOT_FILES_EXPECTED_SHA256), "root file count mismatch")
     _check(root_res["fetch_manifest_count"] == vas.EXPECTED_FETCH_MANIFEST_COUNT, "manifest count mismatch")
+    _check(len(vas.STUDY_SPECS) == 8, "STUDY_SPECS length must equal 8")
+    _check(any(s["audit_id"] == "SOCRATIC-SEMINAR" for s in vas.STUDY_SPECS), "SOCRATIC-SEMINAR missing from STUDY_SPECS")
 
 
 def main() -> int:
