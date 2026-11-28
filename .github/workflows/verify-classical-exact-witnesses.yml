@@ -1,0 +1,43 @@
+name: verify-classical-exact-witnesses
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-classical-witnesses:
+    name: Classical pure-Q witnesses & R5 suite (3 isolated modes)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Run R5 test suite & verifier in 3 isolated modes
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          STUDY="studies/exact-classical-harmonic-optical-contraction-witnesses"
+          python3 -I -B "${STUDY}/test_classical_witnesses_r5.py"
+          python3 -I -O -B "${STUDY}/test_classical_witnesses_r5.py"
+          python3 -I -B -W error "${STUDY}/test_classical_witnesses_r5.py"
+          python3 -I -B "${STUDY}/verify_classical_witnesses.py" --standalone > /tmp/cw-mode1.json
+          python3 -I -O -B "${STUDY}/verify_classical_witnesses.py" --standalone > /tmp/cw-mode2.json
+          python3 -I -B -W error "${STUDY}/verify_classical_witnesses.py" --standalone > /tmp/cw-mode3.json
+          sha256sum /tmp/cw-mode1.json /tmp/cw-mode2.json /tmp/cw-mode3.json
+          test "$(sha256sum < /tmp/cw-mode1.json)" = "$(sha256sum < /tmp/cw-mode2.json)"
+          test "$(sha256sum < /tmp/cw-mode1.json)" = "$(sha256sum < /tmp/cw-mode3.json)"
+          cmp -s /tmp/cw-mode1.json "${STUDY}/classical_witnesses_certificate.json"
+          python3 -I -B "${STUDY}/verify_classical_witnesses.py" --check "${STUDY}/classical_witnesses_certificate.json"
