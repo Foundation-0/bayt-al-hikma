@@ -7,13 +7,13 @@
       "zero_axiom_theorems": 4
     },
     "lean_files": 6,
-    "lean_loc": 1867,
+    "lean_loc": 1869,
     "lean_toolchain": "leanprover/lean4:v4.36.0",
     "live_lean_verified": true,
     "public_theorems_audited": 36
   },
   "module": "S150Pilot1Theorems",
-  "payload_sha256": "2fc4a0dee5f26ba448edc560e66e4c72af5eb45c3bd6076f80f0f847b76d4166",
+  "payload_sha256": "9037b8649168912adce84607a1b25fe7d5e5e8fef6e9d855faa96dd5a668acc2",
   "pure_q_ast": {
     "pure_q_ast_clean": true
   },
@@ -23,7 +23,7 @@
     "S150Pilot1Theorems.lean": "6d8d175ad44299e8400fd707055cfa697e7bdce5acc50093232d5975d882a23b",
     "S150Pilot1Theorems/IntPoly.lean": "1c7288f534a6f5ca1ba1f239ea4069874abdc7bb6bc226e03db048dd04b70990",
     "S150Pilot1Theorems/Topic1FrickeCayley.lean": "85e17836d193de5433e3c19c947f835c9eff4e42bc2130c7598031fbde0369f2",
-    "S150Pilot1Theorems/Topic2ValveKhipu.lean": "7d2564ce4818a1fa5bc6cd8e541765de58ebac73b9590abbe9bd68aa437e0e9f",
+    "S150Pilot1Theorems/Topic2ValveKhipu.lean": "e5529de32f3b294cf4d4d2f4a1664e693cc98cf1be9acae8e2dbbfb856adc8a4",
     "S150Pilot1Theorems/Topic3SchurWittFold.lean": "cf75141c91bfe3441be42ee75c760d0d4e9cbaaabb231cce6f4e18d3fea4fd4b",
     "lake-manifest.json": "060b1ee29aa380784fd30db5f7e135b36e0173313e67967b332648d96517a2d3",
     "lakefile.toml": "4b9887a166c78e4a7127820f73090cfabc2ca0923b44b071b913bfc3ca405153",

@@ -1,0 +1,8 @@
+name = "f0_bayt_c1_unify"
+defaultTargets = ["F0BaytC1Unify", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "F0BaytC1Unify"
+
+[[lean_lib]]
+name = "VerifyAxioms"

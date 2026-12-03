@@ -42,15 +42,15 @@
       "pillar": "lean_pilot1_theorems",
       "rc": 0,
       "stderr": "",
-      "stdout": "{\n  \"lean_live_replayed\": false,\n  \"module\": \"S150Pilot1Theorems\",\n  \"payload_sha256\": \"2fc4a0dee5f26ba448edc560e66e4c72af5eb45c3bd6076f80f0f847b76d4166\",\n  \"public_theorems_verified\": 36,\n  \"status\": \"PASS\",\n  \"verification_mode\": \"offline_static_and_pure_q\"\n}"
+      "stdout": "{\n  \"lean_live_replayed\": false,\n  \"module\": \"S150Pilot1Theorems\",\n  \"payload_sha256\": \"9037b8649168912adce84607a1b25fe7d5e5e8fef6e9d855faa96dd5a668acc2\",\n  \"public_theorems_verified\": 36,\n  \"status\": \"PASS\",\n  \"verification_mode\": \"offline_static_and_pure_q\"\n}"
     }
   ],
   "live_lean": false,
-  "manifest_file_sha256": "f1862e224bd3c47c2c7727dd7a8e9c77e2a5a18c9eee4055927878b9025c5b45",
+  "manifest_file_sha256": "30baa6043ee9e780180a5d175a170a9daeb991816d1e18908c03f081ee4a9698",
   "manifest_files_verified": 42,
   "pillar_files_verified": 8,
   "pillars_passed": 4,
   "pillars_total": 4,
   "schema": "bayt-al-hikma.socratic_seminar_unified_verification.v1",
-  "summary_sha256": "9e7d08c5c66d18aa4bc62175861a08c7754e6fbf9c56ada61ca08b6e7a6b8a9d"
+  "summary_sha256": "2b4c3768ea96be2471ff2aedb218a0700a7939e53d183812759058ec34296869"
 }

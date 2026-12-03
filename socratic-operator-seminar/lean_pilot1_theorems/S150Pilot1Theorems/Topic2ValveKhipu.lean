@@ -129,14 +129,16 @@ private theorem first_flip_zero_potential {lo hi : Int} (_hband : lo < hi)
         split <;> omega
       · simp [hx_lo] at hflip
 
-private theorem totalVariation_nonneg : ∀ xs : List Int, 0 ≤ totalVariation xs
-  | [] => by simp [totalVariation]
-  | [_] => by simp [totalVariation]
-  | x :: y :: rest => by
-    have habs : 0 ≤ intAbs (y - x) := by unfold intAbs; split <;> omega
-    have ih := totalVariation_nonneg (y :: rest)
-    simp only [totalVariation]
-    omega
+private theorem totalVariation_nonneg (xs : List Int) : 0 ≤ totalVariation xs := by
+  induction xs with
+  | nil => change (0 : Int) ≤ 0; omega
+  | cons x rest ih =>
+    cases rest with
+    | nil => change (0 : Int) ≤ 0; omega
+    | cons y ys =>
+      have habs : 0 ≤ intAbs (y - x) := by unfold intAbs; split <;> omega
+      change 0 ≤ intAbs (y - x) + totalVariation (y :: ys)
+      omega
 
 /-- **Universal Bounded-Chatter Total-Variation Theorem (`(F - 1) * (hi - lo) ≤ TV`)**:
     For every deadband `lo < hi`, initial state `init`, and stream `xs : List Int`,

@@ -32,7 +32,7 @@ MAX_FILE_BYTES = 16 * 1024 * 1024
 MAX_JSON_DEPTH = 32
 MAX_JSON_INT_DIGITS = 1024
 
-PINNED_MANIFEST_SHA256 = "f1862e224bd3c47c2c7727dd7a8e9c77e2a5a18c9eee4055927878b9025c5b45"
+PINNED_MANIFEST_SHA256 = "30baa6043ee9e780180a5d175a170a9daeb991816d1e18908c03f081ee4a9698"
 
 PINNED_PILLAR_FILES: Dict[str, str] = {
     "socratic_operator_seminar.py": "e4f39de6d9fbb1a16265e8622e2ccf988f96654973a9c0930ab29437185eb196",
@@ -42,7 +42,7 @@ PINNED_PILLAR_FILES: Dict[str, str] = {
     "certificates/seminar_harness_certificate.json": "552467381026f06c74ebb804c3fdeeee0d97cb12e615734841e454326412fa27",
     "certificates/pilot1_theorems_certificate.json": "bf1a1b7f18fdc57ea58ad1a95eae80a2e10a6035447fd38ebed7ad31a544e8d2",
     "certificates/ablation_scorecard_certificate.json": "436ec03628a6f7ba00286c1297f4a39f36037735ca0fca0f81f16164a5f8f288",
-    "lean_pilot1_theorems/s150_lean_theorems_certificate.json": "72f6d6733a454879dbb83507a0b7571992d8e227721b77dc9acd9fe11ee92fcf",
+    "lean_pilot1_theorems/s150_lean_theorems_certificate.json": "0548ba0c543a511041c84ad7c786da0dcbc51814bba5654e84ebaac5ce56ead8",
 }
 
 

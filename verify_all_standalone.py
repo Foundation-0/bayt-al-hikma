@@ -5,9 +5,9 @@ Portable Zero-Dependency Verifier for Foundation-0/bayt-al-hikma.
 Supports two explicitly distinguished modes:
 
 1. Offline mode (default):
-   - Verifies exact SHA-256 parity on all 60/60 pinned repository files
+   - Verifies exact SHA-256 parity on all 63/63 pinned repository files
      (fetch_corpora.py, PREREGISTERED_HYPOTHESES.md, test_verify_all_standalone.py,
-     and all 57 study files, plus all 42 seminar package files via SEMINAR_MANIFEST.json).
+     and all 60 study files, plus all 42 seminar package files via SEMINAR_MANIFEST.json).
    - Verifies fetch_corpora.py --manifest-json parses strictly zero-float
      (9 pinned primary corpora) and matches its pinned digest.
    - Recomputes every mathematical claim in polymath-lineage/,
@@ -209,6 +209,9 @@ STUDY_SPECS: tuple[dict[str, Any], ...] = (
             "REPORT.md": (
                 "9b6c4b56e687b4c6d5f052b683d46e61a9444ec54848719c23fc30c2dc4dccf8"
             ),
+            "VerifyAxioms.lean": (
+                "ce746bfd47333d17d3ef71b421ea3e37f07200ae0c4eba1a0658078caca26588"
+            ),
             "lakefile.toml": (
                 "40cebcde95ef89e4034c818723423eaed660e6a957930e608b8586315343891b"
             ),
@@ -248,6 +251,9 @@ STUDY_SPECS: tuple[dict[str, Any], ...] = (
             ),
             "REPORT.md": (
                 "4ab46f8315774158a343d37ee613689cb6bb2c400585d1d2e6bc8b2bd46c2fca"
+            ),
+            "VerifyAxioms.lean": (
+                "26d70a87465b5644aaab49840000d8feac7b16c51d1bfd3a541c16e85e0a8f16"
             ),
             "lakefile.toml": (
                 "70df68cd815c757ccb7461560b9765c2f206313449a0cbe3759ab5a42501dac9"
@@ -289,6 +295,9 @@ STUDY_SPECS: tuple[dict[str, Any], ...] = (
             "RawArabicHigherOrderMesh.lean": (
                 "5218f72990f82c8aedd948daeac0bd105349dcc41848a455c824933a71235486"
             ),
+            "VerifyAxioms.lean": (
+                "e41a4775595ffa9a581a99da804a244c9904abe2498ba6a1460818cbad6630ae"
+            ),
             "lakefile.toml": (
                 "f4cccdd80678ecc5aa12fdc85f19ab8eee1f784f49c514c76b6329c7d24fcf40"
             ),
@@ -325,15 +334,15 @@ STUDY_SPECS: tuple[dict[str, Any], ...] = (
         "recomputes_from_scratch_offline": True,
         "supports_live_corpus_recount": False,
         "expected_standalone_stdout_sha256": (
-            "c7b1484b500cb10d918593097ab7a034f65be892f359ee6c8ccfad0db4447efc"
+            "be5752f76fd2bf66f1ded465f51baa790dfd44b4acdac9b2e8a3d4845e3630d4"
         ),
         "expected_live_stdout_sha256": None,
         "expected_file_sha256": {
             "README.md": (
-                "87c9d922a577fe8ca7e0dedfebe549fd95f4170ce797b68196298da361ba3f2a"
+                "3a0ed56b4734b1fd399b15854bc323d9fa00733f7f8cf1bdf5ffe32dc1c6f616"
             ),
             "SEMINAR_MANIFEST.json": (
-                "f1862e224bd3c47c2c7727dd7a8e9c77e2a5a18c9eee4055927878b9025c5b45"
+                "30baa6043ee9e780180a5d175a170a9daeb991816d1e18908c03f081ee4a9698"
             ),
             "certificates/ablation_scorecard_certificate.json": (
                 "436ec03628a6f7ba00286c1297f4a39f36037735ca0fca0f81f16164a5f8f288"
@@ -345,10 +354,10 @@ STUDY_SPECS: tuple[dict[str, Any], ...] = (
                 "552467381026f06c74ebb804c3fdeeee0d97cb12e615734841e454326412fa27"
             ),
             "certificates/seminar_unified_certificate.json": (
-                "c7b1484b500cb10d918593097ab7a034f65be892f359ee6c8ccfad0db4447efc"
+                "be5752f76fd2bf66f1ded465f51baa790dfd44b4acdac9b2e8a3d4845e3630d4"
             ),
             "lean_pilot1_theorems/s150_lean_theorems_certificate.json": (
-                "72f6d6733a454879dbb83507a0b7571992d8e227721b77dc9acd9fe11ee92fcf"
+                "0548ba0c543a511041c84ad7c786da0dcbc51814bba5654e84ebaac5ce56ead8"
             ),
             "lean_pilot1_theorems/verify_s150_lean_theorems.py": (
                 "633c063f82e72a83bf3703219c427886401cd68b9b68f2c762f19797d91faf4e"
@@ -363,7 +372,7 @@ STUDY_SPECS: tuple[dict[str, Any], ...] = (
                 "688106cdc2476e3f937eb34ff5c0995053692a3aebbd7012d14ab84cc242b237"
             ),
             "verify_all_seminar.py": (
-                "a164c59acbf33efe87b6e6cf8c3206b3a6373d621aecd9388b0cb081f0cc8519"
+                "356cb2d10bcc77d5a247cdfb80c123b7677a6b9ef4da9dbbd2d4e35be6465c90"
             ),
             "verify_pilot1_theorems.py": (
                 "d927eff59ce74b8f4b31b994354b3cb40807caec226e5b2a349a7667bc77fc85"
