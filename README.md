@@ -115,7 +115,7 @@ python3 -I -B -W error verify_all_standalone.py --live --corpus-dir ./corpora
 - `fetch_corpora.py --verify-only` confirmed all `9/9` primary texts on disk match their pinned upstream byte sizes and SHA-256 digests.
 - Both `arabic-continuum/arabic_continuum_audit.py` and `arabic-lexicon/arabic_lexicon_audit.py` read the `9` texts from disk, recomputed every count, every $B = 250$ multi-shuffle null, Holm-Bonferroni adjustment, and 4-stratum distance control from scratch, and matched their committed JSON certificates **byte-for-byte**.
 - All six offline pure-$\mathbb{Q}$ studies (`polymath-lineage/`, `veins-and-branches/`, `heritage-corpus-atlas/`, `heritage-exact-operators/`, `raw-arabic-scientific-mesh/`, `socratic-operator-seminar/`) recomputed every mathematical theorem from scratch and matched their committed JSON certificates **byte-for-byte**.
-- All `8/8` R5 + known-answer test suites exited `0` under `-I -O -B -W error`, and all `60/60` root-pinned repository files matched their SHA-256 digests (plus `42/42` seminar package files pinned via `socratic-operator-seminar/SEMINAR_MANIFEST.json`).
+- All `8/8` R5 + known-answer test suites exited `0` under `-I -O -B -W error`, and all `63/63` root-pinned repository files matched their SHA-256 digests (plus `42/42` seminar package files pinned via `socratic-operator-seminar/SEMINAR_MANIFEST.json`).
 
 ### Path B — Offline Zero-Network Check (Python 3 Stdlib Only)
 
@@ -135,7 +135,7 @@ python3 -I -B -W error verify_all_standalone.py --json
 **What `PASS` means in offline mode (`arabic_live_corpora_recounted: false`):**
 - All six offline pure-$\mathbb{Q}$ studies (`polymath-lineage/`, `veins-and-branches/`, `heritage-corpus-atlas/`, `heritage-exact-operators/`, `raw-arabic-scientific-mesh/`, `socratic-operator-seminar/`) recomputed every mathematical verification from scratch and matched their committed JSON certificates **byte-for-byte**. Each of the four Lean-backed studies also hashed and ran its offline static Lean source gate directly on its on-disk `.lean` files during `--standalone` (without invoking the `lean` compiler).
 - `arabic-continuum/` and `arabic-lexicon/` ran `--standalone` (**reading NO corpus file**), replaying oracle invariants and exact rational calculations on their pinned verbatim fixtures (`mode: "standalone_fixture_replay"`).
-- All `8/8` R5 / threshold-pinning / known-answer test suites exited `0`, and all `60/60` root-pinned files matched their SHA-256 digests (plus `42/42` seminar package files via `SEMINAR_MANIFEST.json`).
+- All `8/8` R5 / threshold-pinning / known-answer test suites exited `0`, and all `63/63` root-pinned files matched their SHA-256 digests (plus `42/42` seminar package files via `SEMINAR_MANIFEST.json`).
 - **Offline `PASS` MUST NOT be interpreted as a live recount from the 9 primary Arabic texts or as a live Lean compiler check.** Use Path A (`--live`) for a live recount, and run the live `Lean 4.36.0` commands below to replay all `91` headline (`94` public / `121` total) formal proofs against the Lean kernel.
 
 ### Individual Package Commands
@@ -167,6 +167,9 @@ python3 -I -O -B -W error arabic-lexicon/test_arabic_lexicon_r5.py
 # Socratic Operator Seminar, 5-Arm Ablation & Lean 4.36.0 Pilot-1 Suite (36 public / 59 total theorems):
 (cd socratic-operator-seminar && python3 -I -B -W error verify_all_seminar.py --json && python3 -I -B -W error verify_all_seminar.py --live-lean --json)
 (cd socratic-operator-seminar && python3 -I -O -B -W error tests/test_socratic_operator_seminar_r5.py && python3 -I -O -B -W error tests/test_pilot1_theorems_r5.py && python3 -I -O -B -W error tests/test_ablation_scorecard_r5.py && python3 -I -O -B -W error tests/test_verify_all_seminar_r5.py && (cd lean_pilot1_theorems && python3 -I -O -B -W error test_verify_s150_lean_theorems_r5.py))
+
+# Zero-Axiom (`[]`) Hurwitz / SU(2) / Krein & Shift / Tusi / DFT4 / Walsh / Flux-Helicity Suite (107/107 literal-[] theorems):
+(cd studies/c1_c2_hurwitz_tusi && python3 -I -B test_oracle.py && python3 -I -B oracle.py --live-lean --check)
 ```
 
 ---

@@ -4,7 +4,7 @@
   "files": {
     "README.md": {
       "bytes": 16903,
-      "sha256": "87c9d922a577fe8ca7e0dedfebe549fd95f4170ce797b68196298da361ba3f2a"
+      "sha256": "3a0ed56b4734b1fd399b15854bc323d9fa00733f7f8cf1bdf5ffe32dc1c6f616"
     },
     "ablation_transcripts/arm_a_minus.json": {
       "bytes": 197938,
@@ -91,8 +91,8 @@
       "sha256": "85e17836d193de5433e3c19c947f835c9eff4e42bc2130c7598031fbde0369f2"
     },
     "lean_pilot1_theorems/S150Pilot1Theorems/Topic2ValveKhipu.lean": {
-      "bytes": 17125,
-      "sha256": "7d2564ce4818a1fa5bc6cd8e541765de58ebac73b9590abbe9bd68aa437e0e9f"
+      "bytes": 17182,
+      "sha256": "e5529de32f3b294cf4d4d2f4a1664e693cc98cf1be9acae8e2dbbfb856adc8a4"
     },
     "lean_pilot1_theorems/S150Pilot1Theorems/Topic3SchurWittFold.lean": {
       "bytes": 28833,
@@ -112,7 +112,7 @@
     },
     "lean_pilot1_theorems/s150_lean_theorems_certificate.json": {
       "bytes": 1893,
-      "sha256": "72f6d6733a454879dbb83507a0b7571992d8e227721b77dc9acd9fe11ee92fcf"
+      "sha256": "0548ba0c543a511041c84ad7c786da0dcbc51814bba5654e84ebaac5ce56ead8"
     },
     "lean_pilot1_theorems/test_verify_s150_lean_theorems_r5.py": {
       "bytes": 42740,
@@ -171,6 +171,6 @@
       "sha256": "d927eff59ce74b8f4b31b994354b3cb40807caec226e5b2a349a7667bc77fc85"
     }
   },
-  "manifest_sha256": "747a184977a556be370ad6c61960941a82712060f2a1a0f4fbb9d901ceb09cd8",
+  "manifest_sha256": "9888b80cf722ed14e132ce4316c066af587c3badcac2fdc0cb4ecb3ccde16595",
   "schema": "bayt-al-hikma.socratic_seminar_manifest.v1"
 }
