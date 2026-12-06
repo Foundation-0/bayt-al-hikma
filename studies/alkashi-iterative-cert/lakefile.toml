@@ -1,0 +1,8 @@
+name = "f0_alkashi_cert"
+defaultTargets = ["AlKashiIterativeCert", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "AlKashiIterativeCert"
+
+[[lean_lib]]
+name = "VerifyAxioms"
