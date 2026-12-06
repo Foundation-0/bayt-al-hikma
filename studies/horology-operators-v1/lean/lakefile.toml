@@ -1,0 +1,9 @@
+name = "horology-operators-v1"
+version = "0.1.0"
+defaultTargets = ["HorologyOperators", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "HorologyOperators"
+
+[[lean_lib]]
+name = "VerifyAxioms"
