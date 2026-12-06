@@ -1,0 +1,111 @@
+{
+  "schema": "horology_operators_prereg.v1",
+  "experiment_id": "EXP-HOROLOGY-OPERATORS-V1",
+  "timestamp_utc": "2026-12-06T11:25:00Z",
+  "novelty_tier": "N0",
+  "axiom_verification_mode": "LIVE_LEAN_LITERAL_EMPTY",
+  "gate_verification_scope": {
+    "in_script": [
+      "KG-HO-1",
+      "KG-HO-2",
+      "KG-HO-3",
+      "KG-HO-4",
+      "KG-HO-5",
+      "KG-HO-6"
+    ],
+    "external_cli_gates_required": [
+      "lake_build_zero_warnings",
+      "leanchecker_fresh_rc0",
+      "aletheia_audit_check_pass",
+      "three_x_isolated_python_parity",
+      "sha256sums_verified"
+    ]
+  },
+  "budget_spec": {
+    "cloud_spend_usd": 0,
+    "compute_mode": "CPU_ONLY",
+    "max_runtime_seconds": 60,
+    "max_ram_mib": 500,
+    "legacy_models_banned": [
+      "Qwen2.5",
+      "SmolLM2"
+    ],
+    "large_model_loads_allowed": false
+  },
+  "energy_power_status": "CPU_ONLY_NO_ENERGY_OR_GPU_CLAIMS",
+  "operators": [
+    "O1_breguet_tourbillon_cyclic_orbit_averaging",
+    "O2_brocot_stern_brocot_unimodular_gear_synthesis",
+    "O3_willis_epicyclic_differential_and_crt_wheels",
+    "O4_airy_escapement_phase_symmetry_impulse",
+    "O5_fusee_equalization_and_harrison_gridiron_nullspace",
+    "O6_euler_involute_huygens_isochronism_intertwiner"
+  ],
+  "kill_gates": {
+    "KG-HO-1": {
+      "description": "Pure-Init Lean 4.36.0 HorologyOperators.lean: >=120 public theorems, 0 external packages, whitelisted lakefile.toml, lake build 0 warnings, leanchecker --fresh RC=0, 100% literal [] axioms",
+      "min_theorems": 120,
+      "allowed_axioms": [],
+      "max_packages": 0
+    },
+    "KG-HO-2": {
+      "description": "Bench H1 Tourbillon: N=8 non-resonant modes k=1..7 residual <=1e-12, 4-bit directional quant bias ratio <=0.20 vs static N=1, DC k=0 retention >=0.999999 across all N, resonant k=N retention >=0.999999 for N in {2,4,8} and <=1e-12 at 2N",
+      "max_nonresonant_residual_n8": 1e-12,
+      "max_quant_bias_ratio_n8_vs_n1": 0.2,
+      "min_dc_retention_ratio": 0.999999,
+      "min_resonance_retention_ratio": 0.999999,
+      "max_double_order_residual": 1e-12
+    },
+    "KG-HO-3": {
+      "description": "Bench H2 Exact-Q Brocot: <= error vs Dyadic & Uniform on 100% of 32 (target, Q_max) pairs, >=10x geomean improvement vs Dyadic & Uniform at Q_max in {256, 1024}, exact 0/1 Cayley unit-norm error, and >=1 target showing >1x prime-smoothness error inflation at T_max=64",
+      "min_dominance_fraction": 1.0,
+      "min_geomean_gain_q256": 10.0,
+      "min_geomean_gain_q1024": 10.0,
+      "require_exact_zero_cayley_norm_err": true,
+      "min_smoothness_inflation_count": 1
+    },
+    "KG-HO-4": {
+      "description": "Bench H3 Airy S^(d-1) Flow: Symmetric_Equilibrium drift <=1e-11 and >=100x smaller than Asymmetric_Early/Late across d in {2,8,32} & eps in {0.005..0.10}, sphere norm drift <=1e-11, opposite signs matching Airy law <=2% for eps<=0.02, and 60/40 mismatch drift >=10x symmetric",
+      "max_symmetric_phase_drift": 1e-11,
+      "min_asymmetric_to_symmetric_ratio": 100.0,
+      "max_sphere_norm_drift": 1e-11,
+      "max_airy_linear_rel_err_small_eps": 0.02,
+      "min_mismatch_drift_ratio": 10.0,
+      "min_mismatch_abs_drift": 0.0001
+    },
+    "KG-HO-5": {
+      "description": "Bench H4 Exact-Q Harrison Gridiron & PC-WSC: 2-term linear coeff == 0/1, net span == 1/1, >=100x max-drift drop vs steel, quadratic drift > 0/1, 3-term exact 0/1 drift across all T, R5 5% miscalibration >=10x worse, R5 collinear infeasible, PC-WSC 0/1 linear + >0/1 quadratic drift confirmed",
+      "min_harrison_vs_steel_gain": 100.0,
+      "require_nonzero_quadratic_obstruction": true,
+      "require_zero_3term_drift": true,
+      "min_miscalibration_degradation": 10.0,
+      "require_collinear_infeasible": true,
+      "require_pcwsc_quadratic_witness": true
+    },
+    "KG-HO-6": {
+      "description": "Hardened Verification: exact-Q AST zero-float oracle_audited==True, root .py allowlist & inode lock, >=12 R5 controls passing 3x -I/-O/-W error, 3x -I bit-exact payload_sha256 & report parity, --static-lean RC=1, SHA256SUMS 100%, 0 leaks/.lake/pycache/binaries, audit-check PASS",
+      "min_r5_controls": 12,
+      "require_zero_floats_oracle_ast": true,
+      "require_3x_isolated_parity": true,
+      "require_static_lean_fail_closed": true
+    }
+  },
+  "required_r5_controls": [
+    "R5-01_h1_dc_k0_obstruction_nonzero",
+    "R5-02_h1_harmonic_resonance_k_eq_n_nonzero",
+    "R5-03_h2_prime_smoothness_obstruction_exposed",
+    "R5-04_h2_dyadic_one_third_inexactness",
+    "R5-05_h3_asymmetric_60_40_impulse_breaks_zero_drift",
+    "R5-06_h3_matched_random_phase_null_nonzero_drift",
+    "R5-07_h4_miscalibrated_5pct_gridiron_degrades",
+    "R5-08_h4_collinear_alpha_positive_span_infeasible",
+    "R5-09_oracle_float_ast_injection_rejected",
+    "R5-10_oracle_alias_and_import_bypass_rejected",
+    "R5-11_oracle_duplicate_json_key_rejected",
+    "R5-12_oracle_symlink_and_fifo_refused",
+    "R5-13_stdlib_shadow_rogue_py_allowlist_rejected",
+    "R5-14_lean_sorry_or_axiom_injection_rejected",
+    "R5-15_lean_propext_or_classical_axiom_rejected",
+    "R5-16_prereg_gate_tamper_rejected"
+  ]
+}

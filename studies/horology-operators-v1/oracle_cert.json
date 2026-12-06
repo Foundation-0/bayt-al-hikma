@@ -1,0 +1,82 @@
+{
+  "canonical_json_bytes": 2274,
+  "payload": {
+    "O1_tourbillon": {
+      "all_nonresonant_exact_zero": true,
+      "all_resonance_obstructions_nonzero": true,
+      "dc_k0_obstructed": true,
+      "dc_k0_retention_exact": "1/1",
+      "res_n2_k2_witness": 2,
+      "res_n3_k3_witness": 6,
+      "res_n4_k4_witness": 4
+    },
+    "O2_brocot": {
+      "all_unimodular_ok": true,
+      "cayley_unit_norm_exact_zero": true,
+      "det_biruni_59_2": 1,
+      "det_metonic_235_19": 1,
+      "det_zu_355_113": 1,
+      "dyadic_one_third_obstructed_0_64": true,
+      "pi_q256_brocot": "355/113",
+      "sqrt2_q256_brocot": "239/169",
+      "tan_pi_12_q256_brocot": "56/209",
+      "tan_pi_8_q256_brocot": "70/169",
+      "zu_113_smooth64_infeasible": true
+    },
+    "O3_willis_crt": {
+      "coprime_wheels_full_product_period": true,
+      "noncoprime_collapse_12_18_lcm": 36,
+      "noncoprime_collapse_maya_260_365_lcm": 18980,
+      "noncoprime_collapse_verified": true,
+      "tusi_couple_zero_transverse_9pts": true,
+      "willis_invariances_ok": true
+    },
+    "O4_airy": {
+      "asymmetric_off_equilibrium_nonzero": true,
+      "brahmagupta_norm_product_exact": true,
+      "early_late_opposite_signs": true,
+      "mismatch_60_40_first_order_drift": "7/1000",
+      "mismatch_60_40_nonzero": true,
+      "symmetric_pair_exact_zero_im": true,
+      "symmetric_pair_positive_energy": true
+    },
+    "O5_fusee_harrison": {
+      "collinear_alpha_det_zero": true,
+      "fusee_equalization_and_taper_ok": true,
+      "gain_below_prereg_100x_confirmed": true,
+      "gain_steel_over_harrison_exact": "2240/51",
+      "harrison_L1": "19/8",
+      "harrison_L2": "11/8",
+      "harrison_linear_coeff": "0/1",
+      "harrison_max_drift": "51/5000000",
+      "harrison_net_span": "1/1",
+      "harrison_quad_coeff": "51/8000000000",
+      "miscal_below_prereg_10x_confirmed": true,
+      "miscal_max_drift": "4249/100000000",
+      "pcwsc_2d_first_order": "0/1",
+      "pcwsc_2d_quadratic_obstruction_positive": true,
+      "pcwsc_2d_second_order": "2289/128",
+      "pcwsc_3d_both_exact_zero": true,
+      "ratio_miscal_over_harrison_exact": "4249/1020",
+      "steel_max_drift": "7/15625",
+      "trimaterial_all_temps_exact_zero": true,
+      "trimaterial_linear_coeff": "0/1",
+      "trimaterial_quad_coeff": "0/1",
+      "trimaterial_span": "1/1"
+    },
+    "O6_euler_huygens_intertwiner": {
+      "euler_conjugate_and_power_ok": true,
+      "huygens_isochronism_vs_circular_softening_ok": true,
+      "intertwiner_commutes_exact": true,
+      "intertwiner_preserves_kernel": true,
+      "intertwiner_preserves_projected_energy": true,
+      "non_involute_pitch_perturbation_breaks": true,
+      "scaled_orth_25_ok": true
+    },
+    "all_exact_q_checks_pass": true,
+    "experiment_id": "EXP-HOROLOGY-OPERATORS-V1",
+    "schema": "horology_pure_q_oracle.v1",
+    "zero_floats": true
+  },
+  "payload_sha256": "9dbeed474899b1c883772600fc367ddf2e03d77902a88a511f740f07a8135a53"
+}
