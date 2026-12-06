@@ -56,7 +56,7 @@ class AlKashiWitnessTests(unittest.TestCase):
             self.assertEqual(digits, [1, 2, 49, 43, 11, 14])
 
     def test_six_step_precision_is_absolute(self):
-        e = F(cert.verify(cert.BASE)["sex_six_step_error_bound"])
+        e = F(cert.verify(cert.BASE)["base60_six_step_error_bound"])
         self.assertEqual(e, F(6, 5*625**6))
         self.assertTrue(e*60**9 < 1 < e*60**10)
         self.assertTrue(e*10**16 < 1 < e*10**17)

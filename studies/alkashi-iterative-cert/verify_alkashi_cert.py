@@ -14,7 +14,7 @@ from fractions import Fraction as F
 S = 10**12
 UNIT_D = F(3, 4)
 B = F(1, 50)
-SEX_B = F(6, 5)
+BASE60_B = F(6, 5)
 R = F(1, 625)
 GRIDS = tuple(10**p for p in range(8, 14))
 
@@ -48,8 +48,8 @@ class Witness:
     )
     prefix: tuple = (1, 2, 49, 43, 11, 14)
     ratio_a_tight: F = F(49, 37500)
-    sex_c_multiplier: int = 54000
-    six_sex_places: int = 9
+    base60_c_multiplier: int = 54000
+    six_base60_places: int = 9
     perturbed: tuple = (
         1666049, 16666660, 166666666, 1666666667, 16666666666, 166666666667,
     )
@@ -72,8 +72,8 @@ def domain(w):
     require(len(w.prefix) == 6 and w.prefix[0] == 1, "E_DOMAIN")
     require(all(type(i) is int and 0 <= i < 60 for i in w.prefix), "E_DOMAIN")
     require(isinstance(w.ratio_a_tight, F) and 0 < w.ratio_a_tight < 1, "E_DOMAIN")
-    require(type(w.sex_c_multiplier) is int and w.sex_c_multiplier > 0, "E_DOMAIN")
-    require(type(w.six_sex_places) is int and 1 <= w.six_sex_places <= 12, "E_DOMAIN")
+    require(type(w.base60_c_multiplier) is int and w.base60_c_multiplier > 0, "E_DOMAIN")
+    require(type(w.six_base60_places) is int and 1 <= w.six_base60_places <= 12, "E_DOMAIN")
     require(len(w.perturbed) == len(GRIDS), "E_SHAPE")
     for n, g in zip(w.perturbed, GRIDS):
         require(type(n) is int and 0 < F(n, g) < B, "E_DOMAIN")
@@ -108,15 +108,15 @@ def precision(w):
     tight = ratio(45, F(7, 50))
     require(wide == F(1, 540) and wide < F(1, 100) < F(1, 60), "E_RATIO_A")
     require(tight == w.ratio_a_tight and tight < F(1, 600), "E_RATIO_A_TIGHT")
-    require(ratio(2700, SEX_B) == ratio(UNIT_D, B) == R, "E_RATIO_BC")
+    require(ratio(2700, BASE60_B) == ratio(UNIT_D, B) == R, "E_RATIO_BC")
 
     # Coefficients of y^3 and s, not just agreement at a sample point.
     require(F(60, 1) / UNIT_D == F(60**3, 2700), "E_CUBIC_SCALE")
-    require(F(60, 4) / UNIT_D == F(w.sex_c_multiplier, 2700), "E_CONJUGACY")
+    require(F(60, 4) / UNIT_D == F(w.base60_c_multiplier, 2700), "E_CONJUGACY")
     require(R < F(1, 60) and R < F(1, 100), "E_ONE_STEP")
     require(R**2 < F(1, 60**3), "E_TWO_STEPS")
-    error = SEX_B * R**6
-    require(error < F(1, 60**w.six_sex_places), "E_SIX_SEX")
+    error = BASE60_B * R**6
+    require(error < F(1, 60**w.six_base60_places), "E_SIX_BASE60")
     require(R**6 < error < F(1, 10**16), "E_SIX_DEC")
     return {"D45_B1/6": str(wide), "D45_B7/50": str(tight),
             "sexagesimal": str(R), "unit": str(R)}, error
@@ -182,11 +182,11 @@ def verify(w):
         "cascade": cascade(w),
         "radical_scale": S,
         "ratios": ratios,
-        "sex_c_multiplier_of_sin3": w.sex_c_multiplier,
-        "sex_prefix": list(w.prefix),
-        "sex_six_step_abs_error_lt": ["1/60^9", "1/10^16"],
-        "sex_six_step_error_bound": str(error),
-        "sex_witness_bracket": [str(60*xl), str(60*xh)],
+        "base60_c_multiplier_of_sin3": w.base60_c_multiplier,
+        "base60_prefix": list(w.prefix),
+        "base60_six_step_abs_error_lt": ["1/60^9", "1/10^16"],
+        "base60_six_step_error_bound": str(error),
+        "base60_witness_bracket": [str(60*xl), str(60*xh)],
         "sin3_radical_bracket": [str(sl), str(sh)],
     }
 
@@ -200,8 +200,8 @@ def faults(w):
         ("E_NESTED_LO", replace(w, roots=(*w.roots[:3], shift(w.roots[3])))),
         ("E_S3_HI", replace(w, s3=(w.s3[0], w.s3[1] - 1))),
         ("E_RATIO_A_TIGHT", replace(w, ratio_a_tight=F(49, 37501))),
-        ("E_CONJUGACY", replace(w, sex_c_multiplier=900)),
-        ("E_SIX_SEX", replace(w, six_sex_places=10)),
+        ("E_CONJUGACY", replace(w, base60_c_multiplier=900)),
+        ("E_SIX_BASE60", replace(w, six_base60_places=10)),
         ("E_STEP_LO", replace(w, rows=((w.rows[0][0] + 1, w.rows[0][1]), *w.rows[1:]))),
         ("E_PREFIX", replace(w, prefix=(*w.prefix[:-1], w.prefix[-1] + 1))),
         ("E_DEFECT", replace(w, perturbed=(*w.perturbed[:-1], w.perturbed[-1] + 1))),
