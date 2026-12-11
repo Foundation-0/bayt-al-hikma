@@ -1,0 +1,8 @@
+name = "sharaf_cubics"
+defaultTargets = ["SharafCubics"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "SharafCubics"
