@@ -28,6 +28,7 @@ import csv
 import errno
 from fractions import Fraction
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
@@ -218,18 +219,16 @@ WORK_TIER_DISTRIBUTION: tuple[dict[str, Any], ...] = (
     {"tiers": "03", "tier_count": 1, "works": 23},
 )
 
-MALFORMED_JSONL_FILES: tuple[dict[str, Any], ...] = (
+PAL_JSONL_FILES: tuple[dict[str, Any], ...] = (
     {
         "rel_path": "02_astronomy/pal_arabic_manuscript_facsimiles/pal_arabic_facsimiles_catalog.jsonl",
-        "bad_lines": 9,
-        "nonempty_lines": 91,
-        "cause": "unescaped_raw_newline_inside_library_and_shelfmark_strings",
+        "bad_lines": 0,
+        "nonempty_lines": 85,
     },
     {
         "rel_path": "02_astronomy/pal_arabic_manuscript_facsimiles/pal_arabic_folios_manifest.jsonl",
-        "bad_lines": 1404,
-        "nonempty_lines": 11208,
-        "cause": "unescaped_raw_newline_inside_library_and_shelfmark_strings",
+        "bad_lines": 0,
+        "nonempty_lines": 10506,
     },
 )
 
@@ -240,7 +239,7 @@ def compute_pillar1_corpus_audit(
     text_ext_rows: tuple[dict[str, Any], ...] = TEXT_LAYER_BY_EXT,
     text_dir_rows: tuple[dict[str, Any], ...] = TEXT_LAYER_BY_TOP_DIR,
     work_tier_rows: tuple[dict[str, Any], ...] = WORK_TIER_DISTRIBUTION,
-    malformed_rows: tuple[dict[str, Any], ...] = MALFORMED_JSONL_FILES,
+    malformed_rows: tuple[dict[str, Any], ...] = PAL_JSONL_FILES,
     total_lines: int = 261840,
     crlf_files: int = 106,
     complete_pdf_trios: int = 51,
@@ -282,6 +281,7 @@ def compute_pillar1_corpus_audit(
     single_tier = sum(r["works"] for r in work_tier_rows if r["tier_count"] == 1)
     bad_jsonl_lines = sum(r["bad_lines"] for r in malformed_rows)
     checked_jsonl_lines = sum(r["nonempty_lines"] for r in malformed_rows)
+    bad_jsonl_files = [dict(r) for r in malformed_rows if r["bad_lines"]]
 
     return {
         "repo_id": DATASET_REPO_ID,
@@ -320,11 +320,12 @@ def compute_pillar1_corpus_audit(
             "duplicate_sha256_text_files": 0,
             "crlf_text_files": crlf_files,
             "crlf_text_fraction": fmt_q(Fraction(crlf_files, dl_text_files_ext)),
-            "malformed_jsonl_file_count": len(malformed_rows),
+            "checked_jsonl_files": [dict(r) for r in malformed_rows],
+            "malformed_jsonl_file_count": len(bad_jsonl_files),
             "malformed_jsonl_bad_lines": bad_jsonl_lines,
             "malformed_jsonl_checked_lines": checked_jsonl_lines,
             "malformed_jsonl_bad_fraction": fmt_q(Fraction(bad_jsonl_lines, checked_jsonl_lines)),
-            "malformed_jsonl_files": [dict(r) for r in malformed_rows],
+            "malformed_jsonl_files": bad_jsonl_files,
             "readme_pdf_discipline_l1_drift": readme_pdf_l1_drift,
             "readme_omitted_top_dirs": ["04_physics_optics", "raw_data"],
             "readme_claimed_works": 156,
@@ -1187,6 +1188,24 @@ def parse_strict_corpus_json_bytes(raw: bytes, *, require_object: bool = True) -
     return obj
 
 
+def count_pal_jsonl(raw: bytes) -> tuple[int, int]:
+    """Count nonempty physical lines and malformed PAL objects in a bounded read."""
+    nonempty = bad = 0
+    # Binary iteration splits only on LF. U+2028, U+2029 and NEL can be
+    # part of JSON strings, and the JSON parser accepts CRLF whitespace.
+    for line in io.BytesIO(raw):
+        if not line.strip(b" \t\r\n"):
+            continue
+        nonempty += 1
+        try:
+            parse_strict_corpus_json_bytes(line)
+        except S89Error as exc:
+            if exc.code == "INVALID_UTF8":
+                raise
+            bad += 1
+    return nonempty, bad
+
+
 def verify_live_corpus_on_disk(
     text_root: Path,
     inventory_path: Path,
@@ -1197,7 +1216,7 @@ def verify_live_corpus_on_disk(
     anchors: tuple[dict[str, Any], ...] = HERITAGE_ANCHORS,
     expected_text_files: int = 1460,
     expected_text_bytes: int = 119327981,
-    malformed_files: tuple[dict[str, Any], ...] = MALFORMED_JSONL_FILES,
+    malformed_files: tuple[dict[str, Any], ...] = PAL_JSONL_FILES,
     sample_csv_rel: str = "03_mathematics/ghiyath_al_din_omar_khayyam_439_515h/al_jabr_wa_al_muqabala/omar_khayyam_algebra_metadata.csv",
     max_file_bytes: int = MAX_CORPUS_FILE_BYTES,
 ) -> dict[str, Any]:
@@ -1236,24 +1255,14 @@ def verify_live_corpus_on_disk(
     require_ok(file_cnt == expected_text_files, "LIVE_TEXT_FILE_COUNT_MISMATCH", f"got {file_cnt}")
     require_ok(byte_cnt == expected_text_bytes, "LIVE_TEXT_BYTE_COUNT_MISMATCH", f"got {byte_cnt}")
 
-    # Verify malformed PAL jsonl files fail strict line-parsing on exact bad_lines counts
+    # Check both per-file counts, including the expected zero errors.
+    pal_checked_lines = pal_bad_lines = 0
     for item in malformed_files:
         fp = text_root / item["rel_path"]
         jl_raw = _read_corpus_regular_bytes(fp, max_bytes=max_file_bytes)
-        try:
-            jl_text = jl_raw.decode("utf-8")
-        except UnicodeDecodeError as exc:
-            raise S89Error("INVALID_UTF8", f"invalid UTF-8 in {item['rel_path']}: {exc}") from exc
-        bad = 0
-        nonempty = 0
-        for line in jl_text.splitlines():
-            if not line.strip():
-                continue
-            nonempty += 1
-            try:
-                parse_strict_corpus_json_bytes(line.encode("utf-8"), require_object=False)
-            except S89Error:
-                bad += 1
+        nonempty, bad = count_pal_jsonl(jl_raw)
+        pal_checked_lines += nonempty
+        pal_bad_lines += bad
         require_ok(
             bad == item["bad_lines"] and nonempty == item["nonempty_lines"],
             "LIVE_PAL_ANOMALY_MISMATCH",
@@ -1279,6 +1288,8 @@ def verify_live_corpus_on_disk(
         "verified_anchors": verified_anchors,
         "downloaded_text_files": file_cnt,
         "downloaded_text_bytes": byte_cnt,
+        "pal_checked_lines": pal_checked_lines,
+        "pal_bad_lines": pal_bad_lines,
     }
 
 
