@@ -199,7 +199,7 @@ STUDY_SPECS: tuple[dict[str, Any], ...] = (
         "recomputes_from_scratch_offline": True,
         "supports_live_corpus_recount": False,
         "expected_standalone_stdout_sha256": (
-            "c1516abf5cf57882db13190a2176ed68c40da02305f6cb37f1bffd0729513f0d"
+            "26aea7f3b307b8c72613688ccc25636c9a09f6b1a335758d95fa9a17e120011e"
         ),
         "expected_live_stdout_sha256": None,
         "expected_file_sha256": {
@@ -207,7 +207,7 @@ STUDY_SPECS: tuple[dict[str, Any], ...] = (
                 "55832d30fe3af2ef1c5f2d22b638d4f927d9f1e3bef09729c81ec2bbf24f239a"
             ),
             "REPORT.md": (
-                "9b6c4b56e687b4c6d5f052b683d46e61a9444ec54848719c23fc30c2dc4dccf8"
+                "4938515c9060904a68a5dcbc36210503f74798e8f5c717cef0efa3364c1760f2"
             ),
             "VerifyAxioms.lean": (
                 "ce746bfd47333d17d3ef71b421ea3e37f07200ae0c4eba1a0658078caca26588"
@@ -219,13 +219,13 @@ STUDY_SPECS: tuple[dict[str, Any], ...] = (
                 "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
             ),
             "s89_heritage_atlas_certificate.json": (
-                "c1516abf5cf57882db13190a2176ed68c40da02305f6cb37f1bffd0729513f0d"
+                "26aea7f3b307b8c72613688ccc25636c9a09f6b1a335758d95fa9a17e120011e"
             ),
             "s89_heritage_atlas_oracle.py": (
-                "5ccf7b8b016a68e0cbf0719098a610619a4f8d319f3bd56c1caa3f287f1bf911"
+                "036d41405142a10dc71e4f70bcefcd3ccd14c105cf108e1d79e3ff36119a99d4"
             ),
             "test_s89_heritage_atlas_r5.py": (
-                "f3588deedb9dc20e4da412f2cfca1392c4f465621266daa828619a4c5f29909d"
+                "9a804473d7b59a30df7a7074cd0d71fe4cb4f929edb42c9638113f156276a527"
             ),
             "verify_s89_heritage_atlas.py": (
                 "69aac984fa264be52a4d62b0da2238ebcfe1aa1773a0c4a75e10a32c22be332f"

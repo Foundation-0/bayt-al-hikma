@@ -127,7 +127,11 @@ def test_01_oracle_math_and_pillars() -> None:
     check(tot["tiered_works_total"] == 158, "tiered works")
     diag = p1["quality_diagnostics_law4"]
     check(diag["readme_pdf_discipline_l1_drift"] == 212, "l1 drift")
-    check(diag["malformed_jsonl_bad_fraction"] == "1413/11299", "bad jsonl frac")
+    check(diag["malformed_jsonl_bad_fraction"] == "0", "bad jsonl frac")
+    check(diag["malformed_jsonl_checked_lines"] == 10591, "physical PAL record count")
+    check(diag["malformed_jsonl_bad_lines"] == 0, "no malformed PAL records")
+    check(diag["malformed_jsonl_file_count"] == 0 and diag["malformed_jsonl_files"] == [], "clean PAL files")
+    check([r["nonempty_lines"] for r in diag["checked_jsonl_files"]] == [85, 10506], "per-file PAL counts")
     check(diag["crlf_text_fraction"] == "53/730", "crlf frac")
 
     bad_dirs = tuple(dict(r) for r in s89.INVENTORY_BY_TOP_DIR)
@@ -273,6 +277,12 @@ def test_01_oracle_math_and_pillars() -> None:
 
 
 def test_02_synthetic_corpus_verification() -> None:
+    # Literal separators in UTF-8 strings must survive LF and CRLF framing.
+    record = '{"library":"أ\u2028ب\u2029ج\x85د"}'.encode("utf-8")
+    check(s89.count_pal_jsonl(record + b'\r\n\n{"ok":1}') == (2, 0), "PAL final record without LF")
+    check(s89.count_pal_jsonl(b'{"a":1}\r{"a":2}\n') == (1, 1), "bare CR is not a boundary")
+    check(s89.count_pal_jsonl(b'{"a":"x\ny"}\n') == (2, 2), "actual LF inside a string")
+    check(s89.count_pal_jsonl(b'[]\n{"x":1,"x":2}\n') == (2, 2), "non-object and duplicate key")
     with tempfile.TemporaryDirectory() as td:
         root = Path(td)
         text_dir = root / "text"
@@ -288,7 +298,7 @@ def test_02_synthetic_corpus_verification() -> None:
         csv_f = text_dir / "meta.csv"
         a1_raw = b"alpha"
         a2_raw = b"beta12"
-        jl_raw = b'{"ok":1}\n\n{bad json\n'
+        jl_raw = record + b'\r\n\n{bad json\n'
         csv_raw = b"col1,col2\nv1,v2\n"
         a1.write_bytes(a1_raw)
         a2.write_bytes(a2_raw)
@@ -332,6 +342,10 @@ def test_02_synthetic_corpus_verification() -> None:
             sample_csv_rel="meta.csv",
         )
         check(res["status"] == "LIVE_CORPUS_VERIFIED" and res["verified_anchors"] == 2, "synth corpus ok")
+        check((res["pal_checked_lines"], res["pal_bad_lines"]) == (2, 1), "live PAL counts")
+        synth = s89.compute_pillar1_corpus_audit(malformed_rows=malformed)["quality_diagnostics_law4"]
+        check(synth["malformed_jsonl_files"] == list(malformed), "genuinely malformed PAL fixture")
+        check(synth["malformed_jsonl_bad_fraction"] == "1/2", "synthetic PAL fraction")
 
         # Exercise every require_ok and BoolOp arm in verify_live_corpus_on_disk
         expect_s89_error(
@@ -964,7 +978,7 @@ def test_05_surfaces_fr1_fr0_sec_deep_tamper() -> None:
     tamper_p(
         lambda p: (
             p["pillar1_corpus_audit"]["quality_diagnostics_law4"].__setitem__("malformed_jsonl_bad_lines", True),
-            p["pillar1_corpus_audit"]["quality_diagnostics_law4"].__setitem__("malformed_jsonl_bad_fraction", "1/11299"),
+            p["pillar1_corpus_audit"]["quality_diagnostics_law4"].__setitem__("malformed_jsonl_bad_fraction", "1/10591"),
         ),
         "P1_JSONL_FRAC_MISMATCH",
         "jsonl bad bool",

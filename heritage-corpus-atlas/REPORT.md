@@ -6,9 +6,9 @@
 - **Pinned Upstream Dataset:** `hozifa1/islamic-scientific-heritage` @ `4698695f7835aab044ce77733172494bbab9e33e` (`CC-BY-4.0`, `file_inventory.json` SHA-256 `43a2742e00baa4f0afb2bd6b67508d2f254ec3510e94f7c47bd3b7d289ebf8af`, `823,358` B; read-only local audit, zero dataset copies inside workspace)
 - **Pinned $K_8$ Epistemic Mesh Bridge Anchor:** `s83_epistemic_mesh_certificate.json` (file SHA-256 `74d269c5c1c35665fc835df796e6f94cdbd118ca4ce580a20310c5c969deabdb`, cert digest `f21b81d563f2c34177ca37718e3923f413ea9ca1471535cc72bd331c2d0f602e`)
 - **Certificate Digests (`s89_heritage_atlas_certificate.json`):**
-  - `file_sha256`: `c1516abf5cf57882db13190a2176ed68c40da02305f6cb37f1bffd0729513f0d`
-  - `payload_sha256`: `f885de419c00fcc586b3e9682c39c7cbf6474564447932562e6b9a3abf1b36f6`
-  - `certificate_sha256`: `e8a055fa6409468bc1fce6047519eb5b1bf85dc8d7d05ec913210f945432f60e`
+  - `file_sha256`: `26aea7f3b307b8c72613688ccc25636c9a09f6b1a335758d95fa9a17e120011e`
+  - `payload_sha256`: `eb298a9bea7d93233940ceda127e1a85d6c8a8991ec9178bba196010d7326747`
+  - `certificate_sha256`: `7f53f5e24b7d2ff254ce0d43cf86d4819a60654294f55dc041b99b6d28f9f22b`
 - **Max Novelty Class (Law-4 Honesty Lock):** **`N1`** (`0` `N2` claims)
 
 ---
@@ -18,7 +18,7 @@
 In accordance with **Law 4 (Honesty & Non-Overclaiming)**:
 - **`N0` Prior Art (`Foundation-0/bayt-al-hikma` — `AUDIT-091-V2`, `AUDIT-092R2`, `AUDIT-094-V2`, `AUDIT-095R`):** Verified pure-$\mathbb{Q}$ transcripts of classical exact mathematical constructions (Al-Khwarizmi quadratic normal forms, Thabit ibn Qurra amicable numbers, Ibn al-Haytham reflection geometry, Umar al-Khayyam cubic/curvature trichotomy, Al-Biruni dip-angle geodesy, planar Al-Tusi couple, Banu Musa / Al-Jazari float-valve mechanisms, and Al-Kashi contractive cubic / $3\cdot 2^{28}$-gon $\pi$ enclosure), as well as the pure-$\mathbb{Q}$ instrument-scoped quantification of Arabic-to-English root-edge translation loss (`50.91%–65.88%` 1st-order loss under the repository `en_content_stems` rules, with strict-rule Saheeh sensitivity spanning **`24.3%–64.0%`** across stemmer/length rules per issue `#8`), are **established `N0` prior art** in `Foundation-0/bayt-al-hikma` and are credited explicitly here.
 - **`N1` Contributions of Heritage Corpus Atlas:**
-  1. **Cryptographically Pinned Corpus Cartography & Live Parity Audit** of `hozifa1/islamic-scientific-heritage` (`2,694` inventory files / `25,155,918,980` B; `100.0%` exact byte-for-byte parity across all `1,460` downloaded text files totaling `119,327,981` B and `10,871,572` words), uncovering **5 concrete Law-4 data-quality and metadata anomalies**.
+  1. **Cryptographically Pinned Corpus Cartography & Live Parity Audit** of `hozifa1/islamic-scientific-heritage` (`2,694` inventory files / `25,155,918,980` B; `100.0%` exact byte-for-byte parity across all `1,460` downloaded text files totaling `119,327,981` B and `10,871,572` words). The audit checks the PAL records, three metadata discrepancies and line endings.
   2. **20 Primary & Secondary Source SHA-256 Anchors** linking `10` classical exact-operator nodes (`h00..h09`, `10` primary + `10` secondary dataset-relative files enumerated in `s89_heritage_atlas_oracle.py` and `s89_heritage_atlas_certificate.json`, totaling `3,423,129` B and `347,895` words) to classical Arabic texts (`h01, h02, h03, h05, h09`) and critical-edition / treatise catalog metadata (`h00, h04, h06, h07, h08`) on disk.
   3. **Exact Pure-$\mathbb{Z}/\mathbb{Q}$ $K_{10}$ Interlocking Heritage Mesh & `10 × 8` Cross-Millennium Bridge (`v0..v7`):** `45` typed edges, `120` triangles, `210` tetrahedra, Sylvester $LDL^\top$ inertia `[9,0,1]`, Foster `= 9`, `45/45` strict Schur compounding, `210/210` $\mathbb{Z}_2$ Bianchi `= 0`, `5|5` silo-cut ladder `5/9 < 5/6 < 20/21`, and `80` Law-5 mappings to `v0..v7` with explicit non-commutativity walls (computed and independently audited in Python pure-$\mathbb{Q}$).
   4. **Live Pure-`Init` `Lean 4.36.0` Formal Companion (`ClassicalHeritageAtlas.lean`):** `17/17` public theorems (`15` universally quantified `∀` theorems + `2` closed ground propositions `k10_silo_cut_five_five_ladder` and `thabit_n3_composite_obstruction`; `18` total kernel-checked theorems incl. `1` private helper `mul_pos_of_pos`, plus `1` private `Bool` helper `def triParity`) compiled kernel-clean and independently verified with `leanchecker --fresh` (`EC=0`), zero external imports, zero `Classical.choice`, and zero banned axioms.
@@ -58,8 +58,17 @@ In accordance with **Law 4 (Honesty & Non-Overclaiming)**:
 
 ### 1.3 Five Explicit Law-4 Data-Quality & Metadata Diagnostics
 
-All `1,460` downloaded text files have `0` zero-byte files, `0` invalid UTF-8 files, `0` invalid `.json` files, and `0` duplicate SHA-256 digests. Five genuine upstream defects were uncovered and pinned honestly:
-1. **`PAL_JSONL_UNESCAPED_NEWLINES`:** `2/51` `.jsonl` files fail strict line-by-line JSON parsing because raw `\n` bytes appear unescaped inside `"library"` and `"full_shelfmark"` fields: `pal_arabic_facsimiles_catalog.jsonl` (`9/91` bad non-empty lines) and `pal_arabic_folios_manifest.jsonl` (`1,404/11,208` bad non-empty lines), totaling **`1,413/11,299`** malformed lines (**`12.5055%`**).
+All `1,460` downloaded text files have `0` zero-byte files, `0` invalid UTF-8 files, `0` invalid `.json` files, and `0` duplicate SHA-256 digests. The checks below distinguish file contents from parsing errors.
+
+1. **PAL JSON Lines.** All **10,591** nonempty physical lines parse as JSON objects. The previous reader used `str.splitlines()`, which split strings at 708 embedded U+2028 characters. That produced 1,413 invalid fragments. The files themselves needed no repair.
+
+   | File | Embedded U+2028 | Invalid fragments with `splitlines()` | Valid records with LF |
+   | --- | ---: | ---: | ---: |
+   | `pal_arabic_facsimiles_catalog.jsonl` | 6 | 9 / 91 | 85 / 85 |
+   | `pal_arabic_folios_manifest.jsonl` | 702 | 1,404 / 11,208 | 10,506 / 10,506 |
+   | Total | 708 | 1,413 / 11,299 | 10,591 / 10,591 |
+
+   The offline certificate records the expected counts for these two files. To recount a local copy, run `python3 -I -B verify_s89_heritage_atlas.py --verify-corpus "$TEXT_ROOT" --inventory "$META_ROOT/file_inventory.json" --json` from this directory. The live check reports `pal_checked_lines` and `pal_bad_lines`. CI uses synthetic UTF-8 data.
 2. **`README_PDF_DISCIPLINE_DRIFT`:** While both the upstream README tree and `file_inventory.json` sum to `593` PDFs, their per-discipline PDF counts differ by an exact $L_1$ drift of **`212`** PDFs (`01..06`: README `(147, 98, 119, 79, 64, 86)` vs inventory `(120, 65, 91, 61, 117, 139)`).
 3. **`README_OMITTED_TOP_DIRS`:** Two real top-level directories—`04_physics_optics` (`18` files, `7,724,511` B, containing Ibn al-Haytham's `140,107`-word *Kitab al-Manazir*) and `raw_data` (`1` file, `232,114` B)—are omitted from the README directory diagram.
 4. **`WORK_COUNT_DRIFT`:** `file_inventory.json` contains **`158`** tiered work directories (`51` `3/3`, `8` `2/3` [`3` `01+02`, `1` `01+03`, `4` `02+03`], `99` `1/3` [`10` `01`, `66` `02`, `23` `03`]) versus `"156 Works"` stated in the README (`+2` delta).
@@ -118,7 +127,9 @@ Strict Law-5 enforcement (zero metaphorical smuggling; non-commuting pairs expli
 
 ---
 
-## 5. Post-Last-Edit Verification Gate Receipts
+## 5. Verification history
+
+The following checks predate the PAL reader correction. Section 1.3 gives the corrected recount.
 
 - **Live Lean `4.36.0`, Scratch `lake build`, & `leanchecker --fresh`:** `verify_s89_heritage_atlas.py --verify-lean ClassicalHeritageAtlas.lean --json` -> **`PASS`** (`r10_findings=0, theorems_verified=17, allowed_axioms=["Quot.sound","propext"]`); scratch `lake build` -> **`4 jobs, 0 warnings, 0 stderr`**; `lake env leanchecker --fresh ClassicalHeritageAtlas` -> **`RC=0`**.
 - **Live Read-Only Corpus Audit:** `--verify-corpus ... --inventory ... --json` -> **`LIVE_CORPUS_VERIFIED`** (`inventory_sha256=43a2742e...`, `verified_anchors=20`, `downloaded_text_files=1460`, `downloaded_text_bytes=119327981`).
@@ -135,8 +146,8 @@ Strict Law-5 enforcement (zero metaphorical smuggling; non-commuting pairs expli
 | `ClassicalHeritageAtlas.lean` | `939` | `50,746` | `0o644` | `55832d30fe3af2ef1c5f2d22b638d4f927d9f1e3bef09729c81ec2bbf24f239a` |
 | `lakefile.toml` | `6` | `140` | `0o644` | `40cebcde95ef89e4034c818723423eaed660e6a957930e608b8586315343891b` |
 | `lean-toolchain` | `1` | `25` | `0o644` | `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` |
-| `s89_heritage_atlas_oracle.py` | `1,287` | `63,540` | `0o644` | `5ccf7b8b016a68e0cbf0719098a610619a4f8d319f3bd56c1caa3f287f1bf911` |
+| `s89_heritage_atlas_oracle.py` | `1,298` | `63,826` | `0o644` | `036d41405142a10dc71e4f70bcefcd3ccd14c105cf108e1d79e3ff36119a99d4` |
 | `verify_s89_heritage_atlas.py` | `1,371` | `56,413` | `0o644` | `69aac984fa264be52a4d62b0da2238ebcfe1aa1773a0c4a75e10a32c22be332f` |
-| `test_s89_heritage_atlas_r5.py` | `1,503` | `81,089` | `0o644` | `f3588deedb9dc20e4da412f2cfca1392c4f465621266daa828619a4c5f29909d` |
-| `s89_heritage_atlas_certificate.json` | `1` | `50,727` | `0o644` | `c1516abf5cf57882db13190a2176ed68c40da02305f6cb37f1bffd0729513f0d` |
+| `test_s89_heritage_atlas_r5.py` | `1,517` | `82,375` | `0o644` | `9a804473d7b59a30df7a7074cd0d71fe4cb4f929edb42c9638113f156276a527` |
+| `s89_heritage_atlas_certificate.json` | `1` | `50,599` | `0o644` | `26aea7f3b307b8c72613688ccc25636c9a09f6b1a335758d95fa9a17e120011e` |
 | `REPORT.md` | — | — | `0o644` | *(pinned in root `verify_all_standalone.py`)* |
