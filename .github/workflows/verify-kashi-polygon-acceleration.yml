@@ -1,0 +1,43 @@
+name: verify-kashi-polygon-acceleration
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-kashi-polygon-acceleration:
+    name: al-Kashi polygon acceleration, exact intervals & R5 suite (3 isolated modes)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Run R5 test suite & verifier in 3 isolated modes
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          STUDY="studies/kashi-polygon-acceleration"
+          python3 -I -B "${STUDY}/test_kashi_acceleration_r5.py"
+          python3 -I -O -B "${STUDY}/test_kashi_acceleration_r5.py"
+          python3 -I -B -W error "${STUDY}/test_kashi_acceleration_r5.py"
+          python3 -I -B "${STUDY}/verify_kashi_acceleration.py" --standalone > /tmp/ka-mode1.json
+          python3 -I -O -B "${STUDY}/verify_kashi_acceleration.py" --standalone > /tmp/ka-mode2.json
+          python3 -I -B -W error "${STUDY}/verify_kashi_acceleration.py" --standalone > /tmp/ka-mode3.json
+          sha256sum /tmp/ka-mode1.json /tmp/ka-mode2.json /tmp/ka-mode3.json
+          test "$(sha256sum < /tmp/ka-mode1.json)" = "$(sha256sum < /tmp/ka-mode2.json)"
+          test "$(sha256sum < /tmp/ka-mode1.json)" = "$(sha256sum < /tmp/ka-mode3.json)"
+          cmp -s /tmp/ka-mode1.json "${STUDY}/kashi_acceleration_certificate.json"
+          python3 -I -B "${STUDY}/verify_kashi_acceleration.py" --check "${STUDY}/kashi_acceleration_certificate.json"
