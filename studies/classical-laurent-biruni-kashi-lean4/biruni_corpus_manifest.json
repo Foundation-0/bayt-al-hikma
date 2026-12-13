@@ -1,0 +1,39 @@
+{
+  "anchor_file_sha256": "eeffe3c912d8f4037b5e04cfc06abbe6fd9145802ca9009ac0a2ae184621db89",
+  "anchor_internal_sha256": "b3ef0ec9ca71cb378a2d55c7d1364ee963acc2a13f7b19ec817422903a502474",
+  "anchor_rel_path": "../../raw-arabic-scientific-mesh/s92_raw_arabic_anchor.json",
+  "author": "Al-Biruni",
+  "bytes": 155978,
+  "discipline": "astronomy",
+  "global_c2_pairs": {
+    "dotless_rasm": [
+      1210285,
+      253032649
+    ],
+    "raw": [
+      1179697,
+      253032649
+    ],
+    "stem_v1": [
+      1544239,
+      253032649
+    ],
+    "stem_v2": [
+      1565023,
+      253032649
+    ]
+  },
+  "id": "biruni_asturlab",
+  "index": 6,
+  "rel_path": "02_astronomy/openiti_classical_astronomy/full_texts/02_\u0627\u0633\u062a\u064a\u0639\u0627\u0628_\u0627\u0644\u0648\u062c\u0648\u0647_\u0627\u0644\u0645\u0645\u0643\u0646\u0629_\u0641\u064a_\u0635\u0646\u0639\u0629_\u0627\u0644\u0623\u0633.md",
+  "schema": "bayt_al_hikma.biruni_corpus_manifest.v1",
+  "sha256": "be393fecf6d0394af949c305d5c31e9621abd48d61b5537d6e83547d87eba666",
+  "title_en": "Istiab al-Wujuh fi Sanat al-Asturlab",
+  "token_count": 15907,
+  "vocab_sizes": {
+    "dotless_rasm": 2808,
+    "raw": 3110,
+    "stem_v1": 2013,
+    "stem_v2": 1891
+  }
+}
