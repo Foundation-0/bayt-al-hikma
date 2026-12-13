@@ -1,0 +1,137 @@
+{
+  "canonical_json_bytes": 3324,
+  "payload": {
+    "axiom_verification_mode": "LIVE_LEAN_LITERAL_EMPTY",
+    "benchmarks": {
+      "H1_summary": {
+        "bias_ratio_n8_vs_n1": 0.0,
+        "max_double_order_residual": 1e-15,
+        "max_nonresonant_residual_n8": 1e-15,
+        "min_dc_retention_ratio": 1.0,
+        "min_resonance_retention_ratio": 0.999999999999995
+      },
+      "H2_summary": {
+        "all_cayley_unit_norm_exact_zero": true,
+        "all_unimodular_steps_ok": true,
+        "dominance_fraction": 1.0,
+        "dominance_wins": 32,
+        "geomean_gain_dyadic_q1024": 197.791677,
+        "geomean_gain_dyadic_q256": 52.519938,
+        "geomean_gain_uniform_q1024": 197.791677,
+        "geomean_gain_uniform_q256": 52.519938,
+        "smoothness_inflation_count": 7,
+        "total_pairs": 32
+      },
+      "H3_summary": {
+        "all_early_late_opposite_signs": true,
+        "max_airy_linear_rel_err_small_eps": 0.01400883,
+        "max_sphere_norm_drift": 0.0,
+        "max_symmetric_phase_drift": 0.0,
+        "min_asymmetric_to_symmetric_ratio": 35230633682800.0,
+        "min_mismatch_abs_drift": 0.000341292741,
+        "min_mismatch_drift_ratio": 3412927409500.0,
+        "min_random_null_abs_drift": 0.002885403386
+      },
+      "H4_summary": {
+        "collinear_positive_span_feasible": false,
+        "harrison_linear_coeff_exact": "0/1",
+        "harrison_net_span_exact": "1/1",
+        "harrison_quad_coeff_exact": "51/8000000000",
+        "harrison_quad_nonzero": true,
+        "harrison_vs_steel_gain": 43.921569,
+        "miscalibration_degradation_ratio": 4.165686,
+        "pcwsc_2d_first_order_exact": "0/1",
+        "pcwsc_2d_second_order_positive": true,
+        "pcwsc_3d_both_exact_zero": true,
+        "trimaterial_max_drift_exact": "0/1",
+        "trimaterial_net_span_exact": "1/1"
+      },
+      "canonical_json_bytes": 22262,
+      "payload_sha256": "2436a5b06c984d311ab6247221eb208c10756092c6396a200152971e3c21cf1b",
+      "three_x_isolated_exact": true
+    },
+    "energy_power_status": "CPU_ONLY_NO_ENERGY_OR_GPU_CLAIMS",
+    "experiment_id": "EXP-HOROLOGY-OPERATORS-V1",
+    "gate_verification_scope": {
+      "external_cli_gates_required": [
+        "lake_build_zero_warnings",
+        "leanchecker_fresh_rc0",
+        "aletheia_audit_check_pass",
+        "three_x_isolated_python_parity",
+        "sha256sums_verified"
+      ],
+      "in_script": [
+        "KG-HO-1",
+        "KG-HO-2",
+        "KG-HO-3",
+        "KG-HO-4",
+        "KG-HO-5",
+        "KG-HO-6"
+      ]
+    },
+    "hygiene": {
+      "file_count": 14,
+      "ok": true,
+      "oracle_audited": true,
+      "oracle_zero_floats_ast_ok": true,
+      "violations": []
+    },
+    "integrity_ok": true,
+    "kg5_subchecks": {
+      "collinear_infeasible": true,
+      "harrison_linear_zero": true,
+      "harrison_net_span_one": true,
+      "harrison_quad_nonzero": true,
+      "harrison_vs_steel_ge_100x": false,
+      "miscal_degradation_ge_10x": false,
+      "pcwsc_quadratic_witness": true,
+      "trimaterial_exact_zero": true
+    },
+    "kill_gate_results": {
+      "KG-HO-1": true,
+      "KG-HO-2": true,
+      "KG-HO-3": true,
+      "KG-HO-4": true,
+      "KG-HO-5": false,
+      "KG-HO-6": true
+    },
+    "kill_gates_passed_count": 5,
+    "kill_gates_total": 6,
+    "lean_audit": {
+      "domain_theorems_sections_1_6": 144,
+      "live": {
+        "executed": true,
+        "lake_build_rc": 0,
+        "lake_build_warnings": 0,
+        "lean_bin_sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+        "lean_bin_sha256_matches_pinned": true,
+        "leanchecker_horology_rc": 0,
+        "leanchecker_verify_rc": 0,
+        "literal_empty_axioms_count": 240,
+        "verify_axioms_rc": 0
+      },
+      "live_ok": true,
+      "packages_count": 0,
+      "run_live_lean": true,
+      "static_ok": true,
+      "total_public_theorems": 240,
+      "violations": []
+    },
+    "novelty_tier": "N0",
+    "oracle": {
+      "all_exact_q_checks_pass": true,
+      "canonical_json_bytes": 2274,
+      "payload_sha256": "9dbeed474899b1c883772600fc367ddf2e03d77902a88a511f740f07a8135a53",
+      "three_x_isolated_exact": true
+    },
+    "prereg_sha256": "019f9a881e7aa4be61fb0f7c40b2ded1a9cd89468a1d9f0961431aec1e51981b",
+    "r5_unittest": {
+      "all_3x_passed": true,
+      "count_passed": 16,
+      "executed": true
+    },
+    "schema": "horology_stage1_verdict.v1",
+    "verdict": "PARTIAL"
+  },
+  "payload_sha256": "5caf485b1bac1686cd4f215aa9e77a683e21469d215a904a01295f0063102653"
+}
