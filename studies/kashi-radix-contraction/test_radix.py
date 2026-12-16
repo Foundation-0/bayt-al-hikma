@@ -148,6 +148,40 @@ class Proofs(unittest.TestCase):
             self.assertEqual(bool(missed), g < 3)
             self.assertEqual(any(m[1] == "quotient" for m in missed), g == 0)
 
+    def test_raised_divisor(self):
+        table = self.data["transmission"]
+        for name, value, digits in [
+            ("table2", table["sine3"], [r[0] for r in table["table2"]]),
+            ("corrected", sine(3)[0] * 60, DIGITS[:10]),
+        ]:
+            for g, misses in enumerate(self.data["raised_errors"][name]):
+
+                def store(x):
+                    return quantise(x, 60 ** (9 + g), False)
+
+                failures = []
+                for j in range(10):
+                    p = R(packed(digits[:j]), 60 ** max(0, j - 1))
+                    sq = store(p * p)
+                    cube = store(sq * p)
+                    total = 900 * store(value) + cube
+                    ref = 900 * value + p**3
+                    quotient = store(total / 45)
+                    for label, got, target in [
+                        ("square", sq, p * p),
+                        ("cube", cube, p**3),
+                        ("constant", 900 * store(value), 900 * value),
+                        ("sum", total, ref),
+                        ("div45", quotient, ref / 45),
+                        ("shift", store(quotient / 60), ref / 2700),
+                    ]:
+                        diff = got * 60**9 // 1 - target * 60**9 // 1
+                        if diff:
+                            failures.append([j + 1, label, diff])
+                self.assertEqual(misses, failures)
+                self.assertFalse(any(m[1] == "shift" for m in misses))
+                self.assertEqual(bool(misses), g < (1 if name == "table2" else 3))
+
     def test_locks_and_orbits(self):
         for angle in (1, 29):
             data = self.data["branches"][str(angle)]
@@ -172,6 +206,18 @@ class Proofs(unittest.TestCase):
                         result = quantise(R(path[-1], n), BASE, near)
                         target = quantise(sine(angle)[0], BASE, near)
                         self.assertEqual((result - target) * BASE, error)
+
+    def test_absorption(self):
+        for i in range(-30, 31):
+            a = R(i, 60)
+            c = 3 * a - 4 * a**3
+            for j in range(31 - abs(i)):
+                r = R(j, 60)
+                radius_bound = (1 - 4 * a * a) * r - 4 * abs(a) * r * r - 4 * r**3 / 3
+                margin = min((c - v.F(a - r)) / 3, (v.F(a + r) - c) / 3)
+                self.assertEqual(margin, radius_bound)
+                self.assertTrue(0 <= margin <= (1 - abs(c)) / 3)
+                self.assertEqual(margin == (1 - abs(c)) / 3, abs(i) + j == 30)
 
     def test_windows(self):
         for n, down, up in self.data["windows"]:

@@ -111,6 +111,15 @@ These are specified arithmetic experiments. The historical quotient uses a shift
 
 Thus **one** extra place suffices and is necessary for the quotient, square, cube and $4p^3$ together. **Three** are necessary and sufficient if both scaled terms and their sum must also agree. With zero guards the wrong quotient at step ten changes the next digit. Success means the emitted digit is right at each step, so induction justifies reusing the reference prefixes. For larger widths nested floors of these nonnegative operations increase towards the exact expressions, so agreement persists. No number of working places repairs a wrong input. Even the exact chord and Sine recurrences need not produce mutually consistent rounded prefixes.
 
+**Return to the raised divisor.** At radius 60 the ten unit places become parts and nine fractional places. In `raised_errors` we repeat the comparison with the Sine stored at $9+g$ places. Floor the square, the cube formed from it, the division of $900\,\mathrm{Sin}\,3^\circ+Y^3$ by 45, then the shift down one place, all at this same working precision. Compare each with its full-precision counterpart floored to nine places, including the constant and the undivided sum.
+
+| Input | Minimum $g$ for the shifted result | For the quotient before shifting | For all intermediates |
+|---|---:|---:|---:|
+| Table 2 as transmitted | 0 | 0 | 1 |
+| Corrected interval | 0 | 3 | 3 |
+
+For the transmitted input the unguarded cube loses one last place at steps 9 and 10. With the corrected input even two guards leave the unshifted quotient one low at step 6. The shift absorbs that error. These are minima for a fixed working width throughout the prefix calculation. They do not establish how many places any historical calculator kept.
+
 A different experiment fixes the working grid for the entire orbit from zero. **Fused** rounds only $T_c$. **Staged** stores $c$, $p^2$, the product of the stored square with $p$, and the final $(c+4p^3)/3$, each by the specified rule. Both endpoints of the radical bracket give identical paths. After stabilisation apply the same rule to ten places. Errors below are signed differences from the ten-place target, in units of $60^{-10}$. The three entries use $g=0,1,2$. The count belongs to the fused map at $g=0$.
 
 | Arc | Rule | Central locks | Fused errors | Staged errors |

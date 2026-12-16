@@ -159,6 +159,35 @@ def guard_errors(c, g):
     return misses
 
 
+def raised_errors(sine, g):
+    """Radius 60. Keep the division by 45 and subsequent shift distinct."""
+    base = 60**9
+    scale = base * 60**g
+    stored = scaled(sine, scale)
+    misses = []
+    prefix = Q(0)
+    for j in range(10):
+        i = scaled(prefix, scale)
+        square = i * i // scale
+        cube = square * i // scale
+        total = 900 * stored + cube
+        divided = total // 45
+        exact = 900 * sine + prefix**3
+        for name, got, ref in [
+            ("square", square, prefix**2),
+            ("cube", cube, prefix**3),
+            ("constant", 900 * stored, 900 * sine),
+            ("sum", total, exact),
+            ("div45", divided, exact / 45),
+            ("shift", divided // 60, exact / 2700),
+        ]:
+            delta = got // 60**g - scaled(ref, base)
+            if delta:
+                misses.append([j + 1, name, delta])
+        prefix = Q(scaled(exact / 2700, 60**j), 60**j)
+    return misses
+
+
 def orbit(c, n, bias, staged):
     """Zero seed. Exact integer equivalent of rounding with step 1/n."""
     i = 0
@@ -334,11 +363,17 @@ def certificate():
     angles = constants()
     low, high = angles[1]
     prefix = agree(corrected(low), corrected(high))
+    source = historical()
+    raised = {"table2": [], "corrected": []}
     guards = []
     for g in range(4):
         n = TEN * 60**g
         agree(scaled(low, n), scaled(high, n))
         guards.append(agree(guard_errors(low, g), guard_errors(high, g)))
+        raised["corrected"].append(
+            agree(raised_errors(60 * low, g), raised_errors(60 * high, g))
+        )
+        raised["table2"].append(raised_errors(source["sine3"], g))
     branches = {str(a): dynamics(l, h) for a, (l, h) in angles.items()}
     radices = {}
     for b in (2, 10, 60):
@@ -356,7 +391,8 @@ def certificate():
         for c in (1 - Q(2, n), 1 - Q(3, 2 * n), 1 - Q(1, n), Q(1)):
             fold.append([n, c, locks(c, n, 0), locks(c, n, HALF)])
     return dict(
-        transmission=historical(),
+        transmission=source,
+        raised_errors=raised,
         inputs=angles,
         corrected=prefix,
         ten_place_errors=guards,
