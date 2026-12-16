@@ -1,0 +1,47 @@
+{
+  "checks": 51025,
+  "failures": 0,
+  "paraboloid_ratio": "8/15",
+  "sha256": "e29ab62fc14e9ba5a6ee41d82b28460f480ee488dc98e66500e9e04085a90001",
+  "study": "haytham-tusi-faulhaber-discriminant",
+  "telescoping_range": {
+    "m": [
+      0,
+      12
+    ],
+    "n": [
+      0,
+      60
+    ]
+  },
+  "tusi_grid": [
+    -30,
+    30
+  ],
+  "wall_primes": [
+    3,
+    5,
+    7,
+    11,
+    13,
+    17,
+    19,
+    23,
+    29,
+    31,
+    37,
+    41,
+    43,
+    47,
+    53,
+    59,
+    61,
+    67,
+    71,
+    73,
+    79,
+    83,
+    89,
+    97
+  ]
+}
