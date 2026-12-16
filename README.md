@@ -1,6 +1,6 @@
 # Bayt al-Ḥikma — Classical Arabic Corpus Analyses & Polymath Pure-$\mathbb{Q}$ Verification
 
-**Website:** <https://foundation-0.github.io/bayt-al-hikma/> (source in [`docs/`](docs/), plain HTML/CSS/JS, no build step; preview with `cd docs && python3 -m http.server 8000`). GitHub Pages serves `main` branch, `/docs` folder.
+**Website:** <https://bayt-al-hikma.fdn0.org/> (source in [`docs/`](docs/), plain HTML/CSS/JS, no build step; preview with `cd docs && python3 -m http.server 8000`). GitHub Pages serves `main` branch, `/docs` folder.
 
 > **Scope, Execution Honesty & Law-4 `N0` Default**
 >
