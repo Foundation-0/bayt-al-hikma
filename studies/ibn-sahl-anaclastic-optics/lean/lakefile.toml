@@ -1,0 +1,10 @@
+name = "ibn-sahl-anaclastic-optics"
+version = "0.1.0"
+packages = []
+defaultTargets = ["IbnSahlAnaclastic", "VerifyAxioms"]
+
+[[lean_lib]]
+name = "IbnSahlAnaclastic"
+
+[[lean_lib]]
+name = "VerifyAxioms"
