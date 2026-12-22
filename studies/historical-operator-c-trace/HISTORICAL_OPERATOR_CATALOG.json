@@ -1,0 +1,1464 @@
+{
+ "schema": "hist_trace.historical_operator_catalog.v1",
+ "feature_vocabulary": [
+  "sos_margin",
+  "discriminant_cusp",
+  "positivity_cone",
+  "cubic_extremum",
+  "quartic_obstruction",
+  "conic_intersection",
+  "sym_skew_split",
+  "phase_cancellation",
+  "walsh_hadamard_character",
+  "finite_difference",
+  "power_sum_bernoulli",
+  "fixed_point_contraction",
+  "formal_power_series",
+  "continued_fraction_rational_approx",
+  "variational_caustic",
+  "refraction_extremal_path",
+  "modular_congruence_sieve",
+  "elliptic_congruent_curve",
+  "binomial_pascal_recurrence",
+  "geodesic_projection",
+  "matrix_lifting_candidate",
+  "noncommutative_obstruction",
+  "sector_conditioning",
+  "exact_rational"
+ ],
+ "historical_operators": [
+  {
+   "id": "tusi_planar_couple_curl_annihilation",
+   "scholar": "Nasir al-Din al-Tusi",
+   "century_ce": 13,
+   "source_repo": "bayt-al-hikma",
+   "source_file": "heritage-exact-operators/HeritageExactOperators.lean",
+   "bare_formula": "Tusi couple: x=2a*cos t, y=0 identically in plane; matrix curl annihilation at (a,b)=(3/5,4/5), trace 6/5 preserved",
+   "degree": 2,
+   "arity_dim": 2,
+   "features": [
+    "sym_skew_split",
+    "phase_cancellation",
+    "exact_rational",
+    "matrix_lifting_candidate"
+   ],
+   "symmetry_group": "SO(2)",
+   "modern_equivalent_class": "trace_one_gram_axial_envelope",
+   "unopened_higher_branch": "rank-4 Gram SOS margin and noncommutative matrix lift of the couple",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "tusi_spherical_hippopede_obstruction",
+   "scholar": "Nasir al-Din al-Tusi",
+   "century_ce": 13,
+   "source_repo": "bayt-al-hikma",
+   "source_file": "heritage-exact-operators/HeritageExactOperators.lean",
+   "bare_formula": "spherical hippopede deviations all nonzero while rotation norms stay exactly 1 (unit_norm_q=1)",
+   "degree": 4,
+   "arity_dim": 3,
+   "features": [
+    "quartic_obstruction",
+    "positivity_cone",
+    "geodesic_projection",
+    "exact_rational"
+   ],
+   "symmetry_group": "SO(3)",
+   "modern_equivalent_class": "so3_gram_rotation_envelope",
+   "unopened_higher_branch": "rank-4 hippopede SOS certificate and curl-annihilation lift to su(2)",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "kashi_cubic_banach_contraction",
+   "scholar": "Ghiyath al-Din Jamshid al-Kashi",
+   "century_ce": 15,
+   "source_repo": "bayt-al-hikma",
+   "source_file": "heritage-exact-operators/HeritageExactOperators.lean",
+   "bare_formula": "F_s(x)=(s+4x^3)/3 maps [0,m] to itself, |F'|<=q=4m^2=1/625; sin 1 deg bracketed to 12 decimals in 4 iterations",
+   "degree": 3,
+   "arity_dim": 1,
+   "features": [
+    "fixed_point_contraction",
+    "cubic_extremum",
+    "exact_rational",
+    "sector_conditioning"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "fixed_point_cubic_root_envelope",
+   "unopened_higher_branch": "quartic/quintic chord contraction (sin 1/5 deg) and vector-valued Banach lift",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "kashi_rationalized_chord_identity",
+   "scholar": "Ghiyath al-Din Jamshid al-Kashi",
+   "century_ce": 15,
+   "source_repo": "bayt-al-hikma",
+   "source_file": "heritage-exact-operators/HeritageExactOperators.lean",
+   "bare_formula": "rationalized chord witnesses c^2+s^2 with (c,s)=(6/5,8/5),(10/13,24/13),(14/25,48/25); c_next^2 in {2/5,2/13,2/25}",
+   "degree": 2,
+   "arity_dim": 2,
+   "features": [
+    "conic_intersection",
+    "exact_rational",
+    "continued_fraction_rational_approx"
+   ],
+   "symmetry_group": "SO(2)",
+   "modern_equivalent_class": "pythagorean_chord_parametrization",
+   "unopened_higher_branch": "simultaneous multi-angle chord lattice and Gram-matrix lift",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "kashi_cancellation_bitwidth_wall",
+   "scholar": "Ghiyath al-Din Jamshid al-Kashi",
+   "century_ce": 15,
+   "source_repo": "bayt-al-hikma",
+   "source_file": "heritage-exact-operators/HeritageExactOperators.lean",
+   "bare_formula": "naive cancellation loses 4,12,22,54,64 bits at halving steps k=1,5,10,26,31; IEEE-754 53-bit wall exceeded at k=26",
+   "degree": 1,
+   "arity_dim": 1,
+   "features": [
+    "phase_cancellation",
+    "finite_difference",
+    "sector_conditioning"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "subtractive_cancellation_wall",
+   "unopened_higher_branch": "exact bit-width accounting for higher-order (quartic) correction terms",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "khayyam_cubic_discriminant_trichotomy",
+   "scholar": "Omar Khayyam",
+   "century_ce": 12,
+   "source_repo": "bayt-al-hikma",
+   "source_file": "heritage-exact-operators/HeritageExactOperators.lean",
+   "bare_formula": "depressed cubic u^3+pu+q: discriminant trichotomy {ONE_REAL_ROOT, THREE_REAL_ROOTS, CUSP} e.g. disc=-31,-76; 14 cubics catalogued",
+   "degree": 3,
+   "arity_dim": 2,
+   "features": [
+    "discriminant_cusp",
+    "cubic_extremum",
+    "modular_congruence_sieve",
+    "exact_rational"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "cubic_root_classification_cone",
+   "unopened_higher_branch": "quartic discriminant cusp and stratified root-count sheaf",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "khayyam_klein_angle_defect",
+   "scholar": "Omar Khayyam",
+   "century_ce": 12,
+   "source_repo": "bayt-al-hikma",
+   "source_file": "heritage-exact-operators/HeritageExactOperators.lean",
+   "bare_formula": "Klein-model acute/obtuse angle defect: euclidean_cos_summit vs hyperbolic sign split (spherical_obtuse_sign)",
+   "degree": 2,
+   "arity_dim": 2,
+   "features": [
+    "discriminant_cusp",
+    "geodesic_projection",
+    "sym_skew_split"
+   ],
+   "symmetry_group": "SO(2,1)",
+   "modern_equivalent_class": "hyperbolic_gram_signature_split",
+   "unopened_higher_branch": "rank-3 indefinite Gram envelope and CAT(0) det(G)=-1/4 lift",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "s33_cubic_mod8_obstruction",
+   "scholar": "Leonardo of Pisa (Fibonacci)",
+   "century_ce": 13,
+   "source_repo": "bayt-al-hikma",
+   "source_file": "heritage-exact-operators/HeritageExactOperators.lean",
+   "bare_formula": "4x^3+2x+1: all even-q residues equal 4 mod 8, hence no rational root (mod-8 sieve); x^3+3x-1 mod 2 obstruction",
+   "degree": 3,
+   "arity_dim": 1,
+   "features": [
+    "modular_congruence_sieve",
+    "discriminant_cusp",
+    "exact_rational"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "finite_field_root_obstruction",
+   "unopened_higher_branch": "quartic mod-p root obstructions and noncommutative (matrix) root sieve",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "haytham_reflection_hyperbola_quartic",
+   "scholar": "Ibn al-Haytham (Alhazen)",
+   "century_ce": 11,
+   "source_repo": "bayt-al-hikma",
+   "source_file": "heritage-exact-operators/HeritageExactOperators.lean",
+   "bare_formula": "Alhazen mirror problem: circle x^2+y^2=1 intersected with reflection hyperbola gives quartic; exact rational parametrization P=(1-t^2,2t)/(1+t^2)",
+   "degree": 4,
+   "arity_dim": 2,
+   "features": [
+    "conic_intersection",
+    "quartic_obstruction",
+    "refraction_extremal_path",
+    "exact_rational"
+   ],
+   "symmetry_group": "SO(2)",
+   "modern_equivalent_class": "specular_conic_intersection_quartic",
+   "unopened_higher_branch": "rank-4 specular Gram envelope and multi-mirror (N>2) quartic system",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "haytham_ferrari_resolvent_mod3",
+   "scholar": "Ibn al-Haytham (Alhazen)",
+   "century_ce": 11,
+   "source_repo": "bayt-al-hikma",
+   "source_file": "heritage-exact-operators/HeritageExactOperators.lean",
+   "bare_formula": "Ferrari resolvent cubic of the Alhazen quartic is irreducible mod 3; asymmetric quartic 9t^4+4t^3-36t^2+4t+3 has 0 rational roots",
+   "degree": 4,
+   "arity_dim": 1,
+   "features": [
+    "quartic_obstruction",
+    "modular_congruence_sieve",
+    "discriminant_cusp"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "resolvent_cubic_irreducibility",
+   "unopened_higher_branch": "Galois-group stratification of specular quartics and matrix resolvent lift",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "farisi_rainbow_caustic_order",
+   "scholar": "Kamal al-Din al-Farisi",
+   "century_ce": 14,
+   "source_repo": "bayt-al-hikma",
+   "source_file": "heritage-exact-operators/HeritageExactOperators.lean",
+   "bare_formula": "rainbow caustic: strict ordering of refraction extremal paths through the spherical drop (primary/secondary bow order strict)",
+   "degree": 4,
+   "arity_dim": 3,
+   "features": [
+    "variational_caustic",
+    "refraction_extremal_path",
+    "quartic_obstruction",
+    "positivity_cone"
+   ],
+   "symmetry_group": "SO(3)",
+   "modern_equivalent_class": "maxwell_point_charge_caustic",
+   "unopened_higher_branch": "N-drop caustic ordering and rank-4 Gram envelope of ray families",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "biruni_geodesy_dip_pole",
+   "scholar": "Abu al-Rayhan al-Biruni",
+   "century_ce": 11,
+   "source_repo": "bayt-al-hikma",
+   "source_file": "heritage-exact-operators/HeritageExactOperators.lean",
+   "bare_formula": "mountain-dip geodesy: earth radius 28167341479/2200 cubits, height 130411/200 cubits, dip arc cos = 215989/216000; pole amplification of small angles",
+   "degree": 2,
+   "arity_dim": 2,
+   "features": [
+    "geodesic_projection",
+    "exact_rational",
+    "continued_fraction_rational_approx",
+    "sector_conditioning"
+   ],
+   "symmetry_group": "SO(2)",
+   "modern_equivalent_class": "geodesic_dip_reconstruction",
+   "unopened_higher_branch": "3D terrain Gram envelope and refraction-corrected dip operator",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "thabit_amicable_universal_identity",
+   "scholar": "Thabit ibn Qurra",
+   "century_ce": 9,
+   "source_repo": "bayt-al-hikma",
+   "source_file": "heritage-exact-operators/HeritageExactOperators.lean",
+   "bare_formula": "n=2 rule: p=3*2^(n-1)-1, q=3*2^n-1, r=9*2^(2n-1)-1 all prime gives amicable pair; (220,284) verified; universal identity exact",
+   "degree": 2,
+   "arity_dim": 3,
+   "features": [
+    "modular_congruence_sieve",
+    "exact_rational",
+    "power_sum_bernoulli"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "prime_triple_sieve",
+   "unopened_higher_branch": "higher-n amicable rules and elliptic-curve lift of the divisibility conditions",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "thabit_n3_primality_obstruction",
+   "scholar": "Thabit ibn Qurra",
+   "century_ce": 9,
+   "source_repo": "bayt-al-hikma",
+   "source_file": "heritage-exact-operators/HeritageExactOperators.lean",
+   "bare_formula": "n=3 boundary: r=287=7*41 composite, so the n=3 amicable rule fails; factorization obstruction certified",
+   "degree": 2,
+   "arity_dim": 3,
+   "features": [
+    "modular_congruence_sieve",
+    "discriminant_cusp",
+    "exact_rational"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "composite_boundary_classification",
+   "unopened_higher_branch": "systematic n-classification and congruent-number elliptic curve branch",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "khazini_hydrostatic_alloy_inverse",
+   "scholar": "Abd al-Rahman al-Khazini",
+   "century_ce": 12,
+   "source_repo": "bayt-al-hikma",
+   "source_file": "heritage-exact-operators/HeritageExactOperators.lean",
+   "bare_formula": "hydrostatic balance: exact inverse problem recovering alloy composition from weight in air/water (khazini_alloy_inverse_cases)",
+   "degree": 1,
+   "arity_dim": 2,
+   "features": [
+    "exact_rational",
+    "fixed_point_contraction",
+    "matrix_lifting_candidate",
+    "sector_conditioning"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "inverse_mixture_linear_system",
+   "unopened_higher_branch": "multi-fluid (N>2) inverse problem and Gram-matrix conditioning lift",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "nafis_septal_schur_rerouting",
+   "scholar": "Ibn al-Nafis",
+   "century_ce": 13,
+   "source_repo": "bayt-al-hikma",
+   "source_file": "heritage-exact-operators/HeritageExactOperators.lean",
+   "bare_formula": "pulmonary circuit as conductance network: intact septum det=14 vs Schur-rerouted det=97/5 with w=(2,7,3/5); fail-closed rerouting firewall",
+   "degree": 2,
+   "arity_dim": 3,
+   "features": [
+    "sym_skew_split",
+    "sector_conditioning",
+    "matrix_lifting_candidate",
+    "noncommutative_obstruction"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "network_schur_complement_rerouting",
+   "unopened_higher_branch": "noncommutative flow rerouting and rank-4 conductance Gram lift",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "farabi_musical_interval_ratios",
+   "scholar": "Abu Nasr al-Farabi",
+   "century_ce": 10,
+   "source_repo": "bayt-al-hikma",
+   "source_file": "studies/exact-classical-harmonic-optical-contraction-witnesses/classical_witnesses_certificate.json",
+   "bare_formula": "Kitab al-Musiqa al-Kabir intervals: fifth 3/2, fourth 4/3, limma 256/243, apotome 2187/2048, Zalzal third 27/22, neutral 12/11, comma 531441/524288>1",
+   "degree": 1,
+   "arity_dim": 1,
+   "features": [
+    "exact_rational",
+    "modular_congruence_sieve",
+    "phase_cancellation"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "just_intonation_ratio_lattice",
+   "unopened_higher_branch": "17+ step scale comma classification and Walsh-Hadamard character lift of the ratio lattice",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "alhazen_quartic_rational_root_obstruction",
+   "scholar": "Ibn al-Haytham (Alhazen)",
+   "century_ce": 11,
+   "source_repo": "bayt-al-hikma",
+   "source_file": "studies/exact-classical-harmonic-optical-contraction-witnesses/classical_witnesses_certificate.json",
+   "bare_formula": "Alhazen quartics (classic 3,-7,-18,-1,1 and asymmetric 9,4,-36,4,3) have 0 rational roots; symmetric t=0 root verified",
+   "degree": 4,
+   "arity_dim": 1,
+   "features": [
+    "quartic_obstruction",
+    "modular_congruence_sieve",
+    "conic_intersection"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "specular_quartic_root_sieve",
+   "unopened_higher_branch": "Galois stratification of reflection quartics and noncommutative mirror lift",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "buzjani_isoperimetric_ratios",
+   "scholar": "Abu al-Wafa al-Buzjani",
+   "century_ce": 10,
+   "source_repo": "bayt-al-hikma",
+   "source_file": "studies/exact-classical-harmonic-optical-contraction-witnesses/classical_witnesses_certificate.json",
+   "bare_formula": "On Isoperimetric Figures: area/p^2 ratios triangle 1/432 < square 1/256 < hexagon 1/192; hex/square=4/3, hex/triangle=9/4",
+   "degree": 2,
+   "arity_dim": 1,
+   "features": [
+    "positivity_cone",
+    "sos_margin",
+    "exact_rational",
+    "variational_caustic"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "isoperimetric_posivity_cone",
+   "unopened_higher_branch": "n-gon isoperimetric SOS margins and Gram-envelope lift to curved figures",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "biruni_earth_radius_cubits",
+   "scholar": "Abu al-Rayhan al-Biruni",
+   "century_ce": 11,
+   "source_repo": "bayt-al-hikma",
+   "source_file": "studies/exact-classical-harmonic-optical-contraction-witnesses/classical_witnesses_certificate.json",
+   "bare_formula": "Tahdid Nihayat al-Amakin: earth radius 12803337.0359 cubits vs reported integer 12803337, within 1 cubit (abs diff 79/2200)",
+   "degree": 2,
+   "arity_dim": 2,
+   "features": [
+    "geodesic_projection",
+    "exact_rational",
+    "continued_fraction_rational_approx"
+   ],
+   "symmetry_group": "SO(2)",
+   "modern_equivalent_class": "geodesic_dip_reconstruction",
+   "unopened_higher_branch": "refraction-and-terrain corrected radius operator and 3D Gram lift",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "karaji_samawal_laurent_valuation",
+   "scholar": "al-Karaji & al-Samaw'al al-Maghribi",
+   "century_ce": 11,
+   "source_repo": "bayt-al-hikma",
+   "source_file": "studies/exact-classical-harmonic-optical-contraction-witnesses/classical_witnesses_certificate.json",
+   "bare_formula": "Laurent polynomial valuation v0: v0(f)=-2, v0(g)=-1, v0(f+g)=-2, v0(fg)=-3; archimedean |x|^2 sum 283/4 breaks the ultrametric inequality",
+   "degree": 2,
+   "arity_dim": 2,
+   "features": [
+    "formal_power_series",
+    "noncommutative_obstruction",
+    "exact_rational",
+    "sector_conditioning"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "valuation_theory_obstruction",
+   "unopened_higher_branch": "non-archimedean Gram norms and matrix-valued valuation lift",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "qin_jiushao_crt_bijection",
+   "scholar": "Qin Jiushao",
+   "century_ce": 13,
+   "source_repo": "bayt-al-hikma",
+   "source_file": "studies/exact-classical-harmonic-optical-contraction-witnesses/classical_witnesses_certificate.json",
+   "bare_formula": "Chinese remainder theorem: coprime moduli 4,5 give bijection of size 20; non-coprime 4,6 feasible set size 12; Pisano zeros mod (2,3,6)",
+   "degree": 1,
+   "arity_dim": 2,
+   "features": [
+    "modular_congruence_sieve",
+    "exact_rational",
+    "sector_conditioning"
+   ],
+   "symmetry_group": "Z/nZ",
+   "modern_equivalent_class": "crt_residue_lattice",
+   "unopened_higher_branch": "multi-modulus residue Gram lattice and non-coprime obstruction classification",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "kindi_doubling_scale_gromov_split",
+   "scholar": "Ya'qub ibn Ishaq al-Kindi",
+   "century_ce": 9,
+   "source_repo": "bayt-al-hikma",
+   "source_file": "studies/exact-classical-harmonic-optical-contraction-witnesses/classical_witnesses_certificate.json",
+   "bare_formula": "2^k compounding scale (1,2,4,8,16): 2-adic tree Z/8Z has Gromov delta=0 while C4 cycle has delta=1, separating tree from cycle metrics",
+   "degree": 1,
+   "arity_dim": 1,
+   "features": [
+    "binomial_pascal_recurrence",
+    "geodesic_projection",
+    "exact_rational"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "gromov_hyperbolicity_split",
+   "unopened_higher_branch": "higher-cycle delta classification and fractal (incentre-lattice) metric lift",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "sina_humoral_grid_boundary",
+   "scholar": "Ibn Sina",
+   "century_ce": 11,
+   "source_repo": "bayt-al-hikma",
+   "source_file": "studies/exact-classical-harmonic-optical-contraction-witnesses/classical_witnesses_certificate.json",
+   "bare_formula": "Canon 3x3 humoral taste grid (9 discrete cells): honest-boundary certificate; zero metric tensor, zero negative curvature, EXACT_SCOPE_OBSTRUCTION disposition",
+   "degree": 2,
+   "arity_dim": 2,
+   "features": [
+    "sector_conditioning",
+    "matrix_lifting_candidate",
+    "noncommutative_obstruction"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "discrete_grid_scope_obstruction",
+   "unopened_higher_branch": "continuous taste-space Gram envelope and curvature lift beyond the 3x3 grid",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "hurwitz_quaternion_norm_composition",
+   "scholar": "Adolf Hurwitz (on Greek-Arabic four-square lineage)",
+   "century_ce": 19,
+   "source_repo": "bayt-al-hikma",
+   "source_file": "studies/c1_c2_hurwitz_tusi/lean/F0BaytC1Unify/C1Bridge.lean",
+   "bare_formula": "|AB|^2 = |A|^2|B|^2 for integer quaternions; comm_w(A,B)=|A|^2|B|^2-2|a x b|^2; verified over all 390625 pairs in [-2,2]^8",
+   "degree": 2,
+   "arity_dim": 4,
+   "features": [
+    "sym_skew_split",
+    "matrix_lifting_candidate",
+    "exact_rational",
+    "positivity_cone"
+   ],
+   "symmetry_group": "SU(2)",
+   "modern_equivalent_class": "so3_gram_rotation_envelope",
+   "unopened_higher_branch": "octonionic (nonassociative) norm composition and rank-8 Gram lift",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "tusi_spherical_rotation_adjoint",
+   "scholar": "Nasir al-Din al-Tusi",
+   "century_ce": 13,
+   "source_repo": "bayt-al-hikma",
+   "source_file": "studies/c1_c2_hurwitz_tusi/lean/F0BaytC1Unify/C2Bridge.lean",
+   "bare_formula": "al-Tusi spherical rotation: norm invariance + adjointness exact; hippopede defect obstruction nonzero off the planar slice",
+   "degree": 2,
+   "arity_dim": 3,
+   "features": [
+    "sym_skew_split",
+    "phase_cancellation",
+    "geodesic_projection",
+    "exact_rational"
+   ],
+   "symmetry_group": "SO(3)",
+   "modern_equivalent_class": "so3_gram_rotation_envelope",
+   "unopened_higher_branch": "rank-4 rotation Gram envelope and hippopede SOS certificate",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "dft4_walsh_hadamard_parseval",
+   "scholar": "Classical harmonic atlas (4-point DFT / Walsh-Hadamard)",
+   "century_ce": 20,
+   "source_repo": "bayt-al-hikma",
+   "source_file": "studies/c1_c2_hurwitz_tusi/lean/F0BaytC1Unify/C2Bridge.lean",
+   "bare_formula": "exact 4-point real DFT Parseval (200/200 oracle vectors); 4D/16D Walsh-Hadamard self-adjoint involution H^2=I with Parseval",
+   "degree": 2,
+   "arity_dim": 4,
+   "features": [
+    "walsh_hadamard_character",
+    "sym_skew_split",
+    "phase_cancellation",
+    "exact_rational"
+   ],
+   "symmetry_group": "Z2^4",
+   "modern_equivalent_class": "hadamard_rotation_operator",
+   "unopened_higher_branch": "8D/16D character-table lifts and noncommutative Hadamard rotation branch",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "flux_helicity_projector_algebra",
+   "scholar": "Classical flux-helicity atlas (6x6 projector algebra)",
+   "century_ce": 20,
+   "source_repo": "bayt-al-hikma",
+   "source_file": "studies/c1_c2_hurwitz_tusi/lean/F0BaytC1Unify/C2Bridge.lean",
+   "bare_formula": "2D^2(P0+P+ +P-) = 2D^2 I6 over Pythagorean quadruples kx^2+ky^2+kz^2=D^2; idempotence, pairwise orthogonality, weighted Parseval via BAC-CAB",
+   "degree": 2,
+   "arity_dim": 6,
+   "features": [
+    "matrix_lifting_candidate",
+    "sym_skew_split",
+    "positivity_cone",
+    "exact_rational"
+   ],
+   "symmetry_group": "SO(3)",
+   "modern_equivalent_class": "rank3_spectral_projector_envelope",
+   "unopened_higher_branch": "rank-4+ projector algebra and non-Pythagorean obstruction branch",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "tusi_cubic_margin",
+   "scholar": "Sharaf al-Din al-Tusi",
+   "century_ce": 12,
+   "source_repo": "hist0ria-dead-branch-operators",
+   "source_file": "excavations/other-houses/other_houses_certificate.json",
+   "bare_formula": "max of bx-x^3 on [0,sqrt(b/3)]: 4a^3/27 - x^2(a-x) = (x-2a/3)^2(x+a/3) >= 0 classifies solvability of x^3+ax=b",
+   "degree": 3,
+   "arity_dim": 1,
+   "features": [
+    "sos_margin",
+    "cubic_extremum",
+    "positivity_cone",
+    "discriminant_cusp",
+    "exact_rational"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "trace_one_gram_axial_envelope",
+   "unopened_higher_branch": "quartic_or_rank4_gram_sos_margin_and_matrix_noncommutative_lift",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "liu_hui_cycle_correction",
+   "scholar": "Liu Hui",
+   "century_ce": 3,
+   "source_repo": "hist0ria-dead-branch-operators",
+   "source_file": "excavations/transformed-fits/transformed_fits_certificate.json",
+   "bare_formula": "circle-field rule: add one third of the last difference of polygon areas (192-gon area 196349/625 vs literal 35/625 vs added 36/625); 7/7 figures reproduced by exactly 1 of 12 conventions",
+   "degree": 2,
+   "arity_dim": 1,
+   "features": [
+    "finite_difference",
+    "exact_rational",
+    "fixed_point_contraction"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "subtractive_cancellation_wall",
+   "unopened_higher_branch": "repeated (Romberg-style) extrapolation on the polygon sequence and precision-wall measurement",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "zu_chongzhi_pi_bounds",
+   "scholar": "Zu Chongzhi",
+   "century_ce": 5,
+   "source_repo": "hist0ria-dead-branch-operators",
+   "source_file": "excavations/polygon-wall/polygon_wall_certificate.json",
+   "bare_formula": "3.1415926 < pi < 3.1415927 from 24576-gon with radius 50,000,000 units; first closing upper bound at 49152 sides",
+   "degree": 2,
+   "arity_dim": 1,
+   "features": [
+    "finite_difference",
+    "continued_fraction_rational_approx",
+    "exact_rational"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "polygon_pi_enclosure",
+   "unopened_higher_branch": "accelerated (Seki/Takebe) enclosure and exact digit-wall measurement",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "aryabhata_sine_second_difference",
+   "scholar": "Aryabhata",
+   "century_ce": 6,
+   "source_repo": "hist0ria-dead-branch-operators",
+   "source_file": "excavations/transformed-fits/transformed_fits_certificate.json",
+   "bare_formula": "sine table from second difference: Delta^2 s(n) proportional to s(n) with divisor 225 stated, exact divisor between 233;31 and 233;32 (Nilakantha: 233 1/2)",
+   "degree": 2,
+   "arity_dim": 1,
+   "features": [
+    "finite_difference",
+    "exact_rational",
+    "binomial_pascal_recurrence"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "intrinsic_rotation_recurrence",
+   "unopened_higher_branch": "matrix power-iteration (Buergi Kunstweg) lift and invariant s(n)^2-s(n+1)s(n-1) branch",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "madhava_nilakantha_pi_end_correction",
+   "scholar": "Madhaava & Nilakantha (Kerala school)",
+   "century_ce": 15,
+   "source_repo": "hist0ria-dead-branch-operators",
+   "source_file": "excavations/exact-operators/exact_operators_certificate.json",
+   "bare_formula": "pi/4 = S_n(1) + (-1)^n R(n) with R in {1/(4n), n/(4n^2+1), (n^2+1)/(4n^3+5n)}; n^p E_n limits -1/16, 1/16, -9/64 for p=3,5,7",
+   "degree": 7,
+   "arity_dim": 1,
+   "features": [
+    "formal_power_series",
+    "finite_difference",
+    "phase_cancellation",
+    "continued_fraction_rational_approx"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "kerala_series_end_correction",
+   "unopened_higher_branch": "higher-order end corrections (p=9,11) and Pade/Chebyshev minimax lift",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "jingfang_sixty_pitch_comma",
+   "scholar": "Jing Fang",
+   "century_ce": 1,
+   "source_repo": "hist0ria-dead-branch-operators",
+   "source_file": "excavations/jing-fang-table/jing_fang_table_certificate.json",
+   "bare_formula": "60 pitches by continued fifths: at step 53, 3^53 > 2^84, exact cut-off 176777 vs transmitted 176776; 53 distinct steps mod 53",
+   "degree": 1,
+   "arity_dim": 1,
+   "features": [
+    "modular_congruence_sieve",
+    "exact_rational",
+    "phase_cancellation"
+   ],
+   "symmetry_group": "Z/53Z",
+   "modern_equivalent_class": "comma_inequality_sieve",
+   "unopened_higher_branch": "53-step equal-temperament character lift and multi-comma classification",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "zhu_zaiyu_twelfth_root",
+   "scholar": "Zhu Zaiyu",
+   "century_ce": 16,
+   "source_repo": "hist0ria-dead-branch-operators",
+   "source_file": "excavations/other-houses/other_houses_certificate.json",
+   "bare_formula": "equal temperament: exact twelfth root of two computed digit-by-digit (Lulu jingyi 1584), closing the comma problem exactly",
+   "degree": 2,
+   "arity_dim": 1,
+   "features": [
+    "continued_fraction_rational_approx",
+    "exact_rational",
+    "modular_congruence_sieve"
+   ],
+   "symmetry_group": "Z/12Z",
+   "modern_equivalent_class": "equal_temperament_root_operator",
+   "unopened_higher_branch": "n-th root digit-extraction operator and character-theoretic lift",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "hipparchus_schroeder_count",
+   "scholar": "Hipparchus",
+   "century_ce": -2,
+   "source_repo": "hist0ria-dead-branch-operators",
+   "source_file": "excavations/other-houses/other_houses_certificate.json",
+   "bare_formula": "103049 = bracketings of 10 letters (little Schroeder); triangulations of 11-gon = 4862; transmitted second number 310952 vs computed 310954 (residual 2)",
+   "degree": 1,
+   "arity_dim": 1,
+   "features": [
+    "binomial_pascal_recurrence",
+    "formal_power_series",
+    "exact_rational"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "associahedron_enumeration",
+   "unopened_higher_branch": "higher-dimensional associahedron face enumeration and generating-function lift",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "japanese_theorem_inradii",
+   "scholar": "Japanese temple geometry (sangaku)",
+   "century_ce": 19,
+   "source_repo": "hist0ria-dead-branch-operators",
+   "source_file": "excavations/other-houses/other_houses_certificate.json",
+   "bare_formula": "sum of inscribed-circle radii over any triangulation of a cyclic polygon is invariant; rectangle of incentres for cyclic quadrilaterals (8 rational cases verified exhaustively)",
+   "degree": 2,
+   "arity_dim": 2,
+   "features": [
+    "positivity_cone",
+    "conic_intersection",
+    "exact_rational",
+    "sos_margin"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "incentre_lattice_invariant",
+   "unopened_higher_branch": "fractal incentre lattices and quadrilateral-map branch",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "gougu_incircle_diameter",
+   "scholar": "Nine Chapters ch.9 / Liu Hui commentary",
+   "century_ce": 3,
+   "source_repo": "hist0ria-dead-branch-operators",
+   "source_file": "excavations/other-houses/other_houses_certificate.json",
+   "bare_formula": "gougu (right-triangle) incircle: 8-15-17 triangle gives incircle diameter 6; drawing-dot parameter t*=2-sqrt(2)",
+   "degree": 2,
+   "arity_dim": 2,
+   "features": [
+    "conic_intersection",
+    "exact_rational",
+    "positivity_cone"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "incentre_lattice_invariant",
+   "unopened_higher_branch": "incentre-map fractal iteration and Gram-envelope lift",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "descartes_soddy_gosset_kissing",
+   "scholar": "Descartes / sangaku / Soddy-Gosset",
+   "century_ce": 17,
+   "source_repo": "hist0ria-dead-branch-operators",
+   "source_file": "excavations/other-houses/other_houses_certificate.json",
+   "bare_formula": "Descartes circle theorem (1643) with sangaku tablets; Soddy (1936) and Gosset (1937) n-dimensional kissing-configuration generalization",
+   "degree": 2,
+   "arity_dim": 3,
+   "features": [
+    "conic_intersection",
+    "matrix_lifting_candidate",
+    "exact_rational"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "soddy_gosset_determinant_lift",
+   "unopened_higher_branch": "rank-4 Gram (Gosset) configuration envelope and noncommutative bend lift",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "aryabhata_kuttaka_pulveriser",
+   "scholar": "Aryabhata",
+   "century_ce": 6,
+   "source_repo": "hist0ria",
+   "source_file": "atlas/operators.md",
+   "bare_formula": "kuttaka: solve ax+c=by by continued division (Euclidean algorithm); indeterminate linear congruence solver",
+   "degree": 1,
+   "arity_dim": 2,
+   "features": [
+    "continued_fraction_rational_approx",
+    "modular_congruence_sieve",
+    "exact_rational"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "crt_residue_lattice",
+   "unopened_higher_branch": "multi-congruence pulveriser lattice and matrix (simultaneous) lift",
+   "lean_or_r4_verified": false
+  },
+  {
+   "id": "sunzi_remainder_theorem",
+   "scholar": "Sunzi / Qin Jiushao",
+   "century_ce": 5,
+   "source_repo": "hist0ria",
+   "source_file": "atlas/operators.md",
+   "bare_formula": "remainder problem: find N given residues mod pairwise coprime moduli; general solution (Qin Jiushao 1247, Dayan rule)",
+   "degree": 1,
+   "arity_dim": 2,
+   "features": [
+    "modular_congruence_sieve",
+    "exact_rational",
+    "sector_conditioning"
+   ],
+   "symmetry_group": "Z/nZ",
+   "modern_equivalent_class": "crt_residue_lattice",
+   "unopened_higher_branch": "non-coprime modulus obstruction classification and Gram lattice lift",
+   "lean_or_r4_verified": false
+  },
+  {
+   "id": "levi_ben_gerson_comma_theorem",
+   "scholar": "Levi ben Gerson",
+   "century_ce": 14,
+   "source_repo": "hist0ria",
+   "source_file": "atlas/operators.md",
+   "bare_formula": "the only consecutive pairs of 3-smooth numbers are (1,2),(2,3),(3,4),(8,9); a comma theorem proved for a musician (1343)",
+   "degree": 1,
+   "arity_dim": 2,
+   "features": [
+    "modular_congruence_sieve",
+    "exact_rational",
+    "discriminant_cusp"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "comma_inequality_sieve",
+   "unopened_higher_branch": "Storms-style continuation and elliptic (congruent-number) curve branch",
+   "lean_or_r4_verified": false
+  },
+  {
+   "id": "minggatu_catalan_sine_series",
+   "scholar": "Minggatu (Ming Antu)",
+   "century_ce": 18,
+   "source_repo": "hist0ria",
+   "source_file": "atlas/operators.md",
+   "bare_formula": "sin 2a = 2 sin a - Sum C_{n-1} sin^(2n+1)a / 4^(n-1) with Catalan coefficients 1,1,2,5,14,42 (1730s, before Euler)",
+   "degree": 2,
+   "arity_dim": 1,
+   "features": [
+    "binomial_pascal_recurrence",
+    "formal_power_series",
+    "exact_rational"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "associahedron_enumeration",
+   "unopened_higher_branch": "Catalan recurrence from chord geometry and higher Catalan convolution lift",
+   "lean_or_r4_verified": false
+  },
+  {
+   "id": "fangcheng_fraction_free_elimination",
+   "scholar": "Nine Chapters ch.8 / Zhu Shijie / Seki",
+   "century_ce": 3,
+   "source_repo": "hist0ria",
+   "source_file": "atlas/operators.md",
+   "bare_formula": "fangcheng counting-board elimination: column operations cross-multiply so no fraction appears until the end (red/black rods for sign)",
+   "degree": 2,
+   "arity_dim": 3,
+   "features": [
+    "matrix_lifting_candidate",
+    "sym_skew_split",
+    "exact_rational"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "bareiss_fraction_free_elimination",
+   "unopened_higher_branch": "determinantal (Seki/Leibniz) and characteristic-set (Wu) lift",
+   "lean_or_r4_verified": false
+  },
+  {
+   "id": "buergi_kunstweg_power_iteration",
+   "scholar": "Jost Buergi",
+   "century_ce": 16,
+   "source_repo": "hist0ria",
+   "source_file": "atlas/operators.md",
+   "bare_formula": "Kunstweg sine-table construction by repeated summing and halving; converges as power iteration; sine column is leading eigenvector of the summing matrix",
+   "degree": 2,
+   "arity_dim": 2,
+   "features": [
+    "fixed_point_contraction",
+    "finite_difference",
+    "matrix_lifting_candidate"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "intrinsic_rotation_recurrence",
+   "unopened_higher_branch": "eigenspace envelope and exact-fraction error-factor measurement",
+   "lean_or_r4_verified": false
+  },
+  {
+   "id": "south_pointing_chariot_holonomy",
+   "scholar": "Ma Jun (south-pointing chariot)",
+   "century_ce": 3,
+   "source_repo": "hist0ria",
+   "source_file": "atlas/operators.md",
+   "bare_formula": "differential gearing keeps a figure pointing the same way; on a curved surface the pointer drifts by exactly the holonomy of the loop",
+   "degree": 2,
+   "arity_dim": 2,
+   "features": [
+    "geodesic_projection",
+    "phase_cancellation",
+    "matrix_lifting_candidate"
+   ],
+   "symmetry_group": "SO(2)",
+   "modern_equivalent_class": "so3_gram_rotation_envelope",
+   "unopened_higher_branch": "non-abelian holonomy (SU(2)) lift and discrete-connection Gram branch",
+   "lean_or_r4_verified": false
+  },
+  {
+   "id": "pancharatnam_geometric_phase",
+   "scholar": "Pancharatnam",
+   "century_ce": 20,
+   "source_repo": "hist0ria",
+   "source_file": "atlas/operators.md",
+   "bare_formula": "light carried around a loop of polarization states returns shifted by half the solid area of the loop on the sphere (geometric phase, 1956)",
+   "degree": 2,
+   "arity_dim": 2,
+   "features": [
+    "phase_cancellation",
+    "geodesic_projection",
+    "sym_skew_split"
+   ],
+   "symmetry_group": "SU(2)",
+   "modern_equivalent_class": "so3_gram_rotation_envelope",
+   "unopened_higher_branch": "higher-loop non-abelian geometric phase and Gram-envelope lift",
+   "lean_or_r4_verified": false
+  },
+  {
+   "id": "babylon_plimpton_regular_reciprocal",
+   "scholar": "Babylonian scribe tradition (Plimpton 322)",
+   "century_ce": -18,
+   "source_repo": "hist0ria-dead-branch-operators",
+   "source_file": "excavations/exact-operators/exact_operators_certificate.json",
+   "bare_formula": "regular reciprocals terminate in base 60; reciprocal-pair generation of right-triangle data (reduced hypotenuse regularity constraint)",
+   "degree": 2,
+   "arity_dim": 2,
+   "features": [
+    "modular_congruence_sieve",
+    "exact_rational",
+    "binomial_pascal_recurrence"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "pythagorean_chord_parametrization",
+   "unopened_higher_branch": "rotation-grid construction on regular hypotenuses and Gram lift",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "oresme_ratio_of_ratios",
+   "scholar": "Nicole Oresme",
+   "century_ce": 14,
+   "source_repo": "hist0ria",
+   "source_file": "atlas/operators.md",
+   "bare_formula": "ratios of ratios with fractional and irrational exponents; two celestial motions with incommensurable ratio never exactly repeat",
+   "degree": 2,
+   "arity_dim": 2,
+   "features": [
+    "formal_power_series",
+    "continued_fraction_rational_approx",
+    "phase_cancellation"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "logarithmic_ratio_operator",
+   "unopened_higher_branch": "continued-fraction near-repeat bounds and irrational-rotation Gram branch",
+   "lean_or_r4_verified": false
+  },
+  {
+   "id": "merton_mean_speed_theorem",
+   "scholar": "Merton College calculators",
+   "century_ce": 14,
+   "source_repo": "hist0ria",
+   "source_file": "excavations/other-houses/other_houses_certificate.json",
+   "bare_formula": "mean speed theorem: a uniformly accelerated body covers the same distance as one moving at the mean (initial+final)/2 speed; area under velocity graph",
+   "degree": 1,
+   "arity_dim": 1,
+   "features": [
+    "finite_difference",
+    "variational_caustic",
+    "exact_rational"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "variational_integral_operator",
+   "unopened_higher_branch": "non-uniform acceleration variational lift and caustic branch",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "dignaga_hetucakra_wheel",
+   "scholar": "Dignaga",
+   "century_ce": 6,
+   "source_repo": "hist0ria",
+   "source_file": "excavations/other-houses/other_houses_certificate.json",
+   "bare_formula": "Hetucakra (wheel of reasons): cyclic classification of logical inference positions by pervasion and occurrence",
+   "degree": 1,
+   "arity_dim": 3,
+   "features": [
+    "sym_skew_split",
+    "sector_conditioning",
+    "modular_congruence_sieve"
+   ],
+   "symmetry_group": "Z/4Z",
+   "modern_equivalent_class": "modal_logic_cycle_classification",
+   "unopened_higher_branch": "higher-valency logic wheels and noncommutative inference lift",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "shen_kuo_stacked_sums",
+   "scholar": "Shen Kuo",
+   "century_ce": 11,
+   "source_repo": "hist0ria",
+   "source_file": "excavations/other-houses/other_houses_certificate.json",
+   "bare_formula": "Dream Pool Essays (1088): pile/stack summation techniques and gap-accumulation methods for layered counts",
+   "degree": 2,
+   "arity_dim": 1,
+   "features": [
+    "binomial_pascal_recurrence",
+    "finite_difference",
+    "power_sum_bernoulli"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "power_sum_bernoulli_operator",
+   "unopened_higher_branch": "Faulhaber-type general power sums and Bernoulli-number lift",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "khalil_root_combinatorics",
+   "scholar": "al-Khalil ibn Ahmad",
+   "century_ce": 8,
+   "source_repo": "hist0ria",
+   "source_file": "excavations/other-houses/other_houses_certificate.json",
+   "bare_formula": "counting possible Arabic words from root-and-pattern morphology; ordered dictionary from the throat outward (sound classes)",
+   "degree": 1,
+   "arity_dim": 2,
+   "features": [
+    "binomial_pascal_recurrence",
+    "sector_conditioning",
+    "walsh_hadamard_character"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "combinatorial_generation_operator",
+   "unopened_higher_branch": "repetition/vowel-allowed generalization (Ibn Mun'im) and character lift",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "kashi_sin1_sturm_branch_selection",
+   "scholar": "Ghiyath al-Din Jamshid al-Kashi",
+   "century_ce": 15,
+   "source_repo": "bayt-zij-b50",
+   "source_file": "studies/exact-zij-krawczyk-huber/certificate.json",
+   "bare_formula": "P16(t)=A(S5(t))/A(t) exact division in Z[t], P48=P16(S3(t)); Sturm sequences isolate the small branch of 4x^3-3x+s=0 (real subfield degrees 16,48)",
+   "degree": 16,
+   "arity_dim": 1,
+   "features": [
+    "formal_power_series",
+    "discriminant_cusp",
+    "modular_congruence_sieve",
+    "exact_rational"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "sturm_root_branch_isolation",
+   "unopened_higher_branch": "higher-order chord polynomials (P192) and matrix Sturm lift",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "biruni_zij_second_difference_interp",
+   "scholar": "Abu al-Rayhan al-Biruni (zij tradition)",
+   "century_ce": 15,
+   "source_repo": "bayt-zij-b50",
+   "source_file": "studies/exact-zij-krawczyk-huber/certificate.json",
+   "bare_formula": "second differences between zij table entries control inter-entry error; 729 Lagrange-weight interpolants replayed exactly from integer nodes",
+   "degree": 3,
+   "arity_dim": 1,
+   "features": [
+    "finite_difference",
+    "continued_fraction_rational_approx",
+    "exact_rational"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "table_interpolation_error_control",
+   "unopened_higher_branch": "higher-order (quartic) stencil error bounds and Gram lift",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "ptolemy_equant_inverse_fit",
+   "scholar": "Ptolemaic eccentric/equant (al-Battani, Ibn Yunus zij tradition)",
+   "century_ce": 15,
+   "source_repo": "bayt-zij-b50",
+   "source_file": "studies/exact-zij-krawczyk-huber/certificate.json",
+   "bare_formula": "inverse equant: eccentricity e=1/24 recovered by mean degrees; Krawczyk-Huber-style interval fits over 120000 random assignments with Holm adjustment",
+   "degree": 2,
+   "arity_dim": 2,
+   "features": [
+    "fixed_point_contraction",
+    "geodesic_projection",
+    "exact_rational",
+    "sector_conditioning"
+   ],
+   "symmetry_group": "SO(2)",
+   "modern_equivalent_class": "orbital_inverse_problem",
+   "unopened_higher_branch": "multi-planet simultaneous equant fit and noncommutative orbital lift",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "khwarizmi_six_canonical_forms",
+   "scholar": "Muhammad ibn Musa al-Khwarizmi",
+   "century_ce": 9,
+   "source_repo": "islamic-scientific-heritage-text",
+   "source_file": "03_mathematics/muhammad_ibn_musa_al_khwarizmi_164_232h",
+   "bare_formula": "al-jabr normalization: six canonical types (sq=rx, sq=n, rx=n, sq+rx=n, sq+n=rx, rx+n=sq) with positive coefficients only",
+   "degree": 2,
+   "arity_dim": 2,
+   "features": [
+    "discriminant_cusp",
+    "positivity_cone",
+    "sector_conditioning",
+    "exact_rational"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "quadratic_case_stratification",
+   "unopened_higher_branch": "quartic case stratification and noncommutative (matrix) al-jabr lift",
+   "lean_or_r4_verified": false
+  },
+  {
+   "id": "sharaf_tusi_treatise_on_equations",
+   "scholar": "Sharaf al-Din al-Tusi",
+   "century_ce": 12,
+   "source_repo": "islamic-scientific-heritage-text",
+   "source_file": "03_mathematics/sharaf_al_din_al_tusi_d609h",
+   "bare_formula": "Treatise on Equations: cubic x^3+ax=b solved by comparing b with the maximum of bx-x^3; the extremum-as-classifier operator",
+   "degree": 3,
+   "arity_dim": 1,
+   "features": [
+    "cubic_extremum",
+    "discriminant_cusp",
+    "sos_margin",
+    "positivity_cone"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "trace_one_gram_axial_envelope",
+   "unopened_higher_branch": "quartic extremum classifier and rank-4 Gram SOS margin",
+   "lean_or_r4_verified": false
+  },
+  {
+   "id": "nasir_tusi_tahrir_corpus",
+   "scholar": "Nasir al-Din al-Tusi",
+   "century_ce": 13,
+   "source_repo": "islamic-scientific-heritage-text",
+   "source_file": "03_mathematics/nasir_al_din_al_tusi_597_672h",
+   "bare_formula": "Tahrir corpus: recursive axiomatization pattern; later propositions reduce to earlier ones (dependency-chain proof certificates)",
+   "degree": 1,
+   "arity_dim": 1,
+   "features": [
+    "sector_conditioning",
+    "matrix_lifting_candidate",
+    "exact_rational"
+   ],
+   "symmetry_group": "none",
+   "modern_equivalent_class": "proof_dependency_dag",
+   "unopened_higher_branch": "cyclic-dependency obstruction detection and proof-Gram lift",
+   "lean_or_r4_verified": false
+  }
+ ],
+ "modern_frontier_classes": [
+  {
+   "id": "odd_girth_extremal",
+   "class_label": "odd-girth extremal graph bounds",
+   "domain_descriptor": "extremal combinatorics",
+   "degree": 2,
+   "arity_dim": 2,
+   "features": [
+    "sos_margin",
+    "positivity_cone",
+    "matrix_lifting_candidate",
+    "noncommutative_obstruction"
+   ],
+   "symmetry_group": "none",
+   "unopened_higher_branch": "rank-4 Gram SOS margin and noncommutative lift of the girth constraint",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "clebsch_2K2_saturation",
+   "class_label": "Clebsch 2K_2 saturation",
+   "domain_descriptor": "extremal combinatorics",
+   "degree": 2,
+   "arity_dim": 2,
+   "features": [
+    "sos_margin",
+    "discriminant_cusp",
+    "exact_rational",
+    "positivity_cone"
+   ],
+   "symmetry_group": "none",
+   "unopened_higher_branch": "rank-3 saturation envelope and matrix lift",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "spectral_turan_rank3",
+   "class_label": "spectral Turan rank-3 bounds",
+   "domain_descriptor": "spectral graph theory",
+   "degree": 3,
+   "arity_dim": 3,
+   "features": [
+    "matrix_lifting_candidate",
+    "positivity_cone",
+    "sos_margin",
+    "sym_skew_split"
+   ],
+   "symmetry_group": "SO(3)",
+   "unopened_higher_branch": "rank-4 spectral envelope and noncommutative eigenvalue lift",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "union_closed_sets",
+   "class_label": "union-closed family conjecture",
+   "domain_descriptor": "combinatorial set systems",
+   "degree": 1,
+   "arity_dim": 2,
+   "features": [
+    "binomial_pascal_recurrence",
+    "positivity_cone",
+    "sector_conditioning"
+   ],
+   "symmetry_group": "none",
+   "unopened_higher_branch": "frequency-cone SOS margin and lattice lift",
+   "lean_or_r4_verified": false
+  },
+  {
+   "id": "gram_envelope_3d",
+   "class_label": "3D Gram envelope",
+   "domain_descriptor": "metric geometry / continuity",
+   "degree": 2,
+   "arity_dim": 3,
+   "features": [
+    "sos_margin",
+    "positivity_cone",
+    "matrix_lifting_candidate",
+    "variational_caustic"
+   ],
+   "symmetry_group": "SO(3)",
+   "unopened_higher_branch": "rank-4 Gram envelope (open frontier)",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "rank4_gram_frontier",
+   "class_label": "rank-4 Gram open frontier",
+   "domain_descriptor": "metric geometry / continuity",
+   "degree": 4,
+   "arity_dim": 4,
+   "features": [
+    "quartic_obstruction",
+    "noncommutative_obstruction",
+    "matrix_lifting_candidate",
+    "sos_margin"
+   ],
+   "symmetry_group": "SO(4)",
+   "unopened_higher_branch": "rank-5+ envelope and full noncommutative lift",
+   "lean_or_r4_verified": false
+  },
+  {
+   "id": "maxwell_caustic_6to4",
+   "class_label": "Maxwell point-charge caustic 6->4",
+   "domain_descriptor": "electrostatic extrema",
+   "degree": 4,
+   "arity_dim": 3,
+   "features": [
+    "variational_caustic",
+    "refraction_extremal_path",
+    "quartic_obstruction",
+    "phase_cancellation"
+   ],
+   "symmetry_group": "SO(3)",
+   "unopened_higher_branch": "N-charge caustic ordering and rank-4 Gram envelope",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "point_charge_n578",
+   "class_label": "point-charge equilibria N=5,7,8",
+   "domain_descriptor": "electrostatic extrema",
+   "degree": 4,
+   "arity_dim": 3,
+   "features": [
+    "variational_caustic",
+    "conic_intersection",
+    "discriminant_cusp",
+    "positivity_cone"
+   ],
+   "symmetry_group": "SO(3)",
+   "unopened_higher_branch": "general-N caustic classification and matrix lift",
+   "lean_or_r4_verified": false
+  },
+  {
+   "id": "incentre_fractal_lattice",
+   "class_label": "incentre-map fractal lattices",
+   "domain_descriptor": "discrete geometry",
+   "degree": 2,
+   "arity_dim": 2,
+   "features": [
+    "geodesic_projection",
+    "binomial_pascal_recurrence",
+    "positivity_cone",
+    "conic_intersection"
+   ],
+   "symmetry_group": "none",
+   "unopened_higher_branch": "higher-dimensional incentre iteration and Gram lift",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "quadrilateral_incentre_map",
+   "class_label": "quadrilateral incentre map",
+   "domain_descriptor": "discrete geometry",
+   "degree": 2,
+   "arity_dim": 2,
+   "features": [
+    "conic_intersection",
+    "positivity_cone",
+    "exact_rational",
+    "sos_margin"
+   ],
+   "symmetry_group": "none",
+   "unopened_higher_branch": "polygon incentre-map envelope and fractal branch",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "copositivity_fibre_pricing",
+   "class_label": "copositivity & fibre pricing",
+   "domain_descriptor": "optimization / cone programming",
+   "degree": 2,
+   "arity_dim": 3,
+   "features": [
+    "positivity_cone",
+    "sos_margin",
+    "sector_conditioning",
+    "matrix_lifting_candidate"
+   ],
+   "symmetry_group": "none",
+   "unopened_higher_branch": "rank-4 copositive envelope and noncommutative pricing lift",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "shift_harmonic_ha",
+   "class_label": "shifted harmonic operator H_a = H + aI",
+   "domain_descriptor": "operator theory",
+   "degree": 2,
+   "arity_dim": 2,
+   "features": [
+    "sym_skew_split",
+    "phase_cancellation",
+    "matrix_lifting_candidate",
+    "positivity_cone"
+   ],
+   "symmetry_group": "none",
+   "unopened_higher_branch": "operator-valued (noncommutative) shift family and spectral envelope",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "hadamard_rotation",
+   "class_label": "Hadamard rotation operator",
+   "domain_descriptor": "harmonic analysis",
+   "degree": 2,
+   "arity_dim": 4,
+   "features": [
+    "walsh_hadamard_character",
+    "sym_skew_split",
+    "phase_cancellation",
+    "exact_rational"
+   ],
+   "symmetry_group": "Z2^n",
+   "unopened_higher_branch": "higher-order character tables and noncommutative rotation lift",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "so3_gram_nedo",
+   "class_label": "SO(3) Gram rotation envelope",
+   "domain_descriptor": "rotation geometry",
+   "degree": 2,
+   "arity_dim": 3,
+   "features": [
+    "matrix_lifting_candidate",
+    "sym_skew_split",
+    "noncommutative_obstruction",
+    "geodesic_projection"
+   ],
+   "symmetry_group": "SO(3)",
+   "unopened_higher_branch": "SU(2) spinor lift and rank-4 rotation envelope",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "spectral_grad_quartic_p537",
+   "class_label": "spectral gradient quartic / P537 configuration classes",
+   "domain_descriptor": "incident geometry",
+   "degree": 4,
+   "arity_dim": 2,
+   "features": [
+    "discriminant_cusp",
+    "modular_congruence_sieve",
+    "quartic_obstruction",
+    "conic_intersection"
+   ],
+   "symmetry_group": "none",
+   "unopened_higher_branch": "higher-order configuration sieve and Gram lift",
+   "lean_or_r4_verified": false
+  },
+  {
+   "id": "baremetal_cpp_diffusion",
+   "class_label": "bare-metal C++ diffusion flow",
+   "domain_descriptor": "numerical PDE",
+   "degree": 2,
+   "arity_dim": 2,
+   "features": [
+    "finite_difference",
+    "fixed_point_contraction",
+    "phase_cancellation",
+    "sector_conditioning"
+   ],
+   "symmetry_group": "none",
+   "unopened_higher_branch": "higher-order stencil flow and exact-arithmetic wall measurement",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "fp_finitedifference_lifting",
+   "class_label": "generic F_p finite-difference lifting",
+   "domain_descriptor": "finite-field arithmetic",
+   "degree": 2,
+   "arity_dim": 2,
+   "features": [
+    "finite_difference",
+    "modular_congruence_sieve",
+    "matrix_lifting_candidate",
+    "exact_rational"
+   ],
+   "symmetry_group": "F_p",
+   "unopened_higher_branch": "characteristic-p Gram lift and noncommutative finite-field branch",
+   "lean_or_r4_verified": true
+  },
+  {
+   "id": "trace_one_gram_axial",
+   "class_label": "trace-one Gram axial envelope",
+   "domain_descriptor": "metric geometry",
+   "degree": 2,
+   "arity_dim": 3,
+   "features": [
+    "sos_margin",
+    "positivity_cone",
+    "exact_rational",
+    "matrix_lifting_candidate"
+   ],
+   "symmetry_group": "SO(2)",
+   "unopened_higher_branch": "rank-4 axial envelope and noncommutative lift",
+   "lean_or_r4_verified": true
+  }
+ ]
+}
