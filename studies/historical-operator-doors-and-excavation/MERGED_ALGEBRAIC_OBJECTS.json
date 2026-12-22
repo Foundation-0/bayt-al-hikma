@@ -1,0 +1,943 @@
+{
+  "schema": "lpi294.merged_algebraic_objects.v1",
+  "historical_objects": [
+    {
+      "id": "tusi_cubic_margin_poly",
+      "scholar_or_domain": "Sharaf al-Din al-Tusi",
+      "century_ce": 12,
+      "kind": "poly",
+      "description": "27*x^2*(1-x) - 4 = -27*x^3 + 27*x^2 - 4 (double root at x=2/3)",
+      "coeffs": [
+        -4,
+        0,
+        27,
+        -27
+      ]
+    },
+    {
+      "id": "tusi_shifted_sos_poly",
+      "scholar_or_domain": "Sharaf al-Din al-Tusi",
+      "century_ce": 12,
+      "kind": "poly",
+      "description": "2*(3*s-1)^2*(6*s+1) = 108*s^3 - 54*s^2 + 2 (double root at s=1/3)",
+      "coeffs": [
+        2,
+        0,
+        -54,
+        108
+      ]
+    },
+    {
+      "id": "khayyam_conic_cubic",
+      "scholar_or_domain": "Omar Khayyam",
+      "century_ce": 11,
+      "kind": "poly",
+      "description": "x^3 + 2*x - 2 (irreducible S3 cubic)",
+      "coeffs": [
+        -2,
+        2,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "khayyam_tangency_cusp",
+      "scholar_or_domain": "Omar Khayyam",
+      "century_ce": 11,
+      "kind": "poly",
+      "description": "x^3 - 3*x + 2 = (x-1)^2*(x+2) (conic tangency double root)",
+      "coeffs": [
+        2,
+        -3,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "haytham_specular_quartic",
+      "scholar_or_domain": "Ibn al-Haytham",
+      "century_ce": 11,
+      "kind": "poly",
+      "description": "Alhazen specular quartic x^4 - 2*x^3 - x^2 + 2*x + 2 (S4 Galois)",
+      "coeffs": [
+        2,
+        2,
+        -1,
+        -2,
+        1
+      ]
+    },
+    {
+      "id": "haytham_ferrari_resolvent_mod3",
+      "scholar_or_domain": "Ibn al-Haytham",
+      "century_ce": 11,
+      "kind": "poly",
+      "description": "Ferrari cubic resolvent y^3 - y - 1 (irreducible mod 3, S3 Galois)",
+      "coeffs": [
+        -1,
+        -1,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "kashi_trisection_c3_cubic",
+      "scholar_or_domain": "Ghiyath al-Din Jamshid al-Kashi",
+      "century_ce": 15,
+      "kind": "poly",
+      "description": "8*x^3 - 6*x + 1 (minimal cubic of 2*cos(2pi/9)/2, cyclic C3 Galois)",
+      "coeffs": [
+        1,
+        -6,
+        0,
+        8
+      ]
+    },
+    {
+      "id": "kashi_sin1_shifted_cubic",
+      "scholar_or_domain": "Ghiyath al-Din Jamshid al-Kashi",
+      "century_ce": 15,
+      "kind": "poly",
+      "description": "4*x^3 - 3*x - 1 = (x-1)*(2*x+1)^2 (Chebyshev extremum cusp)",
+      "coeffs": [
+        -1,
+        -3,
+        0,
+        4
+      ]
+    },
+    {
+      "id": "farisi_rainbow_fold_poly",
+      "scholar_or_domain": "Kamal al-Din al-Farisi",
+      "century_ce": 14,
+      "kind": "poly",
+      "description": "27*x^2 - 20 (primary rainbow critical cos^2(i) = 20/27 at n=4/3, C2)",
+      "coeffs": [
+        -20,
+        0,
+        27
+      ]
+    },
+    {
+      "id": "nasir_tusi_walsh_h4",
+      "scholar_or_domain": "Nasir al-Din al-Tusi",
+      "century_ce": 13,
+      "kind": "sym_matrix",
+      "description": "4x4 Walsh-Hadamard character matrix (spectrum 2,2,-2,-2)",
+      "dim": 4,
+      "entries": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        -1,
+        1
+      ]
+    },
+    {
+      "id": "nasir_tusi_couple_sym",
+      "scholar_or_domain": "Nasir al-Din al-Tusi",
+      "century_ce": 13,
+      "kind": "sym_matrix",
+      "description": "2x2 symmetric couple projection [[1,1],[1,1]] (spectrum 2,0)",
+      "dim": 2,
+      "entries": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "madhava_pade_denom_d3",
+      "scholar_or_domain": "Madhava / Nilakantha",
+      "century_ce": 14,
+      "kind": "poly",
+      "description": "4*n^3 + 5*n (Kerala third-order rational end-correction denominator)",
+      "coeffs": [
+        0,
+        5,
+        0,
+        4
+      ]
+    },
+    {
+      "id": "madhava_pade_denom_d4",
+      "scholar_or_domain": "Madhava / Nilakantha",
+      "century_ce": 15,
+      "kind": "poly",
+      "description": "16*n^4 + 56*n^2 + 9 (fourth-order even Stieltjes denominator)",
+      "coeffs": [
+        9,
+        0,
+        56,
+        0,
+        16
+      ]
+    },
+    {
+      "id": "shen_kuo_tetrahedral_seq",
+      "scholar_or_domain": "Shen Kuo",
+      "century_ce": 11,
+      "kind": "sequence",
+      "description": "Binomial stacked sums C(n+2,3): exact Delta^4 = 0 over Z and F_p",
+      "terms": [
+        1,
+        4,
+        10,
+        20,
+        35,
+        56,
+        84,
+        120,
+        165,
+        220,
+        286,
+        364
+      ]
+    },
+    {
+      "id": "haytham_fourth_power_sum_seq",
+      "scholar_or_domain": "Ibn al-Haytham",
+      "century_ce": 11,
+      "kind": "sequence",
+      "description": "sum_{j=0}^n j^4: exact degree-5 polynomial sequence, Delta^6 = 0",
+      "terms": [
+        0,
+        1,
+        17,
+        98,
+        354,
+        979,
+        2275,
+        4676,
+        8772,
+        15333,
+        25333,
+        39974
+      ]
+    },
+    {
+      "id": "buzjani_heptagon_cubic",
+      "scholar_or_domain": "Abu al-Wafa al-Buzjani",
+      "century_ce": 10,
+      "kind": "poly",
+      "description": "8*x^3 + 4*x^2 - 4*x - 1 (minimal cubic of cos(2pi/7), cyclic C3 Galois)",
+      "coeffs": [
+        -1,
+        -4,
+        4,
+        8
+      ]
+    },
+    {
+      "id": "minggatu_catalan_seq",
+      "scholar_or_domain": "Minggatu",
+      "century_ce": 18,
+      "kind": "sequence",
+      "description": "Catalan numbers C_n (non-linear recurrence, full Hankel rank)",
+      "terms": [
+        1,
+        1,
+        2,
+        5,
+        14,
+        42,
+        132,
+        429,
+        1430,
+        4862,
+        16796,
+        58786
+      ]
+    },
+    {
+      "id": "karaji_triangular_seq",
+      "scholar_or_domain": "al-Karaji",
+      "century_ce": 11,
+      "kind": "sequence",
+      "description": "Triangular sums C(n+1,2): exact Delta^3 = 0",
+      "terms": [
+        1,
+        3,
+        6,
+        10,
+        15,
+        21,
+        28,
+        36,
+        45,
+        55,
+        66,
+        78
+      ]
+    },
+    {
+      "id": "samawal_laurent_square_poly",
+      "scholar_or_domain": "al-Samawal al-Maghribi",
+      "century_ce": 12,
+      "kind": "poly",
+      "description": "(x^2 + x + 1)^2 = x^4 + 2*x^3 + 3*x^2 + 2*x + 1 (palindromic square)",
+      "coeffs": [
+        1,
+        2,
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "kindi_c4_metric_mat",
+      "scholar_or_domain": "al-Kindi",
+      "century_ce": 9,
+      "kind": "sym_matrix",
+      "description": "4x4 C4 cycle distance matrix (spectrum 4, 0, -2, -2)",
+      "dim": 4,
+      "entries": [
+        0,
+        1,
+        2,
+        1,
+        1,
+        0,
+        1,
+        2,
+        2,
+        1,
+        0,
+        1,
+        1,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "wasan_cyclic_inradius_poly",
+      "scholar_or_domain": "Wasan / Maruyama",
+      "century_ce": 18,
+      "kind": "poly",
+      "description": "(x-1)*(x-2)*(x-3) = x^3 - 6*x^2 + 11*x - 6 (3 distinct rational roots)",
+      "coeffs": [
+        -6,
+        11,
+        -6,
+        1
+      ]
+    },
+    {
+      "id": "plimpton_reciprocal_quad",
+      "scholar_or_domain": "Babylonian scribe (Plimpton 322)",
+      "century_ce": -18,
+      "kind": "poly",
+      "description": "x^2 - 2*x - 1 (Pythagorean regular reciprocal quadratic, C2)",
+      "coeffs": [
+        -1,
+        -2,
+        1
+      ]
+    },
+    {
+      "id": "biruni_nonagon_cubic",
+      "scholar_or_domain": "Abu Rayhan al-Biruni",
+      "century_ce": 11,
+      "kind": "poly",
+      "description": "Regular nonagon chord cubic x^3 - 3*x - 1 = 0 (root 2*cos(pi/9); cyclic C3 Galois, discriminant 81 = 3^4, ramified only at p = 3); from al-Qanun al-Mas'udi via Sezgin GAS V.",
+      "source_file": "03_mathematics/fuat_sezgin_gas_mathematics/full_texts/Fuat_Sezgin_GAS_Vol_05.md",
+      "source_lines": "L8189-L8189",
+      "coeffs": [
+        -1,
+        -3,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "karaji_square_minus_10x_plus_21",
+      "scholar_or_domain": "Abu Bakr al-Karaji",
+      "century_ce": 11,
+      "kind": "poly",
+      "description": "Quadratic x^2 - 10*x + 21 = 0 with two positive roots 3 and 7 (al-Fakhri / al-Badi'); reported in Sezgin GAS V.",
+      "source_file": "03_mathematics/fuat_sezgin_gas_mathematics/full_texts/Fuat_Sezgin_GAS_Vol_05.md",
+      "source_lines": "L6825-L6826",
+      "coeffs": [
+        21,
+        -10,
+        1
+      ]
+    },
+    {
+      "id": "khwarizmi_square_plus_10x_minus_39",
+      "scholar_or_domain": "Muhammad ibn Musa al-Khwarizmi",
+      "century_ce": 9,
+      "kind": "poly",
+      "description": "Quadratic x^2 + 10*x = 39, i.e. x^2 + 10*x - 39 = 0 (roots 3 and -13, discriminant 256 = 16^2); worked example of completing the square reported in Sezgin GAS V.",
+      "source_file": "03_mathematics/fuat_sezgin_gas_mathematics/full_texts/Fuat_Sezgin_GAS_Vol_05.md",
+      "source_lines": "L4187-L4187",
+      "coeffs": [
+        -39,
+        10,
+        1
+      ]
+    },
+    {
+      "id": "ibnturk_square_minus_10x_plus_30",
+      "scholar_or_domain": "Abd al-Hamid ibn Turk",
+      "century_ce": 9,
+      "kind": "poly",
+      "description": "Quadratic x^2 + 30 = 10*x, i.e. x^2 - 10*x + 30 = 0 (complex conjugate roots 5 +/- i*sqrt(5), discriminant -20); fourth example of Ibn Turk's Kitab al-Jabr wa-al-Muqabala reported in Sezgin GAS V.",
+      "source_file": "03_mathematics/fuat_sezgin_gas_mathematics/full_texts/Fuat_Sezgin_GAS_Vol_05.md",
+      "source_lines": "L4358-L4358",
+      "coeffs": [
+        30,
+        -10,
+        1
+      ]
+    },
+    {
+      "id": "ibnturk_square_minus_6x_plus_9",
+      "scholar_or_domain": "Abd al-Hamid ibn Turk",
+      "century_ce": 9,
+      "kind": "poly",
+      "description": "Quadratic x^2 + 9 = 6*x, i.e. (x - 3)^2 = 0 (double rational root 3, discriminant 0); third example of Ibn Turk's Kitab al-Jabr wa-al-Muqabala reported in Sezgin GAS V.",
+      "source_file": "03_mathematics/fuat_sezgin_gas_mathematics/full_texts/Fuat_Sezgin_GAS_Vol_05.md",
+      "source_lines": "L4358-L4358",
+      "coeffs": [
+        9,
+        -6,
+        1
+      ]
+    },
+    {
+      "id": "khwarizmi_katib_square_eq_4_roots",
+      "scholar_or_domain": "Abu Abdallah al-Khwarizmi al-Katib",
+      "century_ce": 10,
+      "kind": "poly",
+      "description": "Algebraic reduction x^2 - 3*x = x to x^2 - 4*x = 0 (roots 0 and 4, discriminant 16); from Mafatih al-Ulum, bab al-jabr wa-al-muqabala.",
+      "source_file": "03_mathematics/abu_abdallah_al_khwarizmi_al_katib_320_387h/mafatih_al_ulum/al_khwarizmi_mafatih_al_ulum.jsonl",
+      "source_lines": "L1 (full_text lines 2041-2046)",
+      "coeffs": [
+        0,
+        -4,
+        1
+      ]
+    },
+    {
+      "id": "thabit_perfect_number_seq",
+      "scholar_or_domain": "Thabit ibn Qurra (trans. of Nicomachus)",
+      "century_ce": 9,
+      "kind": "sequence",
+      "description": "Perfect numbers generated by Euclid/Thabit rule 2^(m-1)*(2^m - 1) for prime 2^m - 1: 6, 28, 496, 8128, 33550336, 8589869056, 137438691328, 2305843008139952128; from Kitab al-Madkhal ila Ilm al-Adad.",
+      "source_file": "03_mathematics/thabit_ibn_qurra_al_harrani_221_288h/madkhal_niqumakhus/thabit_ibn_qurra_niqumakhus_arithmetic.jsonl",
+      "source_lines": "L1 (full_text lines 604-611, 625-631)",
+      "terms": [
+        6,
+        28,
+        496,
+        8128,
+        33550336,
+        8589869056,
+        137438691328,
+        2305843008139952128
+      ]
+    },
+    {
+      "id": "thabit_pentagonal_seq",
+      "scholar_or_domain": "Thabit ibn Qurra (trans. of Nicomachus)",
+      "century_ce": 9,
+      "kind": "sequence",
+      "description": "Pentagonal numbers n*(3*n - 1)/2, generated by cumulative sums of 1, 4, 7, 10, ... (second difference 3, Delta^3 = 0); from Kitab al-Madkhal ila Ilm al-Adad.",
+      "source_file": "03_mathematics/thabit_ibn_qurra_al_harrani_221_288h/madkhal_niqumakhus/thabit_ibn_qurra_niqumakhus_arithmetic.jsonl",
+      "source_lines": "L1 (full_text lines 1349-1351, 1359-1361)",
+      "terms": [
+        1,
+        5,
+        12,
+        22,
+        35,
+        51,
+        70,
+        92,
+        117,
+        145,
+        176,
+        210
+      ]
+    },
+    {
+      "id": "thabit_hexagonal_seq",
+      "scholar_or_domain": "Thabit ibn Qurra (trans. of Nicomachus)",
+      "century_ce": 9,
+      "kind": "sequence",
+      "description": "Hexagonal numbers n*(2*n - 1), second difference 4 (Delta^3 = 0); from Kitab al-Madkhal ila Ilm al-Adad.",
+      "source_file": "03_mathematics/thabit_ibn_qurra_al_harrani_221_288h/madkhal_niqumakhus/thabit_ibn_qurra_niqumakhus_arithmetic.jsonl",
+      "source_lines": "L1 (full_text lines 1381-1384)",
+      "terms": [
+        1,
+        6,
+        15,
+        28,
+        45,
+        66,
+        91,
+        120,
+        153,
+        190,
+        231,
+        276
+      ]
+    },
+    {
+      "id": "thabit_heptagonal_seq",
+      "scholar_or_domain": "Thabit ibn Qurra (trans. of Nicomachus)",
+      "century_ce": 9,
+      "kind": "sequence",
+      "description": "Heptagonal numbers n*(5*n - 3)/2, second difference 5 (Delta^3 = 0); from Kitab al-Madkhal ila Ilm al-Adad.",
+      "source_file": "03_mathematics/thabit_ibn_qurra_al_harrani_221_288h/madkhal_niqumakhus/thabit_ibn_qurra_niqumakhus_arithmetic.jsonl",
+      "source_lines": "L1 (full_text lines 1385-1389)",
+      "terms": [
+        1,
+        7,
+        18,
+        34,
+        55,
+        81,
+        112,
+        148,
+        189,
+        235,
+        286,
+        342
+      ]
+    },
+    {
+      "id": "thabit_square_pyramidal_seq",
+      "scholar_or_domain": "Thabit ibn Qurra (trans. of Nicomachus)",
+      "century_ce": 9,
+      "kind": "sequence",
+      "description": "Square pyramidal numbers n*(n+1)*(2*n+1)/6, cumulative sums of squares (Delta^4 = 0, polynomial degree 3); from Kitab al-Madkhal ila Ilm al-Adad.",
+      "source_file": "03_mathematics/thabit_ibn_qurra_al_harrani_221_288h/madkhal_niqumakhus/thabit_ibn_qurra_niqumakhus_arithmetic.jsonl",
+      "source_lines": "L1 (full_text lines 1494-1510)",
+      "terms": [
+        1,
+        5,
+        14,
+        30,
+        55,
+        91,
+        140,
+        204,
+        285,
+        385,
+        506,
+        650
+      ]
+    },
+    {
+      "id": "thabit_powers_of_two_seq",
+      "scholar_or_domain": "Thabit ibn Qurra (trans. of Nicomachus)",
+      "century_ce": 9,
+      "kind": "sequence",
+      "description": "Geometric progression 1, 2, 4, 8, ... (ratio 2), the \"proportional numbers in the ratio of the double\" of Kitab al-Madkhal ila Ilm al-Adad.",
+      "source_file": "03_mathematics/thabit_ibn_qurra_al_harrani_221_288h/madkhal_niqumakhus/thabit_ibn_qurra_niqumakhus_arithmetic.jsonl",
+      "source_lines": "L1 (full_text lines 1765-1767)",
+      "terms": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128,
+        256,
+        512,
+        1024,
+        2048
+      ]
+    },
+    {
+      "id": "khazini_specific_gravity_diag",
+      "scholar_or_domain": "Abd al-Rahman al-Khazini",
+      "century_ce": 12,
+      "kind": "sym_matrix",
+      "description": "Diagonal specific-gravity operator diag(1905, 1356, 1030, 866) = 100 x the specific gravities of the first four materials in the Mizan al-Hikma extract (gold, mercury, silver, copper); exact integer eigenvalues 1905, 1356, 1030, 866.",
+      "source_file": "04_optics_mechanics_chemistry/abd_al_rahman_al_khazini_480_550h/mizan_al_hikmah/mizan_al_hikmah_specific_gravity_catalog.jsonl",
+      "source_lines": "L1-L4",
+      "dim": 4,
+      "entries": [
+        1905,
+        0,
+        0,
+        0,
+        0,
+        1356,
+        0,
+        0,
+        0,
+        0,
+        1030,
+        0,
+        0,
+        0,
+        0,
+        866
+      ]
+    },
+    {
+      "id": "khwarizmi_platonic_faces_diag",
+      "scholar_or_domain": "Abu Abdallah al-Khwarizmi al-Katib",
+      "century_ce": 10,
+      "kind": "sym_matrix",
+      "description": "Diagonal face-count operator diag(4, 6, 8, 20, 12) of the five solids named in Mafatih al-Ulum (fire = tetrahedron, earth = cube, air = octahedron, water = icosahedron, heaven = dodecahedron).",
+      "source_file": "03_mathematics/abu_abdallah_al_khwarizmi_al_katib_320_387h/mafatih_al_ulum/al_khwarizmi_mafatih_al_ulum.jsonl",
+      "source_lines": "L1 (full_text lines 2120-2125)",
+      "dim": 5,
+      "entries": [
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        20,
+        0,
+        0,
+        0,
+        0,
+        0,
+        12
+      ]
+    }
+  ],
+  "modern_objects": [
+    {
+      "id": "incentre_sq_gram_8x",
+      "scholar_or_domain": "incentre-lattices",
+      "century_ce": 21,
+      "kind": "sym_matrix",
+      "description": "8 * IncentreSq 3x3 Gram (spectrum 3,3,2; tau=-1 double-root cusp)",
+      "dim": 3,
+      "entries": [
+        3,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "heptagon_cone_gram_4x",
+      "scholar_or_domain": "math0 / continuum",
+      "century_ce": 21,
+      "kind": "sym_matrix",
+      "description": "4 * Heptagon rank-3 Gram (spectrum 2,1,1; tau=+1 double-root cusp)",
+      "dim": 3,
+      "entries": [
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "clebsch_2k2_gram_9x",
+      "scholar_or_domain": "math0 / continuum",
+      "century_ce": 21,
+      "kind": "sym_matrix",
+      "description": "9 * Clebsch 2K_2 Gram block (spectrum 4,3,2; D=0 singular median)",
+      "dim": 3,
+      "entries": [
+        4,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "k14_apex_gram_3x",
+      "scholar_or_domain": "incentre-lattices / continuum",
+      "century_ce": 21,
+      "kind": "sym_matrix",
+      "description": "3 * K_{1,4} apex Gram (spectrum 1,1,1; triple root)",
+      "dim": 3,
+      "entries": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "rank4_axial_3plus1_gram",
+      "scholar_or_domain": "continuum (4D envelope)",
+      "century_ce": 21,
+      "kind": "sym_matrix",
+      "description": "I_4 + J_4 (spectrum 5,1,1,1; 3+1 triple-root stratum)",
+      "dim": 4,
+      "entries": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "rank4_axial_2plus2_gram",
+      "scholar_or_domain": "continuum (4D envelope)",
+      "century_ce": 21,
+      "kind": "sym_matrix",
+      "description": "2*I_4 + block(J_2,J_2) (spectrum 4,4,2,2; 2+2 balanced pair stratum)",
+      "dim": 4,
+      "entries": [
+        3,
+        1,
+        0,
+        0,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        3,
+        1,
+        0,
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "maxwell_caustic_fold_poly",
+      "scholar_or_domain": "point-charges",
+      "century_ce": 21,
+      "kind": "poly",
+      "description": "Quartic fold polynomial x^4 - 6*x^2 + 8*x - 3 = (x-1)^3*(x+3) (triple cusp)",
+      "coeffs": [
+        -3,
+        8,
+        -6,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "horn_copositive_5x5",
+      "scholar_or_domain": "verge (copositivity)",
+      "century_ce": 21,
+      "kind": "sym_matrix",
+      "description": "5x5 Horn matrix (COP minus PSD+N witness, spectrum with sqrt(5))",
+      "dim": 5,
+      "entries": [
+        1,
+        -1,
+        1,
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        1,
+        1,
+        1,
+        -1,
+        1,
+        -1,
+        1,
+        1,
+        1,
+        -1,
+        1,
+        -1,
+        -1,
+        1,
+        1,
+        -1,
+        1
+      ]
+    },
+    {
+      "id": "c5_odd_girth_adj",
+      "scholar_or_domain": "math0 (odd-girth)",
+      "century_ce": 21,
+      "kind": "sym_matrix",
+      "description": "5x5 cycle C_5 adjacency matrix (golden-ratio quadratic spectrum)",
+      "dim": 5,
+      "entries": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "c7_spectral_minimal_cubic",
+      "scholar_or_domain": "math0 (odd-girth C7)",
+      "century_ce": 21,
+      "kind": "poly",
+      "description": "x^3 + x^2 - 2*x - 1 (exact minimal cubic of 2*cos(2pi/7), cyclic C3 Galois)",
+      "coeffs": [
+        -1,
+        -2,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "fp_monomial_cubic_seq",
+      "scholar_or_domain": "finite-field lifting",
+      "century_ce": 21,
+      "kind": "sequence",
+      "description": "n^3 sequence: Delta^3 = 6 = 3! vanishes mod 3, Delta^4 = 0 over Z",
+      "terms": [
+        0,
+        1,
+        8,
+        27,
+        64,
+        125,
+        216,
+        343,
+        512,
+        729,
+        1000,
+        1331
+      ]
+    },
+    {
+      "id": "fp_monomial_quintic_seq",
+      "scholar_or_domain": "finite-field lifting",
+      "century_ce": 21,
+      "kind": "sequence",
+      "description": "n^5 sequence: Delta^5 = 120 = 5! vanishes mod 5, Delta^6 = 0 over Z",
+      "terms": [
+        0,
+        1,
+        32,
+        243,
+        1024,
+        3125,
+        7776,
+        16807,
+        32768,
+        59049,
+        100000,
+        161051
+      ]
+    },
+    {
+      "id": "gram_envelope_3d_cusp_poly",
+      "scholar_or_domain": "continuum (3D envelope)",
+      "century_ce": 21,
+      "kind": "poly",
+      "description": "4*t^3 - 3*t + 1 = (2*t-1)^2*(t+1) (3D Gram envelope boundary |tau|=1)",
+      "coeffs": [
+        1,
+        -3,
+        0,
+        4
+      ]
+    },
+    {
+      "id": "union_closed_b3_gram",
+      "scholar_or_domain": "math0 (union-closed)",
+      "century_ce": 21,
+      "kind": "sym_matrix",
+      "description": "4x4 intersection Gram of B_3 ground-set pairs (spectrum 5,1,1,1)",
+      "dim": 4,
+      "entries": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    }
+  ]
+}
