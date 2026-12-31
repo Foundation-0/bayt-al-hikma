@@ -1,0 +1,9 @@
+name = "haytham-tusi-faulhaber-discriminant"
+version = "0.1.0"
+defaultTargets = ["HaythamTusi", "Audit"]
+
+[[lean_lib]]
+name = "HaythamTusi"
+
+[[lean_lib]]
+name = "Audit"
