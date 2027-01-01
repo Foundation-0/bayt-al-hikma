@@ -45,7 +45,7 @@ def verify_pillar_a() -> dict[str, object]:
             if re * re + im * im != (a1 * a1 + a2 * a2) * (b1 * b1 + b2 * b2):
                 norm_ok = False
 
-    # 2. Base-2/12 rank 0 & Base-10/60 rank 1 up to p < 200
+    # 2. Finite smooth-hypotenuse restrictions up to p < 200
     triples_3smooth = 0
     triples_5smooth = []
     plimpton_total = 0
@@ -171,7 +171,7 @@ def verify_pillar_b() -> dict[str, object]:
                     if rf != fac:
                         vieta_ok = False
 
-    # Khayyam missed quadrinomial x^3 + 11x = 6x^2 + 6
+    # Modern three-root quadrinomial x^3 + 11x = 6x^2 + 6
     a, b, c = -6, 11, -6
     pos_roots = [r for r in range(1, 10) if r**3 + a * r * r + b * r + c == 0]
     res_roots = [lam for lam in range(-20, 1) if lam**3 + 2 * b * lam**2 + (b * b + a * c) * lam + (a * b * c - c * c) == 0]

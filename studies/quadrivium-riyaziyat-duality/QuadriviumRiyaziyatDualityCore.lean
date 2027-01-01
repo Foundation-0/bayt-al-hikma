@@ -2,20 +2,14 @@
   QuadriviumRiyaziyatDualityCore.lean
   Standalone pure-Init Lean 4.37.1 formalization (zero Mathlib, zero sorry, zero native_decide).
 
-  Three exact structural duality pillars across #74 Quadrivium / Mathematike,
-  #68 Riyaziyat, and #71 Nikkassu:
-    Pillar A: Gaussian-integer Z[i] prime splitting, Base-B circle group rank-0/rank-1 laws,
-              and the Universal Mersenne-Prime Circle-Group Extinction Theorem
-              (for any Mersenne prime l = 2^r - 1, no (l-1)-smooth Plimpton pair survives r-1
-              Diophantus angle doublings; in particular 0 Plimpton 5-smooth pairs survive 2 doublings).
-    Pillar B: Omar Khayyam (1070) 14-class cubic conic-pencil classification = exact
-              Ferrari-Lagrange resolvent cubic (circle iff a = 0, det(2M(lam)) = 2 R_f(lam),
-              root map lam_k = r_i r_j - b, and universal identity disc(R_f) = c^2 * disc(f)
-              over any commutative ring).
-    Pillar C: Thabit ibn Qurra (~880) power-grid quadrature x = (k/n)^m = exact Young-Legendre
-              transpose of Ibn al-Haytham uniform sums S_m(n), exact single-term midpoint &
-              1-step Richardson exactness for m = 2, 3, exact Bernoulli B_4 = -1/30 onset at m = 4,
-              and universal Archimedes/Fermat geometric-grid rational squeeze.
+  Three modern algebraic groups, inspired by classical mathematics but not a
+  historical reconstruction. Legacy identifiers do not establish attribution:
+  A: smooth-hypotenuse restrictions, Gaussian norm identities, and Mersenne
+     divisibility for coordinate pairs with neither coordinate divisible by the prime.
+  B: modern conic-pencil and resolvent polynomial identities; the coefficient
+     equivalence is not a circle or cubic classification.
+  C: general power-grid complementarity, endpoint-average identities,
+     Richardson residuals and geometric-grid rational squeeze.
 -/
 
 namespace QuadriviumRiyaziyatDualityCore
@@ -439,7 +433,7 @@ private theorem poly4_eq_of_norm {R : Type} [CR R] (v : Fin 4 → R) (p q : Poly
   rw [eval4_eq_evalNF, eval4_eq_evalNF, h]
 
 /-! =========================================================================
-    PILLAR A: Gaussian Integers Z[i], Base-B Circle Rank &
+    PILLAR A: Gaussian Integers Z[i], Smooth Hypotenuse Restrictions &
               Universal Mersenne-Prime Circle-Group Extinction
     ========================================================================= -/
 
@@ -458,12 +452,12 @@ def gPow (a : GaussInt) : Nat → GaussInt
   | 0 => ⟨1, 0⟩
   | n + 1 => gMul a (gPow a n)
 
-/-- Iterated squaring `gIterSq z k = z^(2^k)` corresponding to `k` Diophantus angle doublings. -/
+/-- Iterated squaring `gIterSq z k = z^(2^k)` corresponding to `k` modern angle doublings. -/
 def gIterSq (a : GaussInt) : Nat → GaussInt
   | 0 => a
   | k + 1 => gSq (gIterSq a k)
 
-/-- Theorem A1: Diophantus-Brahmagupta norm multiplicativity `N(z * w) = N(z) * N(w)`. -/
+/-- Theorem A1: Gaussian norm multiplicativity `N(z * w) = N(z) * N(w)`. -/
 theorem gNorm_mul (a b : GaussInt) : gNorm (gMul a b) = gNorm a * gNorm b := by
   unfold gNorm gMul
   have h := poly4_eq_of_norm (R := Int)
@@ -503,7 +497,7 @@ theorem gIterSq_eq_gPow (a : GaussInt) (k : Nat) : gIterSq a k = gPow a (2 ^ k) 
   | succ m ih =>
     rw [gIterSq, gSq, ih, Nat.pow_succ, Nat.mul_two, gPow_add]
 
-/-- Theorem A2: Exact norm of iterated Diophantus doubling `N(z^(2^k)) = N(z)^(2^k)`. -/
+/-- Theorem A2: Exact norm of iterated squaring `N(z^(2^k)) = N(z)^(2^k)`. -/
 theorem gNorm_gPow (a : GaussInt) (n : Nat) : gNorm (gPow a n) = (gNorm a) ^ n := by
   induction n with
   | zero => simp [gPow, gNorm]
@@ -512,7 +506,7 @@ theorem gNorm_gPow (a : GaussInt) (n : Nat) : gNorm (gPow a n) = (gNorm a) ^ n :
 theorem gNorm_gIterSq (a : GaussInt) (k : Nat) : gNorm (gIterSq a k) = (gNorm a) ^ (2 ^ k) := by
   rw [gIterSq_eq_gPow, gNorm_gPow]
 
-/-- Theorem A3: Diophantus doubling formula `(p + i q)^2 = (p^2 - q^2) + i (2 p q)`. -/
+/-- Theorem A3: Gaussian squaring formula `(p + i q)^2 = (p^2 - q^2) + i (2 p q)`. -/
 theorem diophantus_double_formula (p q : Int) :
     gSq ⟨p, q⟩ = ⟨p * p - q * q, 2 * p * q⟩ := by
   unfold gSq gMul; congr 1
@@ -556,7 +550,7 @@ private theorem two_dvd_pow_two_succ (a : Nat) : (2 : Int) ∣ (2 : Int) ^ (a + 
 private theorem three_dvd_pow_three_succ (b : Nat) : (3 : Int) ∣ (3 : Int) ^ (b + 1) := by
   rw [Int.pow_succ]; exact Int.dvd_mul_left _ _
 
-/-- Theorem A6 (Base-2 & Base-12 Rank-0 Circle Obstruction):
+/-- Theorem A6 (Base-2 & Base-12 Smooth Hypotenuse Obstruction):
     No nontrivial primitive Pythagorean triple has a `{2, 3}`-smooth hypotenuse (`2^a * 3^b`). -/
 theorem base2_base12_circle_rank_zero (p q : Int)
     (hp : p ≠ 0) (hq : q ≠ 0)
@@ -601,9 +595,9 @@ theorem base2_base12_circle_rank_zero (p q : Int)
     · exact Int.mul_le_mul hgt hgt (by omega) (by omega)
   omega
 
-/-- Theorem A7 (Base-10 & Base-60 Rank-1 Collapse):
+/-- Theorem A7 (Base-10 & Base-60 Pure-Power Restriction):
     Any primitive `{2, 3, 5}`-smooth hypotenuse forces `a = b = 0`, collapsing to a pure power `5^c`.
-    Adding prime `3` to base 10 contributes zero new terminating unit-circle points! -/
+    This is a restriction on the stated norm, not a group-rank or generator classification. -/
 theorem base10_base60_hypotenuse_pure_pow5 (p q : Int)
     (hcop3 : ¬ (p % 3 = 0 ∧ q % 3 = 0))
     (hopp : (p - q) % 2 ≠ 0)
@@ -1153,7 +1147,7 @@ theorem gaussian_inert_pow_succ_im_dvd {ℓ : Nat} (hℓ : IsPrimeNat ℓ) (hmod
 
 /-- Theorem A10 (Universal Mersenne-Prime Circle-Group Extinction Theorem):
     For EVERY Mersenne prime `ℓ = 2^r - 1` (`r ≥ 2`) and EVERY integer pair `(p, q)` with
-    `ℓ ∤ p` and `ℓ ∤ q`, iterated Diophantus angle doubling MUST hit a step `1 ≤ k ≤ r - 1`
+    `ℓ ∤ p` and `ℓ ∤ q`, iterated modern angle doubling MUST hit a step `1 ≤ k ≤ r - 1`
     where `ℓ ∣ Re((p + i q)^(2^k))` AND `ℓ ∤ Im((p + i q)^(2^k))` (zero gcd cancellation!). -/
 theorem universal_mersenne_circle_extinction {r ℓ : Nat}
     (hr : 2 ≤ r) (hM : ℓ + 1 = 2 ^ r) (hℓ : IsPrimeNat ℓ)
@@ -1214,7 +1208,7 @@ theorem universal_mersenne_circle_extinction {r ℓ : Nat}
 
 /-- Theorem A11 (Universal Plimpton 322 Base-60 Two-Doubling Extinction):
     NO integer pair `(p, q)` with `7 ∤ p` and `7 ∤ q` — in particular ZERO Plimpton 322
-    5-smooth pairs in ALL of `ℤ²` — survives two Diophantus angle doublings in base 60! -/
+    5-smooth pairs in ALL of `ℤ²` — survives two modern angle doublings in base 60! -/
 theorem plimpton_base60_extinct_by_step2 (p q : Int)
     (hp : ¬ ((7 : Int) ∣ p)) (hq : ¬ ((7 : Int) ∣ q)) :
     ((7 : Int) ∣ (gIterSq ⟨p, q⟩ 1).re ∧ ¬ ((7 : Int) ∣ (gIterSq ⟨p, q⟩ 1).im)) ∨
@@ -1253,7 +1247,7 @@ theorem plimpton_base2_extinct_step1 (p q : Int)
   have : k = 1 := by omega
   subst this; exact ⟨hre, him⟩
 
-/-- Theorem A13 (Exhaustive Finite-Field Certificates for Mersenne `ℓ = 3, 7, 31` + 4 Plimpton Step-1 Survivors). -/
+/-- Theorem A13 (Exhaustive Finite-Field Certificates for Mersenne `ℓ = 3, 7, 31` + four finite-search Step-1 examples (p < 200)). -/
 private def checkMersenneAll (r ℓ : Nat) : Bool :=
   (List.range (ℓ - 1)).all fun p0 =>
     let p := p0 + 1
@@ -1281,14 +1275,14 @@ theorem plimpton_step1_survivors_killed_by_7_at_step2 :
   decide
 
 /-! =========================================================================
-    PILLAR B: Omar Khayyam (1070) Conic-Pencil Classification =
+    PILLAR B: Modern Conic-Pencil and
               Ferrari-Lagrange Resolvent Cubic (Universal over Any CR R)
     ========================================================================= -/
 
 section Khayyam
 variable {R : Type} [CR R]
 
-/-- Khayyam 1-parameter conic pencil `Q_λ(x, y) = -λ x^2 + a x y + y^2 + c x + (b + λ) y`. -/
+/-- Modern 1-parameter conic pencil `Q_λ(x, y) = -λ x^2 + a x y + y^2 + c x + (b + λ) y`. -/
 def khayyamPencil (a b c lam x y : R) : R :=
   CR.add
     (CR.add
@@ -1300,7 +1294,7 @@ def khayyamPencil (a b c lam x y : R) : R :=
 def monicCubic (a b c x : R) : R :=
   CR.add (CR.add (CR.add (CR.cube x) (CR.mul a (CR.sq x))) (CR.mul b x)) c
 
-/-- Theorem B1: Intersecting `Q_λ(x, y) = 0` with Khayyam's parabola `y = x^2` yields
+/-- Theorem B1: Intersecting `Q_λ(x, y) = 0` with the parabola `y = x^2` yields
     identically `x * (x^3 + a x^2 + b x + c)` for EVERY `λ` in any commutative ring `R`. -/
 theorem khayyam_pencil_parabola_intersection (a b c lam x : R) :
     khayyamPencil a b c lam x (CR.sq x) = CR.mul x (monicCubic a b c x) := by
@@ -1353,9 +1347,9 @@ theorem khayyam_pencil_parabola_intersection (a b c lam x : R) :
 def khayyamConicDisc (a lam : R) : R :=
   CR.add (CR.sq a) (CR.mul (CR.ofNat 4) lam)
 
-/-- Theorem B2 (Khayyam Circle-vs-Hyperbola Classification):
-    `Q_λ` is a circle (equal `x^2` & `y^2` coefficients `-λ = 1` AND zero `xy` term `a = 0`)
-    if and only if `λ = -1` AND `a = 0` (depressed cubic!). -/
+/-- Theorem B2 (Coefficient equivalence):
+    The statement rewrites `-lam = 1` as `lam = -1` with the same constraint
+    `a = 0` on both sides; it does not define a circle predicate or classify conics. -/
 theorem khayyam_circle_iff_depressed (a lam : R) :
     (CR.neg lam = CR.one ∧ a = CR.zero) ↔ (lam = CR.neg CR.one ∧ a = CR.zero) := by
   constructor
@@ -1441,9 +1435,9 @@ theorem khayyam_resolvent_disc_eq_c_sq_disc (a b c : R) :
     (by decide)
   simpa [v, A, B, C, discP, cubicDisc, CR.sub, CR.sq, CR.cube, eval4, CR.ofInt] using h
 
-/-- Theorem B5 (Exact Vieta Factorization of Khayyam's Resolvent Cubic):
+/-- Theorem B5 (Exact Vieta Factorization of the modern Resolvent Cubic):
     When `f(x) = (x - r1)(x - r2)(x - r3)`, `R_f(λ) = (λ - (r1 r2 - b))(λ - (r1 r3 - b))(λ - (r2 r3 - b))`,
-    so the 3 degenerate line-pairs of Khayyam's pencil sit at `λ_k = r_i r_j - b`! -/
+    so the 3 degenerate line-pairs of the modern pencil sit at `λ_k = r_i r_j - b`! -/
 theorem khayyam_resolvent_vieta_factor (r1 r2 r3 lam : R) :
     let a := CR.neg (CR.add (CR.add r1 r2) r3)
     let b := CR.add (CR.add (CR.mul r1 r2) (CR.mul r1 r3)) (CR.mul r2 r3)
@@ -1472,9 +1466,9 @@ theorem khayyam_resolvent_vieta_factor (r1 r2 r3 lam : R) :
 
 end Khayyam
 
-/-- Theorem B6 (Khayyam's Missed 3-Positive-Root Quadrinomial `x^3 + 11x = 6x^2 + 6`):
+/-- Theorem B6 (Three-Positive-Integer-Root Quadrinomial `x^3 + 11x = 6x^2 + 6`):
     All 3 roots `{1, 2, 3}` are positive, `disc(f) = 4 > 0`, and the 3 degenerate line-pairs
-    of Khayyam's pencil sit at exact integers `λ ∈ {-9, -8, -5}` (`R_f = 0`). -/
+    of the modern pencil sit at exact integers `λ ∈ {-9, -8, -5}` (`R_f = 0`). -/
 theorem khayyam_missed_quadrinomial_witness :
     monicCubic (-6 : Int) 11 (-6) 1 = 0 ∧
     monicCubic (-6 : Int) 11 (-6) 2 = 0 ∧
@@ -1486,29 +1480,29 @@ theorem khayyam_missed_quadrinomial_witness :
   decide
 
 /-! =========================================================================
-    PILLAR C: Thabit ibn Qurra (~880) Power-Grid Quadrature =
-              Young-Legendre Transpose of Ibn al-Haytham + Exact Midpoint,
+    PILLAR C: Modern Power-Grid Quadrature and
+              Young-Legendre Complementarity + Exact Endpoint Averages,
               1-Step Richardson Collapse, B_4 Onset & Geometric Squeeze
     ========================================================================= -/
 
-/-- Cleared numerator of Thabit's lower Darboux sum for `y = x^(1/m)` on `t_k = (k/n)^m`:
+/-- Cleared numerator of the power-grid lower Darboux sum for `y = x^(1/m)` on `t_k = (k/n)^m`:
     `L_n^Th(x^(1/m)) = thabitLowerNum m n / n^(m+1)`. -/
 def thabitLowerNum (m : Nat) : Nat → Nat
   | 0 => 0
   | n + 1 => thabitLowerNum m n + ((n + 1) ^ m - n ^ m) * n
 
-/-- Cleared numerator of Thabit's upper Darboux sum for `y = x^(1/m)` on `t_k = (k/n)^m`:
+/-- Cleared numerator of the power-grid upper Darboux sum for `y = x^(1/m)` on `t_k = (k/n)^m`:
     `U_n^Th(x^(1/m)) = thabitUpperNum m n / n^(m+1)`. -/
 def thabitUpperNum (m : Nat) : Nat → Nat
   | 0 => 0
   | n + 1 => thabitUpperNum m n + ((n + 1) ^ m - n ^ m) * (n + 1)
 
-/-- Cleared numerator of Ibn al-Haytham's uniform lower sum `S_m(n - 1) = ∑_{k=0}^{n-1} k^m`. -/
+/-- Cleared numerator of the uniform lower sum `S_m(n - 1) = ∑_{k=0}^{n-1} k^m`. -/
 def haythamLowerNum (m : Nat) : Nat → Nat
   | 0 => 0
   | n + 1 => haythamLowerNum m n + n ^ m
 
-/-- Cleared numerator of Ibn al-Haytham's uniform upper sum `S_m(n) = ∑_{k=1}^{n} k^m`. -/
+/-- Cleared numerator of the uniform upper sum `S_m(n) = ∑_{k=1}^{n} k^m`. -/
 def haythamUpperNum (m : Nat) : Nat → Nat
   | 0 => 0
   | n + 1 => haythamUpperNum m n + (n + 1) ^ m
@@ -1565,7 +1559,7 @@ theorem thabit_darboux_gap_exact (m n : Nat) (hm : 1 ≤ m) :
       Nat.mul_succ _ _
     omega
 
-/-- Helper closed forms for Ibn al-Haytham's power sums `S_2, S_3, S_4`. -/
+/-- Helper closed forms for the power sums `S_2, S_3, S_4`. -/
 private theorem nat_mul_pow (a b k : Nat) : (a * b) ^ k = a ^ k * b ^ k := by
   induction k with
   | zero => simp
@@ -1719,7 +1713,7 @@ private theorem haytham_lower_add_pow (m n : Nat) (hm : 1 ≤ m) :
     simp only [haythamLowerNum, haythamUpperNum]
     omega
 
-/-- Theorem C4 (Exact Single-Term Midpoint Law for Thabit's Parabola `m = 2`):
+/-- Theorem C4 (Exact Endpoint-Average Law for the Power Grid `m = 2`):
     `M_n(2) = 2/3 - 1/(6 n^2)` identically for ALL `n ≥ 1` (cleared: `3*(L + U) + n = 4 n^3`)! -/
 theorem thabit_m2_midpoint_exact (n : Nat) :
     3 * (thabitLowerNum 2 n + thabitUpperNum 2 n) + n = 4 * n ^ 3 := by
@@ -1734,7 +1728,7 @@ theorem thabit_m2_midpoint_exact (n : Nat) :
   rw [hpow2] at hLU
   omega
 
-/-- Theorem C5 (Exact 1-Step Richardson Collapse for Thabit's Parabola `m = 2`):
+/-- Theorem C5 (Exact 1-Step Richardson Collapse for the Power Grid `m = 2`):
     `(4 M_{2n}(2) - M_n(2)) / 3 = 2/3` identically for ALL `n ≥ 1`
     (cleared: `(L(2n) + U(2n)) = 2*(L(n) + U(n)) + 8*n^3`). -/
 theorem thabit_m2_richardson_exact (n : Nat) :
@@ -1746,7 +1740,7 @@ theorem thabit_m2_richardson_exact (n : Nat) :
   rw [hcube] at h2
   omega
 
-/-- Theorem C6 (Exact Single-Term Midpoint Law for `m = 3`, `y = x^(1/3)`):
+/-- Theorem C6 (Exact Endpoint-Average Law for `m = 3`, `y = x^(1/3)`):
     `M_n(3) = 3/4 - 1/(4 n^2)` identically for ALL `n ≥ 1` (cleared: `2*(L + U) + n^2 = 3 n^4`)! -/
 theorem thabit_m3_midpoint_exact (n : Nat) :
     2 * (thabitLowerNum 3 n + thabitUpperNum 3 n) + n ^ 2 = 3 * n ^ 4 := by
@@ -1775,7 +1769,7 @@ theorem thabit_m3_richardson_exact (n : Nat) :
   rw [hsq, h4] at h2
   omega
 
-/-- Theorem C8 (Exact Bernoulli `B_4 = -1/30` Onset at `m = 4`, Haytham Paraboloid Power):
+/-- Theorem C8 (Exact Bernoulli `B_4 = -1/30` Onset at `m = 4`, Fourth-Power Grid; not revolution about the parabola axis):
     `M_n(4) = 4/5 - 1/(3 n^2) + 1/(30 n^4)` identically for ALL `n ≥ 1`
     (cleared by `30 n^5`: `15*(L + U) + 10 n^3 = 24 n^5 + n`)! -/
 theorem thabit_m4_bernoulli_B4_onset (n : Nat) :
