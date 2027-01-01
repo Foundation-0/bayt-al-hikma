@@ -1,36 +1,11 @@
 /-
-  ToanRehNikkassuInvariantsCore.lean
-  Standalone Pure-`Init` Lean 4.37.1 formalization of three cross-tradition algebraic
-  and number-theoretic theorems from Toán Học (Đại Thành / Lập Thành Toán Pháp),
-  Ancient Egyptian Rḥ / ꜥḥꜥ (Rhind & Moscow Mathematical Papyri), and Mesopotamian
-  Nikkassu (Plimpton 322 & BM 85194 / VAT 8521):
-
-  Pillar A — Plimpton-322 `S_5` Unit-Circle Complete Finiteness Across All of `Nat^2`:
-    Across all infinitely many coprime `5`-smooth pairs `(p, q)` with `p > q >= 1`
-    (`S_5 = {2^a * 3^b * 5^c}`), the Pythagorean hypotenuse norm `p^2 + q^2` is
-    `5`-smooth if and only if `(p, q) ∈ {(2, 1), (3, 1), (4, 3)}`, capping direct
-    reciprocal-pair reach into `S^1(Z[1/60])` at step `k = 2`.
-
-  Pillar B — Rhind Papyrus `M_{<=4}(2/p) = 6p` Universal Prime Barrier & 9-Prime Exception Set:
-    (1) Universal 4-term `6p` upper bound `(p, 2p, 3p, 6p)` for all `p >= 1`;
-    (2) Across ALL odd primes `p` in `Nat`, `2/p` admits a `<= 4`-term distinct
-        unit-fraction split with maximum denominator `< 6p` if and only if
-        `p ∈ {3, 5, 7, 11, 13, 17, 29, 31, 73}` (certifying Ahmes's RMP `p = 73`
-        row `(60, 219, 292, 365)` at `5 * 73 = 365` as the unique largest `< 6p`
-        exception prime in arithmetic, and RMP `p = 19, 101` at the universal `6p` wall);
-    (3) Universal `<= 3`-term super-linear barrier `2 * M^2 > p^3` for all odd primes `p`;
-    (4) Exact semiprime 2-term trichotomy `M_2(2/(p*q))` around `q < p^2` vs `p^2 < q`.
-
-  Pillar C — Đại Thành / MMP #14 / BM 85194 Bilinear Frustum Covariance & `8/13` Sagitta Crossover:
-    (1) Universal cleared-denominator bilinear frustum covariance identities
-        `V12_exact - V12_mid = h * (a2 - a1) * (b2 - b1)`,
-        `V12_end - V12_exact = 2 * h * (a2 - a1) * (b2 - b1)`,
-        `2 * V12_mid + V12_end = 3 * V12_exact`, plus saddle-wedge sign reversal;
-    (2) Exact circular-segment crossover `(c*v + v^2)/2 = (2/3)*c*v <-> 13*v = 8*R`
-        and universal strict Huygens rational dominance `(c*v + v^2)/2 < (2/3)*c*v + v^3/(2*c)`;
-    (3) Lập Thành `Q0.16` fixed-point LUT rounding crossover at `k = 8` (`512` bytes, `17`-bit ceiling).
-
-  Zero external dependencies (pure `Init`), zero `sorry`, zero `native_decide`, zero custom axioms.
+  Standalone Init Lean 4.37.1 formalization of modern arithmetic questions.
+  A: coprime 5-smooth pairs with the additional 5-smooth norm condition.
+  B: distinct unit-fraction representations, prime barriers and conditional
+     semiprime lower bounds.
+  C: integer rectangular-prismoid identities, integer polynomial comparisons,
+     and a power-of-two inequality. Historical provenance is not established.
+  No priority claim; classical methods and arithmetic formalization (N0).
 -/
 
 namespace ToanRehNikkassu
@@ -69,9 +44,9 @@ private theorem dvd_pow_succ (b k : Nat) : b ∣ b ^ (k + 1) := by
   refine ⟨b ^ k, ?_⟩
   rw [Nat.pow_succ, Nat.mul_comm]
 
-/-! ## Pillar A: Plimpton-322 `S_5` Unit-Circle Complete Finiteness Theorem -/
+/-! ## Pillar A: Modern 5-smooth norm classification Theorem -/
 
-/-- A positive integer `n` lies in the Babylonian regular `5`-smooth monoid `S_5`
+/-- A positive integer `n` lies in the regular `5`-smooth monoid `S_5`
     if `n = 2^a * 3^b * 5^c` for some `a, b, c : Nat`. -/
 def IsFiveSmooth (n : Nat) : Prop :=
   ∃ a b c : Nat, n = 2 ^ a * 3 ^ b * 5 ^ c
@@ -543,7 +518,7 @@ private theorem sq_pow3_eq_pow9 : ∀ b : Nat, (3 ^ b) * (3 ^ b) = 9 ^ b
   | 0 => rfl
   | b + 1 => by rw [Nat.pow_succ, Nat.pow_succ, ← sq_pow3_eq_pow9 b]; grind
 
-/-- **Pillar A Main Theorem (Plimpton-322 `S_5` Unit-Circle Complete Finiteness):**
+/-- **Pillar A Main Theorem (Modern 5-smooth norm classification):**
     Across ALL infinitely many coprime `5`-smooth pairs `(p, q)` with `p > q >= 1`,
     `p^2 + q^2` is `5`-smooth if and only if `(p, q) ∈ {(2, 1), (3, 1), (4, 3)}`. -/
 theorem plimpton_s5_unit_circle_iff (p q : Nat) :
@@ -774,7 +749,7 @@ theorem plimpton_s5_unit_circle_iff (p q : Nat) :
     · refine ⟨⟨0, 1, 0, rfl⟩, ⟨0, 0, 0, rfl⟩, by decide, by decide, rfl, ⟨1, 0, 1, rfl⟩⟩
     · refine ⟨⟨2, 0, 0, rfl⟩, ⟨0, 1, 0, rfl⟩, by decide, by decide, rfl, ⟨0, 0, 2, rfl⟩⟩
 
-/-- Direct corollary: every coprime `5`-smooth Plimpton generator with `5`-smooth hypotenuse
+/-- Direct corollary: every coprime `5`-smooth generator with `5`-smooth hypotenuse
     has reduced hypotenuse norm `<= 25 = 5^2` (step `k <= 2` of `S^1(Z[1/60])`). -/
 theorem plimpton_s5_unit_circle_max_hypotenuse_25 (p q : Nat)
     (h : IsFiveSmooth p ∧ IsFiveSmooth q ∧ 1 ≤ q ∧ q < p ∧ Nat.gcd p q = 1 ∧
@@ -783,7 +758,7 @@ theorem plimpton_s5_unit_circle_max_hypotenuse_25 (p q : Nat)
   rcases (plimpton_s5_unit_circle_iff p q).mp h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> decide
 
 
-/-! ## Pillar B: Rhind Papyrus `M_{<=4}(2/p) = 6p` Universal Prime Barrier & 9-Prime Exception Set -/
+/-! ## Pillar B: Unit-fraction prime barrier and nine arithmetic exceptions -/
 
 /-- `IsUnitFracLe3 n M` holds iff `2 / n` has a distinct unit-fraction decomposition of
     length `1`, `2`, or `3` whose maximum denominator equals `M`. -/
@@ -805,7 +780,7 @@ def IsUnitFracLe4 (n M : Nat) : Prop :=
 def IsRhindExceptionPrime (p : Nat) : Prop :=
   p = 3 ∨ p = 5 ∨ p = 7 ∨ p = 11 ∨ p = 13 ∨ p = 17 ∨ p = 29 ∨ p = 31 ∨ p = 73
 
-/-- Universal 4-term `6n` construction `2/n = 1/n + 1/(2n) + 1/(3n) + 1/(6n)` (attested at RMP `n = 101`). -/
+/-- Universal 4-term `6n` construction `2/n = 1/n + 1/(2n) + 1/(3n) + 1/(6n)`. -/
 theorem rhind_universal_four_term_6n (n : Nat) (hn : 0 < n) : IsUnitFracLe4 n (6 * n) := by
   right
   refine ⟨n, 2 * n, 3 * n, 6 * n, hn, by omega, by omega, by omega, rfl, ?_⟩
@@ -816,7 +791,7 @@ theorem rhind_universal_four_term_6n (n : Nat) (hn : 0 < n) : IsUnitFracLe4 n (6
 
 /-- Every one of the 9 exception primes `{3, 5, 7, 11, 13, 17, 29, 31, 73}` admits an explicit
     `<= 4`-term distinct unit-fraction decomposition with maximum denominator `< 6 * p`
-    (matching Ahmes's attested Rhind Papyrus rows at `3, 5, 7, 17, 31, 73`). -/
+    These are arithmetic witnesses, not verified papyrus rows. -/
 theorem rhind_exception_primes_lt_6p (p : Nat) (h : IsRhindExceptionPrime p) :
     ∃ M : Nat, M < 6 * p ∧ IsUnitFracLe4 p M := by
   rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
@@ -1393,7 +1368,7 @@ theorem rhind_all_primes_gt_73_barrier_6p (p M : Nat) (hp : IsPrimeNat p) (hodd 
     omega
   · omega
 
-/-- Explicit corollary: Rhind Papyrus `p = 19` and `p = 101` hit the exact `6 * p` barrier. -/
+/-- Explicit corollary: The arithmetic cases `p = 19` and `p = 101` hit the exact `6 * p` barrier. -/
 theorem rhind_p19_and_p101_barrier (M19 M101 : Nat)
     (h19 : IsUnitFracLe4 19 M19) (h101 : IsUnitFracLe4 101 M101) :
     114 ≤ M19 ∧ 606 ≤ M101 := by
@@ -1696,8 +1671,7 @@ theorem semiprime_sq_divisors_lt {p q u : Nat} (hp : IsPrimeNat p) (hq : IsPrime
 
 /-- **Exact Semiprime Two-Term Trichotomy (`q < p^2` vs `p^2 < q`):**
     For odd primes `p < q`, every 2-term decomposition `2 / (p * q) = 1 / x + 1 / y` (`0 < x < y`)
-    has `2 * y >= q * (p + q)` when `q < p^2` (balanced regime, attained by RMP `35, 91` and beating
-    RMP table-reuse on `55, 77, 95`) and `2 * y >= p * q * (p + 1)` when `p^2 < q`. -/
+    has `2 * y >= q * (p + q)` when `q < p^2` (balanced regime; attainment is shown separately) and `2 * y >= p * q * (p + 1)` when `p^2 < q`. -/
 theorem rhind_semiprime_two_term_trichotomy (p q x y : Nat) (hp : IsPrimeNat p) (hq : IsPrimeNat q)
     (hodd_p : p % 2 = 1) (hodd_q : q % 2 = 1) (hpq : p < q)
     (hx : 0 < x) (hxy : x < y) (heq : 2 * x * y = (p * q) * (x + y)) :
@@ -1775,7 +1749,7 @@ theorem rhind_semiprime_two_term_trichotomy (p q x y : Nat) (hp : IsPrimeNat p) 
     omega
 
 /-- Attested constructive attainment of the balanced semiprime bound `y = q * (p + q) / 2`
-    whenever `p, q` are odd (certified on RMP `n = 35 = 5*7` -> `(30, 42)` and `n = 91 = 7*13` -> `(70, 130)`). -/
+    whenever `p, q` are odd (example `n = 35 = 5*7` -> `(30, 42)` and `n = 91 = 7*13` -> `(70, 130)`). -/
 theorem rhind_semiprime_balanced_witness (p q : Nat) (hodd_p : p % 2 = 1) (hodd_q : q % 2 = 1) :
     let x := p * (p + q) / 2
     let y := q * (p + q) / 2
@@ -1797,18 +1771,18 @@ theorem rhind_semiprime_balanced_witness (p q : Nat) (hodd_p : p % 2 = 1) (hodd_
   grind
 
 
-/-! ## Pillar C: Đại Thành / MMP #14 / BM 85194 Frustum Covariance, `8/13` Sagitta Crossover & Lập Thành `Q0.16` -/
+/-! ## Pillar C: Integer Prismoid and Polynomial Identities -/
 
 /-- Cleared-by-`12` exact bilinear rectangular-frustum / wedge volume (`12 * V_exact`),
-    unifying Đại Thành Toán Pháp *phương đình / sô đồng* and Moscow Papyrus #14 (`a_i = b_i`). -/
+    including the square-section specialization (`a_i = b_i`). -/
 def V12Exact (a1 b1 a2 b2 h : Int) : Int :=
   2 * h * ((2 * a1 + a2) * b1 + (2 * a2 + a1) * b2)
 
-/-- Cleared-by-`12` Babylonian midsection frustum approximation (`12 * V_mid`). -/
+/-- Cleared-by-`12` midsection frustum approximation (`12 * V_mid`). -/
 def V12Mid (a1 b1 a2 b2 h : Int) : Int :=
   3 * h * (a1 + a2) * (b1 + b2)
 
-/-- Cleared-by-`12` Babylonian end-area average approximation (`12 * V_end`). -/
+/-- Cleared-by-`12` end-area average approximation (`12 * V_end`). -/
 def V12End (a1 b1 a2 b2 h : Int) : Int :=
   6 * h * (a1 * b1 + a2 * b2)
 
@@ -1826,22 +1800,22 @@ theorem frustum_end_covariance_identity (a1 b1 a2 b2 h : Int) :
   unfold V12End V12Exact
   grind
 
-/-- Universal `2 : 1` Babylonian / Cavalieri–Simpson frustum weighting identity:
+/-- Universal `2 : 1` modern weighted frustum weighting identity:
     `2 * V_mid + V_end = 3 * V_exact` identically over `Int`. -/
 theorem frustum_cavalieri_two_to_one (a1 b1 a2 b2 h : Int) :
     2 * V12Mid a1 b1 a2 b2 h + V12End a1 b1 a2 b2 h = 3 * V12Exact a1 b1 a2 b2 h := by
   unfold V12Mid V12End V12Exact
   grind
 
-/-- Specialization to Moscow Mathematical Papyrus Problem #14 (`a1 = b1 = a`, `a2 = b2 = b`),
-    plus exact MMP #14 evaluation `h = 6, a = 2, b = 4 -> V_exact = 56` (`V12Exact = 672`). -/
+/-- Square-section specialization (`a1 = b1 = a`, `a2 = b2 = b`),
+    plus numerical evaluation `h = 6, a = 2, b = 4 -> V_exact = 56` (`V12Exact = 672`). -/
 theorem mmp14_square_frustum_specialization (a b h : Int) :
     V12Exact a a b b h = 4 * h * (a * a + a * b + b * b) ∧
     V12Exact 2 2 4 4 6 = 12 * 56 := by
   unfold V12Exact
   exact ⟨by grind, by decide⟩
 
-/-- Saddle-wedge / antiprism sign-reversal theorem: when `h > 0`, `a2 > a1`, and `b2 < b1`,
+/-- Rectangular prismoid with opposite tapers: sign reversal: when `h > 0`, `a2 > a1`, and `b2 < b1`,
     the midsection approximation strictly OVERESTIMATES the exact volume (`V12Exact < V12Mid`),
     reversing the tapered-frustum inequality! -/
 theorem frustum_saddle_wedge_sign_flip (a1 b1 a2 b2 h : Int)
@@ -1852,10 +1826,7 @@ theorem frustum_saddle_wedge_sign_flip (a1 b1 a2 b2 h : Int)
   have hneg : h * (a2 - a1) * (b2 - b1) < 0 := Int.mul_neg_of_pos_of_neg hpos1 (by omega)
   omega
 
-/-- Exact Đại Thành Toán Pháp circular-segment sagitta rod formula vs Archimedes parabolic area:
-    on any circle `c^2 = 4 * v * (2 * R - v)` with `v > 0` and `c > 0`,
-    `(c * v + v^2) / 2 = (2 / 3) * c * v` (cleared: `3 * (c * v + v^2) = 4 * c * v`)
-    holds if and only if `13 * v = 8 * R` (`v / R = 8 / 13`). -/
+/-- Integer c,v,R under the stated positive c,v and algebraic circle equation: equivalence of cleared polynomial expressions. No historical or real-geometry claim. -/
 theorem daithanh_archimedes_crossover_8_13 (c v R : Int) (hv : 0 < v) (hc : 0 < c)
     (hcirc : c * c = 4 * v * (2 * R - v)) :
     (3 * (c * v + v * v) = 4 * c * v) ↔ (13 * v = 8 * R) := by
@@ -1880,9 +1851,7 @@ theorem daithanh_archimedes_crossover_8_13 (c v R : Int) (hv : 0 < v) (hc : 0 < 
       rw [hc3]; grind
     · omega
 
-/-- Universal strict rational dominance of Huygens's arc enclosure `(2/3)*c*v + v^3/(2*c)`
-    over Đại Thành's `(c*v + v^2)/2`: cleared by `6 * c > 0`,
-    `3 * c * (c * v + v^2) < 4 * c^2 * v + 3 * v^3` holds for ALL `v > 0` and `c : Int`! -/
+/-- Strict integer polynomial inequality for v>0. Its fractional reformulation assumes c>0; no true circle-segment area enclosure is proved. -/
 theorem daithanh_strictly_lt_huygens (c v : Int) (hv : 0 < v) :
     3 * c * (c * v + v * v) < 4 * c * c * v + 3 * v * v * v := by
   have hsq1 : 0 ≤ (2 * c - 3 * v) * (2 * c - 3 * v) := by
@@ -1899,10 +1868,7 @@ theorem daithanh_strictly_lt_huygens (c v : Int) (hv : 0 < v) :
     exact Int.mul_pos hv (by omega)
   omega
 
-/-- **Lập Thành Toán Pháp `Q0.16` Fixed-Point LUT Rounding Saturation Theorem (`k = 8`):**
-    Comparing exact-node `C^2` linear-interpolation denominator `2^(2*k + 2)` on `1/x ∈ [1, 2)`
-    against `Q0.16` half-ULP denominator `2^17`, interpolation error strictly exceeds `Q0.16`
-    rounding iff `k <= 7`, and `Q0.16` rounding strictly dominates for all `k >= 8` (`>= 512` B). -/
+/-- Modern comparison of powers of two at k=7/8. No interpolation, rounding, table or historical claim is formalized. -/
 theorem lapthanh_q16_rounding_crossover_k8 (k : Nat) :
     (k ≤ 7 → 2 ^ (2 * k + 2) < 2 ^ 17) ∧ (8 ≤ k → 2 ^ 17 < 2 ^ (2 * k + 2)) := by
   have hmono : ∀ a b : Nat, a < b → 2 ^ a < 2 ^ b := by
