@@ -1,13 +1,10 @@
 #!/usr/bin/env python3
-"""Standalone Exact Verifier & Shared CLCI-v2 Benchmark for:
-  1. Cross-language conceptual invariance, coarsening purity reversal, and
-     discrete rate-distortion across 12 languages and 14 traditions/domains.
-  2. Andean Khipu Locke mixed-knot bijection, 1D laminar d_min=2 wall, and
-     attested Ascher 2D Band x Color (+ grand cord) SEC-DED ledger code.
-  3. Andean Tupu Radon-Nikodym AM-HM distortion, stepped-cross B_1(k)
-     zero-domino odd parity and Ising Pal_1 gap, 45-degree Gaussian conformal
-     doubling, Z[sqrt(2)] octagonal rotation vs SL_2(Z) obstruction, and the
-     four-tradition Pell-Silver unit ladder.
+"""Exact arithmetic verifier and hand-authored toy fixture for:
+  1. Abstract coarsening arithmetic and toy keys with unadjudicated labels.
+  2. Stipulated knot codec, conditional two-leaf cancellation, and a modern
+     khipu-inspired two-way parity code.
+  3. Illustrative yield and lattice arithmetic, four-polynomial inequalities,
+     rotation identities, and classical Pell unit arithmetic.
 
 Properties:
   - Python 3 standard library only (`int`, `fractions.Fraction`, exact `QSqrt2`).
@@ -150,7 +147,7 @@ RASM_MAP = str.maketrans({
 
 
 def build_multitradition_clci_v2_benchmark() -> list[dict]:
-    """Three-level-disjoint CLCI-v2 shared benchmark spanning 12 languages and 14 traditions/domains."""
+    """Hand-authored 69-item toy fixture with unadjudicated language/domain labels."""
     items: list[dict] = []
 
     def add(
