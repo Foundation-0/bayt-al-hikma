@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Independent zero-shared-code exact R4 verifier for ToanRehNikkassuInvariantsCore.
+"""Finite arithmetic witness checker for ToanRehNikkassuInvariantsCore.
 
 Uses only the Python standard library (`fractions.Fraction`, `int`, `json`).
-Contains zero floats, zero bare assert statements, and produces deterministic
+The semiprime check uses the candidate divisor list rather than independently enumerating divisors. Contains zero floats, zero bare assert statements, and produces deterministic
 byte-identical JSON output across `-I -B`, `-I -O -B`, and `-I -B -W error`.
 """
 
@@ -159,10 +159,10 @@ def verify_pillar_b_rhind_barriers():
     verify(found_lt_6p["73"]["M_le_4"] == 365 and found_lt_6p["73"]["witness"] == [60, 219, 292, 365],
            "RMP p=73 unique largest exception witness mismatch")
 
-    # 3. Verify 3-term super-linear bound 2 * M^2 > p^3 across all odd primes p in [3, 73] (unbounded M search!)
+    # 3. Verify 3-term super-linear bound 2 * M^2 > p^3 across 14 odd primes from 3 to 47, bounded search
     three_term_checks = 0
     for p in [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]:
-        # Unbounded 3-term search up to greedy p*(p+1)//2
+        # Bounded 3-term search up to greedy p*(p+1)//2
         g_max = p * (p + 1) // 2
         best3 = g_max
         goal = Fraction(2, p)
@@ -182,7 +182,7 @@ def verify_pillar_b_rhind_barriers():
         verify(2 * best3 * best3 > p * p * p, f"3-term super-linear bound failed at p={p}: M3={best3}")
         three_term_checks += 1
 
-    # 4. Verify semiprime 2-term trichotomy across all odd prime pairs 3 <= p < q <= 31
+    # 4. Check candidate-list semiprime arithmetic (not independent divisor enumeration) across odd prime pairs 3 <= p < q <= 31
     semiprime_checks = 0
     for p in range(3, 32, 2):
         if not is_prime_int(p):
