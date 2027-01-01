@@ -1,7 +1,7 @@
 import Init
 
 /-!
-# Cross-Language Conceptual Invariance, Andean Khipu 2D Ledger Codes, and Tupu-Chakana Lattice Invariants
+# Abstract Representation Arithmetic, Khipu-Inspired Ledger Codes, and Modern Lattice Models
 
 Standalone `import Init` Lean 4.37.1 formalization (zero Mathlib, zero `sorry`,
 zero `admit`, zero `native_decide`, zero `bv_decide`, zero custom axioms, zero
@@ -11,14 +11,13 @@ zero `admit`, zero `native_decide`, zero `bv_decide`, zero custom axioms, zero
    Minimal sufficient quotient factoring, no-universal-core impossibility, split-residual
    minimax recovery, universal Bayes-error coarsening monotonicity, exact Gini-collision
    conservation `ΔC2 = ΔW + ΔG`, Coarsening Purity Reversal biconditional
-   `W1 * ΔG > G1 * ΔW`, Simpson reversal and matched-`K` `C2`-vs-Bayes divergence,
+   `W1 * ΔG > G1 * ΔW`, Simpson reversal and literal count comparisons,
    universal zero-log discrete Rate-Distortion lower bound `D*(K) = ∑_{j ≥ K} c_j`,
    and tightness witness.
 
 2. **Pillar 2 (Andean Khipu Locke Mixed-Knot Bijection and 2D Band x Color SEC-DED Code):**
-   Exact Locke (1923) mixed-knot codec bijection over all natural numbers, illegal-knot
-   rejection and interior-zero omission strict drop, universal 1D laminar `d_min = 2`
-   obstruction under arbitrary duplicate top cords and double-sums, attested Ascher 2D
+   Stipulated mixed-knot codec bijection over all natural numbers, illegal-knot
+   rejection and interior-zero omission strict drop, two-leaf cancellation conditional on identical band membership, modern 2D
    Band x Color global syzygy and exact `R + C - 1` linear independence over both `Z` and
    `F2` (with mod-2 double-sum cancellation), universal single-cord localization across
    all four cord roles (data, band, color, grand), universal `d_ker = 4` data-kernel
@@ -29,11 +28,11 @@ zero `admit`, zero `native_decide`, zero `bv_decide`, zero custom axioms, zero
    Universal cleared-integer AM-HM Radon-Nikodym distortion identity and three-floor
    rational quantile witness, exact `B_1(k)` stepped-cross cardinality `2k^2 + 2k + 1`
    (universal odd parity ruling out domino tilings for all `k`), exact edge/perimeter/
-   degree-histogram laws (zero degree-3 vertices), universal Ising `Pal_1` log-concavity
+   degree-histogram laws (zero degree-3 vertices), four-polynomial arithmetic log-concavity
    gap `-4(k-1)(2k^2-2k+1) < 0`, 45-degree Gaussian conformal doubling and rotated
    discrete harmonic Laplacian, universal Cayley-Hamilton proof that no `SL_2(Z)` matrix
-   has order 8 vs exact `SO_2(Z[1/sqrt(2)])` realization, 4-tradition Pell-Silver unit
-   ladder `(1 + sqrt(2))^n` with Baudhayana `577/408`, and exact geometric separations.
+   has order 8 vs exact `SO_2(Z[1/sqrt(2)])` realization, classical Pell-Silver unit
+   ladder `(1 + sqrt(2))^n` with arithmetic witness `577/408`, and exact geometric separations.
 -/
 
 namespace ClciKhipuChakanaInvariantsCore
@@ -754,13 +753,7 @@ theorem coarsening_purity_reversal_iff (W1 G1 dW dG : Nat) :
   rw [hL, hR, hc1, hc2]
   omega
 
-/-- **Theorem 1.8 (Simpson Coarsening Reversal and Matched-`K` `C2`-vs-Bayes Divergence):**
-    Certifies (i) merging `[3, 0]` and `[1, 3]` strictly raises BOTH `C2` (`25 -> 49`) and
-    true overlap `W` (`19 -> 25`) while dropping purity (`19/25 > 25/49`) and tripling
-    Bayes error (`1 -> 3`), and (ii) on the 69-item benchmark at identical state budget
-    `K = 31`, `morph/root` (`C2=209, W=117, G=92, E=25`) has higher raw `C2` than `Arm B`
-    (`C2=189, W=181, G=8, E=4`) yet strictly lower purity (`117/209 < 181/189`) and
-    `6.25x` worse error (`25 > 4`). -/
+/-- Arithmetic coarsening example and comparisons of literal counts. The toy fixture uses hand-assigned keys; no linguistic or model inference claim follows. -/
 theorem simpson_coarsening_reversal_and_c2_divergence :
     let l1 : List Nat := [3, 0]
     let l2 : List Nat := [1, 3]
@@ -1066,7 +1059,7 @@ theorem discrete_rate_distortion_tightness_witness (N M K : Nat) (hM : 0 < M) (h
 
 /-! ## Pillar 2: Andean Khipu Locke Bijection & 2D Band x Color SEC-DED Ledger Code -/
 
-/-- Attested Locke (1923) knot tier types on a decimal khipu pendant cord. -/
+/-- Stipulated decimal knot tier types (historical attribution not verified) on a decimal khipu pendant cord. -/
 inductive KnotTier where
   | empty : KnotTier
   | fig8 : KnotTier          -- units digit 1 ('E')
@@ -1258,7 +1251,7 @@ private theorem listSumInt_append (l1 l2 : List Int) :
   | cons x xs ih => simp only [List.cons_append, listSumInt, ih]; omega
 
 /-- **Theorem 2.2 (Illegal Locke Knots Rejected, Interior-Zero Strict Drop, and Delimiter Underdetermination):**
-    (i) All 6 attested illegal knot patterns violate `LockeValid`;
+    (i) All 6 model-invalid knot patterns violate `LockeValid`;
     (ii) Dropping an interior empty place at any tier `p ≥ 1` strictly decreases value (`a > 0`);
     (iii) Inserting a knotless `0` delimiter cord leaves every sum invariant. -/
 theorem locke_illegal_knots_rejected_and_zero_drop :
@@ -1312,10 +1305,10 @@ theorem khipu_laminar_single_leaf_detection (n : Nat) (e : Fin n → Int) (i0 : 
   · exact hm h1
   · exact he0 h2
 
-/-- **Theorem 2.4 (Universal 1D Laminar `d_min = 2` Obstruction & Top-Cord Redundancy):**
+/-- **Theorem 2.4 (Two-leaf cancellation under identical membership):**
     For ANY two distinct sibling leaves `i1 ≠ i2`, the canceling pair `(e i1 = δ, e i2 = -δ)`
     yields identically `0` on EVERY band `S` with `S i1 = S i2` and EVERY multiplier `m : Int`
-    (so duplicate top cords and double-sums never raise `d_min` above `2` or localize siblings). -/
+    (conditional on no band separating the two leaves; no claim for arbitrary laminar families). -/
 theorem khipu_laminar_dmin_two_and_top_cord_redundancy (n : Nat) (i1 i2 : Fin n) (hne : i1 ≠ i2)
     (δ m : Int) (S : Fin n → Bool) (hpair : S i1 = S i2) :
     let e : Fin n → Int := fun i => if i = i1 then δ else if i = i2 then -δ else 0
@@ -1445,7 +1438,7 @@ theorem khipu_2d_rank_exact_and_double_sum_mod2 (R C : Nat) (hR : 0 < R) (hC : 0
     change (2 * s) % 2 = 0
     omega
 
-/-- The four cord roles in an attested 2D Band x Color + Grand-Sum Khipu. -/
+/-- The four cord roles in a modeled 2D Band x Color + Grand-Sum Khipu. -/
 inductive CordLoc (R C : Nat) where
   | data (r : Fin R) (c : Fin C) : CordLoc R C
   | band (r : Fin R) : CordLoc R C
@@ -1777,7 +1770,7 @@ theorem khipu_2d_systematic_distance_three_without_grand (R C : Nat) (hR : 2 ≤
     omega
 
 /-- **Theorem 2.10 (Universal 2D Systematic SEC-DED Distance `d_sys = 4` With Grand Cord `G`):**
-    For ALL `R ≥ 2, C ≥ 2`, adding the attested grand-sum cord `G = ∑ B_r = ∑ K_c` raises
+    For ALL `R ≥ 2, C ≥ 2`, adding the modeled grand-sum cord `G = ∑ B_r = ∑ K_c` raises
     the systematic minimum distance to **`d_sys = 4`** (full single-error correcting,
     double-error detecting across ALL `RC + R + C + 1` cords!), attained at exact weight `4`. -/
 theorem khipu_2d_systematic_secded_distance_four_with_grand (R C : Nat) (hR : 2 ≤ R) (hC : 2 ≤ C) :
@@ -1857,11 +1850,7 @@ private def countSubsetsAny : List Nat → Nat → Nat
     countSubsetsAny xs target +
     (if x ≤ target then countSubsetsAny xs (target - x) else 0)
 
-/-- **Theorem 2.11 (Color-Erasure False-Merge Collapse Witness on 12 Alternating Cords):**
-    On the 12-cord alternating specimen (`red = [10,6,9,5,8,6]` summing to `44`,
-    `yellow = [7,8,5,9,6,5]` summing to `40`), erasing cord color destroys exact
-    1-error localization and leaves `98` colliding 6-subsets (`126` all-size subsets)
-    matching the red total `44`. -/
+/-- Illustrative 12-cord model: checks two sums and subset collision counts; no localization theorem is stated. -/
 theorem khipu_color_erasure_collapse_witness :
     let cords : List Nat := [10, 7, 6, 8, 9, 5, 5, 9, 8, 6, 6, 5]
     listSum [10, 6, 9, 5, 8, 6] = 44 ∧
@@ -2077,7 +2066,7 @@ theorem tupu_radon_nikodym_am_hm_identity (l : List Int) (hpos : ∀ x ∈ l, 0 
         have hB := (ih hxs).mpr (fun a ha b hb => hall a (Or.inr ha) b (Or.inr hb))
         rw [hA, hB]; simp
 
-/-- **Theorem 3.2 (Three-Floor Andean *Tupu* Exact Rational Quantile Witness):**
+/-- **Theorem 3.2 (Illustrative Three-Floor Exact Rational Quantile Witness):**
     Certifies the exact equal-yield quantile cuts `[0, 1/6, 1/3, 1]` for ecological yield
     profile `(10, 4, 1)` (cleared denominator 6: each plot yields exact `5/3`, cleared
     AM-HM distortion numerator `450 = 40 * (45/4)` vs `0` on uniform `(5, 5, 5)`). -/
@@ -2223,11 +2212,7 @@ theorem chakana_b1_edges_perimeter_and_degree_histogram (k : Nat) (hk : 1 ≤ k)
     have h4k : 4 * k * k = 4 * (k * k) := Nat.mul_assoc 4 k k
     rw [h2k, h4k]; omega
 
-/-- **Theorem 3.5 (Universal Ising `Pal_1(B_1(k))` Log-Concavity Obstruction):**
-    Because `B_1(k)` has zero degree-3 vertices, `a2 = a3 = 2k^2 - 2k + 1` in
-    `Pal_1(B_1(k)) = [a0, a1, a2, a3]`. Hence weak log-concavity fails for EVERY `k ≥ 1`:
-    at `k = 1`, `a1^2 - a0*a2 = -4 < 0`; for all `k ≥ 2`,
-    `a2^2 - a1*a3 = -4*(k - 1)*(2*k^2 - 2*k + 1) < 0`. -/
+/-- Inequality for the four polynomials defined below. No Ising polynomial or coefficient formula is defined. -/
 theorem chakana_ising_pal1_log_concavity_obstruction (k : Int) (hk : 1 ≤ k) :
     let a0 : Int := 2 * k * k + 2 * k + 1
     let a1 : Int := 2 * k * k + 2 * k - 3
@@ -2479,18 +2464,12 @@ theorem zsqrt2_octagonal_rotation_realization :
   · simp only [Int.sub_mul, Int.mul_sub, Int.add_mul, Int.mul_add]
     omega
 
-/-- Theon side-and-diagonal / Pell-Silver unit ladder `(1 + sqrt(2))^n = Q_n + P_n * sqrt(2)`. -/
+/-- Classical Pell-Silver unit ladder `(1 + sqrt(2))^n = Q_n + P_n * sqrt(2)`. -/
 def pellSilver : Nat → ZSqrt2
   | 0 => ⟨1, 0⟩
   | n + 1 => z2Mul (pellSilver n) ⟨1, 1⟩
 
-/-- **Theorem 3.9 (Universal 4-Tradition Pell-Silver Unit Ladder and Baudhayana `577/408`):**
-    (i) `z2Norm` is multiplicative over `Z[sqrt(2)]`,
-    (ii) `pellSilver n` satisfies Theon's recurrence `(Q_{n+1}, P_{n+1}) = (Q_n + 2*P_n, Q_n + P_n)`
-    and `Q_n^2 - 2*P_n^2 = (-1)^n` for ALL `n : Nat`,
-    (iii) Silver inverse `(1 + sqrt(2)) * (-1 + sqrt(2)) = 1` and `(1 + (-1 + sqrt(2)))^2 = 2`,
-    (iv) Baudhayana Sulbasutra `n = 8`: `pellSilver 8 = (577, 408)`, `577^2 - 2*408^2 = 1`,
-    and `408 + 136 + 34 - 1 = 577` (`1 + 1/3 + 1/12 - 1/408 = 577/408`). -/
+/-- Classical Pell unit arithmetic, recurrence and the exact numerical ratio 577/408. Historical attribution is not verified here. -/
 theorem pell_silver_unit_ladder_four_traditions :
     (∀ u v : ZSqrt2, z2Norm (z2Mul u v) = z2Norm u * z2Norm v) ∧
     (∀ n : Nat,
@@ -2564,11 +2543,7 @@ theorem pell_silver_unit_ladder_four_traditions :
     · have hs : (m + 1) % 2 = 0 := by omega
       simp [hm, hs]
 
-/-- **Theorem 3.10 (Exact Geometric Separations — Dihedral vs. Weyl `D_4`, Cobo Tallies, & Aztec Separation):**
-    Proves:
-    (i) Geometric square symmetry `|Dih_4| = 8 ≠ 192 = 2^3 * 4! = |W(D_4)|`,
-    (ii) Cobo's 4 *suyu* sums: `85 + 78 + 85 + 80 = 328` and `9 + 9 + 9 + 15 = 42 ≠ 4 * 9`,
-    (iii) For EVERY `k, n : Nat`, `|V(B_1(k))| = 2k^2 + 2k + 1 ≠ 2n(n + 1) = |V(Aztec(n))|`. -/
+/-- Literal order-number and tally arithmetic, followed by odd/even polynomial comparison. No group or historical data is defined. -/
 theorem geometric_separation_dih4_weyl_d4_and_aztec :
     (8 ≠ 2 ^ 3 * (4 * 3 * 2 * 1)) ∧
     (85 + 78 + 85 + 80 = 328 ∧ 9 + 9 + 9 + 15 = 42 ∧ 42 ≠ 4 * 9) ∧
@@ -2586,9 +2561,9 @@ theorem geometric_separation_dih4_weyl_d4_and_aztec :
 /-- **Theorem 3.11 (Master Cross-Pillar Synthesis):**
     Combines the three flagship obstructions:
     (1) Coarsening purity drop iff `G1 * dW < W1 * dG` (with exact Simpson witness),
-    (2) 2D Khipu Band x Color + Grand SEC-DED distance `4` vs 1D laminar `2`,
+    (2) 2D Khipu Band x Color + Grand SEC-DED distance `4` (two-leaf cancellation only under identical membership),
     (3) Stepped-cross `B_1(k)` zero-domino odd parity & `SL_2(Z)` 8-fold rotation
-        impossibility resolved over `SO_2(Z[1/sqrt(2)])` with Baudhayana `577/408`. -/
+        impossibility resolved over `SO_2(Z[1/sqrt(2)])` with arithmetic witness `577/408`. -/
 theorem unified_clci_khipu_chakana_master_obstruction :
     (∀ W1 G1 dW dG : Nat, (W1 + dW) * (W1 + G1) < W1 * (W1 + G1 + dW + dG) ↔ G1 * dW < W1 * dG) ∧
     (∀ R C : Nat, 2 ≤ R → 2 ≤ C →
