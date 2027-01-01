@@ -19,7 +19,7 @@ open QuadriviumRiyaziyatDualityCore
 #print axioms QuadriviumRiyaziyatDualityCore.CR.ofInt_add
 #print axioms QuadriviumRiyaziyatDualityCore.CR.ofInt_mul
 
--- Pillar A: Gaussian Integers Z[i], Base-B Circle Rank & Mersenne Extinction (22)
+-- Pillar A: Gaussian integers, smooth-hypotenuse restrictions and Mersenne divisibility (22)
 #print axioms QuadriviumRiyaziyatDualityCore.gNorm_mul
 #print axioms QuadriviumRiyaziyatDualityCore.gMul_comm
 #print axioms QuadriviumRiyaziyatDualityCore.gMul_assoc
@@ -43,7 +43,7 @@ open QuadriviumRiyaziyatDualityCore
 #print axioms QuadriviumRiyaziyatDualityCore.mersenne_exhaustive_3_7_31
 #print axioms QuadriviumRiyaziyatDualityCore.plimpton_step1_survivors_killed_by_7_at_step2
 
--- Pillar B: Omar Khayyam (1070) Conic-Pencil = Ferrari-Lagrange Resolvent (7)
+-- Pillar B: Modern conic-pencil and resolvent identities (7)
 #print axioms QuadriviumRiyaziyatDualityCore.khayyam_pencil_parabola_intersection
 #print axioms QuadriviumRiyaziyatDualityCore.khayyam_circle_iff_depressed
 #print axioms QuadriviumRiyaziyatDualityCore.khayyam_conic_disc_at_zero
@@ -52,7 +52,7 @@ open QuadriviumRiyaziyatDualityCore
 #print axioms QuadriviumRiyaziyatDualityCore.khayyam_resolvent_vieta_factor
 #print axioms QuadriviumRiyaziyatDualityCore.khayyam_missed_quadrinomial_witness
 
--- Pillar C: Thabit (~880) x Haytham Young-Legendre Complementarity & Squeeze (15)
+-- Pillar C: Modern quadrature, power sums and complementary inequalities (15)
 #print axioms QuadriviumRiyaziyatDualityCore.thabit_haytham_young_legendre_lower
 #print axioms QuadriviumRiyaziyatDualityCore.thabit_haytham_young_legendre_upper
 #print axioms QuadriviumRiyaziyatDualityCore.thabit_darboux_gap_exact
