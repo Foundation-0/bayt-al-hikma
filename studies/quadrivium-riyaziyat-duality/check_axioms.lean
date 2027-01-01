@@ -1,0 +1,70 @@
+import QuadriviumRiyaziyatDualityCore
+
+open QuadriviumRiyaziyatDualityCore
+
+-- Commutative Ring Core Laws (15)
+#print axioms QuadriviumRiyaziyatDualityCore.CR.add_zero
+#print axioms QuadriviumRiyaziyatDualityCore.CR.mul_one
+#print axioms QuadriviumRiyaziyatDualityCore.CR.right_distrib
+#print axioms QuadriviumRiyaziyatDualityCore.CR.neg_add
+#print axioms QuadriviumRiyaziyatDualityCore.CR.mul_zero
+#print axioms QuadriviumRiyaziyatDualityCore.CR.zero_mul
+#print axioms QuadriviumRiyaziyatDualityCore.CR.neg_mul
+#print axioms QuadriviumRiyaziyatDualityCore.CR.mul_neg
+#print axioms QuadriviumRiyaziyatDualityCore.CR.neg_neg
+#print axioms QuadriviumRiyaziyatDualityCore.CR.neg_add_distrib
+#print axioms QuadriviumRiyaziyatDualityCore.CR.neg_zero
+#print axioms QuadriviumRiyaziyatDualityCore.CR.ofNat_add
+#print axioms QuadriviumRiyaziyatDualityCore.CR.ofNat_mul
+#print axioms QuadriviumRiyaziyatDualityCore.CR.ofInt_add
+#print axioms QuadriviumRiyaziyatDualityCore.CR.ofInt_mul
+
+-- Pillar A: Gaussian Integers Z[i], Base-B Circle Rank & Mersenne Extinction (22)
+#print axioms QuadriviumRiyaziyatDualityCore.gNorm_mul
+#print axioms QuadriviumRiyaziyatDualityCore.gMul_comm
+#print axioms QuadriviumRiyaziyatDualityCore.gMul_assoc
+#print axioms QuadriviumRiyaziyatDualityCore.gMul_one
+#print axioms QuadriviumRiyaziyatDualityCore.gPow_add
+#print axioms QuadriviumRiyaziyatDualityCore.gIterSq_eq_gPow
+#print axioms QuadriviumRiyaziyatDualityCore.gNorm_gPow
+#print axioms QuadriviumRiyaziyatDualityCore.gNorm_gIterSq
+#print axioms QuadriviumRiyaziyatDualityCore.diophantus_double_formula
+#print axioms QuadriviumRiyaziyatDualityCore.inert_mod3_sum_sq
+#print axioms QuadriviumRiyaziyatDualityCore.odd_hypotenuse_of_opp_parity
+#print axioms QuadriviumRiyaziyatDualityCore.base2_base12_circle_rank_zero
+#print axioms QuadriviumRiyaziyatDualityCore.base10_base60_hypotenuse_pure_pow5
+#print axioms QuadriviumRiyaziyatDualityCore.base60_cyclic_gen_closure
+#print axioms QuadriviumRiyaziyatDualityCore.base60_cyclic_gen_witnesses
+#print axioms QuadriviumRiyaziyatDualityCore.gaussian_frobenius_inert
+#print axioms QuadriviumRiyaziyatDualityCore.gaussian_inert_pow_succ_im_dvd
+#print axioms QuadriviumRiyaziyatDualityCore.universal_mersenne_circle_extinction
+#print axioms QuadriviumRiyaziyatDualityCore.plimpton_base60_extinct_by_step2
+#print axioms QuadriviumRiyaziyatDualityCore.plimpton_base2_extinct_step1
+#print axioms QuadriviumRiyaziyatDualityCore.mersenne_exhaustive_3_7_31
+#print axioms QuadriviumRiyaziyatDualityCore.plimpton_step1_survivors_killed_by_7_at_step2
+
+-- Pillar B: Omar Khayyam (1070) Conic-Pencil = Ferrari-Lagrange Resolvent (7)
+#print axioms QuadriviumRiyaziyatDualityCore.khayyam_pencil_parabola_intersection
+#print axioms QuadriviumRiyaziyatDualityCore.khayyam_circle_iff_depressed
+#print axioms QuadriviumRiyaziyatDualityCore.khayyam_conic_disc_at_zero
+#print axioms QuadriviumRiyaziyatDualityCore.khayyam_det2M_eq_two_resolvent
+#print axioms QuadriviumRiyaziyatDualityCore.khayyam_resolvent_disc_eq_c_sq_disc
+#print axioms QuadriviumRiyaziyatDualityCore.khayyam_resolvent_vieta_factor
+#print axioms QuadriviumRiyaziyatDualityCore.khayyam_missed_quadrinomial_witness
+
+-- Pillar C: Thabit (~880) x Haytham Young-Legendre Complementarity & Squeeze (15)
+#print axioms QuadriviumRiyaziyatDualityCore.thabit_haytham_young_legendre_lower
+#print axioms QuadriviumRiyaziyatDualityCore.thabit_haytham_young_legendre_upper
+#print axioms QuadriviumRiyaziyatDualityCore.thabit_darboux_gap_exact
+#print axioms QuadriviumRiyaziyatDualityCore.haytham_sum_sq
+#print axioms QuadriviumRiyaziyatDualityCore.haytham_sum_cube
+#print axioms QuadriviumRiyaziyatDualityCore.haytham_sum_fourth
+#print axioms QuadriviumRiyaziyatDualityCore.thabit_m2_midpoint_exact
+#print axioms QuadriviumRiyaziyatDualityCore.thabit_m2_richardson_exact
+#print axioms QuadriviumRiyaziyatDualityCore.thabit_m3_midpoint_exact
+#print axioms QuadriviumRiyaziyatDualityCore.thabit_m3_richardson_exact
+#print axioms QuadriviumRiyaziyatDualityCore.thabit_m4_bernoulli_B4_onset
+#print axioms QuadriviumRiyaziyatDualityCore.thabit_m4_richardson_1step_residual
+#print axioms QuadriviumRiyaziyatDualityCore.geomSum_mul_sub
+#print axioms QuadriviumRiyaziyatDualityCore.geomSum_succ_alt
+#print axioms QuadriviumRiyaziyatDualityCore.fermat_archimedes_geometric_squeeze
