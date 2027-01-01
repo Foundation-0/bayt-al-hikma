@@ -1,0 +1,27 @@
+import ToanRehNikkassuInvariantsCore
+
+#print axioms ToanRehNikkassu.prime_dvd_mul
+#print axioms ToanRehNikkassu.thirteen_dvd_pow5_four_mul
+#print axioms ToanRehNikkassu.eq_one_add_pow4_pow9_eq_pow5
+#print axioms ToanRehNikkassu.eq_pow4_add_pow9_eq_pow5
+#print axioms ToanRehNikkassu.prime1181_dvd_pow9_odd_five
+#print axioms ToanRehNikkassu.eq_pow9_add_one_eq_two_pow5
+#print axioms ToanRehNikkassu.plimpton_s5_unit_circle_iff
+#print axioms ToanRehNikkassu.plimpton_s5_unit_circle_max_hypotenuse_25
+#print axioms ToanRehNikkassu.rhind_universal_four_term_6n
+#print axioms ToanRehNikkassu.rhind_exception_primes_lt_6p
+#print axioms ToanRehNikkassu.rhind_four_term_lt_6p_iff
+#print axioms ToanRehNikkassu.rhind_all_primes_gt_73_barrier_6p
+#print axioms ToanRehNikkassu.rhind_p19_and_p101_barrier
+#print axioms ToanRehNikkassu.rhind_three_term_superlinear_lb
+#print axioms ToanRehNikkassu.semiprime_sq_divisors_lt
+#print axioms ToanRehNikkassu.rhind_semiprime_two_term_trichotomy
+#print axioms ToanRehNikkassu.rhind_semiprime_balanced_witness
+#print axioms ToanRehNikkassu.frustum_mid_covariance_identity
+#print axioms ToanRehNikkassu.frustum_end_covariance_identity
+#print axioms ToanRehNikkassu.frustum_cavalieri_two_to_one
+#print axioms ToanRehNikkassu.mmp14_square_frustum_specialization
+#print axioms ToanRehNikkassu.frustum_saddle_wedge_sign_flip
+#print axioms ToanRehNikkassu.daithanh_archimedes_crossover_8_13
+#print axioms ToanRehNikkassu.daithanh_strictly_lt_huygens
+#print axioms ToanRehNikkassu.lapthanh_q16_rounding_crossover_k8
