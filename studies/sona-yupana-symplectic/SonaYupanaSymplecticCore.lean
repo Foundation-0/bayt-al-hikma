@@ -2,7 +2,7 @@
 # Chokwe Sona F2-Symplectic Bicycle Rank & Andean Yupana Radix-b Dichotomy
 
 Pure-`Init` Lean 4.37.1 formalization (zero Mathlib, zero `sorry`, zero `native_decide`,
-zero custom syntax/notation escapes) of two cross-cultural structural theorems:
+zero custom syntax/notation escapes) of classical grid and linear-algebra identities and a modern radix model motivated by historical artefacts (not a reconstruction):
 
 - **Pillar A (Chokwe Sona F2-Symplectic Bicycle Rank Theorem):**
   Universal F2 linear algebra (echelon basis, cardinality dimension, rank-nullity,
@@ -16,10 +16,9 @@ zero custom syntax/notation escapes) of two cross-cultural structural theorems:
 - **Pillar B (Andean Yupana Universal Radix-b Carry-Free Closure Dichotomy):**
   Universal unsigned 2-step local quotient-remainder addition over `{0, ..., D}` in
   radix `b >= 2`: exact closure biconditional `Closed(b, D) <-> b >= 3 /\ D >= b + 1`
-  (for `D >= 1`), exact `b + 2` failing-quadruple law at `D = b` (`12` at `b = 10`,
-  matching Guaman Poma fol. 360's `1 + 2 + 3 + 5 = 11`), universal binary `b = 2`
+  (for `D >= 1`), exact `b + 2` failing-quadruple law at `D = b` (`12` at `b = 10`; the closure ceiling 11 equals the sum of the illustrative weights), universal binary `b = 2`
   impossibility for all `D >= 1`, multi-digit positional exactness and radius-1
-  locality, Guaman Poma `{1, 2, 3, 5}` completeness, and binary 3:2 CSA escape.
+  locality, illustrative `{1, 2, 3, 5}` completeness, and binary 3:2 CSA escape.
 -/
 
 namespace SonaYupanaSymplectic
@@ -2816,7 +2815,7 @@ theorem yupana_exact_fail_count_at_eq_radix {b : Nat} (hb : 3 ≤ b) :
   omega
 
 /-- Decimal corollary (`b = 10`): `{0..10}` fails on exactly `12` quadruples, while `{0..11}`
-    (Guaman Poma fol. 360's `1 + 2 + 3 + 5 = 11`) closes unconditionally! -/
+    closes for this defined local model; no historical equivalence is claimed. -/
 theorem yupana_decimal_ten_fails_twelve :
     yupanaFailCount 10 10 = 12 ∧ YupanaClosed 10 11 ∧ ¬ YupanaClosed 10 10 :=
   ⟨yupana_exact_fail_count_at_eq_radix (by omega),
@@ -3002,14 +3001,14 @@ theorem yupana_word_add_radius_one (b L : Nat) (a1 c1 a2 c2 : Fin L → Nat) (i 
       dsimp only
       rw [hp.1, hp.2]
 
-/-- Guaman Poma fol. 360 weights `{1, 2, 3, 5}`: subset sum of a 4-bit mask `m < 16`. -/
+/-- Illustrative weights `{1, 2, 3, 5}`: subset sum of a 4-bit mask `m < 16`. -/
 def guamanPomaVal (m : Nat) : Nat :=
   (if m % 2 = 1 then 1 else 0) +
   (if (m / 2) % 2 = 1 then 2 else 0) +
   (if (m / 4) % 2 = 1 then 3 else 0) +
   (if (m / 8) % 2 = 1 then 5 else 0)
 
-/-- Guaman Poma fol. 360 `{1, 2, 3, 5}` Completeness Theorem:
+/-- Illustrative `{1, 2, 3, 5}` subset-sum completeness:
     the 16 binary masks hit every integer in `{0..11}` (`1+2+3+5 = 11 = D_min(10)`),
     miss `12`, and have exactly `4` colliding values `{3, 5, 6, 8}`. -/
 theorem guaman_poma_1235_completeness :
@@ -5702,7 +5701,7 @@ private theorem coprime_mul_surjective {M a : Nat} (hM : 1 ≤ M) (hcop : Nat.gc
   rcases List.mem_map.mp hmem with ⟨q, _, hq⟩
   exact ⟨q.val, congrArg Fin.val hq⟩
 
-/-- Universal Bare-Grid Plait Count Theorem (Gerdes Vol. 1, ALL `m >= 1, n >= 1`):
+/-- Classical bare-grid plait count, formalized for all m,n >= 1 (see Gerdes and Schlatter references in README):
     the bare `m x n` Chokwe Sona plait has EXACTLY `gcd(m, n)` closed loops! -/
 theorem bare_grid_plait_eq_gcd {m n : Nat} (hm : 1 ≤ m) (hn : 1 ≤ n) :
     sonaPlaitLoops m n hn (bareCfg m n) = Nat.gcd m n := by
