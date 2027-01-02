@@ -1236,7 +1236,7 @@ theorem k2k_lcd_iff_k_eq_one (K : Nat) (hK : K ≥ 1) :
       omega
 
 /-- Exact `GU-5` `K_{2,K}` bicycle cardinalities `[4, 8, 16, 32, 64]` and dimensions
-    `[2, 3, 4, 5, 6]` across `K = 3..7` (`dim = 5`, `|B| = 32` at Oware/Ayo `K = 6`). -/
+    `[2, 3, 4, 5, 6]` across `K = 3..7` (`dim = 5`, `|B| = 32` at `K = 6`). -/
 theorem gu5_k2k_bicycle_census_k3_to_k7 :
     ([3, 4, 5, 6, 7].map (fun K => ((k2kBicycleSpace K).length, K - 1))) =
       [(4, 2), (8, 3), (16, 4), (32, 5), (64, 6)] := by
@@ -1413,9 +1413,7 @@ theorem c12_sandpile_unimodular_Q :
     matEq11 (matMul11 snfQInvC12 snfQC12) idMat11 = true := by
   decide
 
-/-- Exact Smith Normal Form of `L'(C_12)` over `Z`:
-    `P * L'(C_12) * Q = diag(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 12)`, certifying both
-    `det L'(C_12) = 12` and cyclic abelian sandpile quotient `Z^11 / L'(C_12) Z^11 ≅ Z / 12Z`. -/
+/-- Matrix identity P * L'(C_12) * Q = diag(1^10, 12) for the specified matrices. No quotient isomorphism is formalized. -/
 theorem c12_sandpile_smith_normal_form_12 :
     matEq11 (matMul11 snfPC12 (matMul11 lPrimeC12 snfQC12)) snfDiagC12 = true := by
   decide
@@ -1684,7 +1682,7 @@ theorem brolineLoeb_m200_pi_rational_bracket :
   decide
 
 -- ----------------------------------------------------------------------------
--- Romein-Bal Stars-and-Bars Multinomial Rank/Unrank Bijection (S = 1..4 & S = 48)
+-- Romein-Bal rank/unrank: both directions S = 1..3; rank-after-unrank S = 4; counts only S = 48
 -- ----------------------------------------------------------------------------
 
 /-- Inverse of `romeinBalRank`: reconstructs the unique `pits`-pit composition of `remS`
