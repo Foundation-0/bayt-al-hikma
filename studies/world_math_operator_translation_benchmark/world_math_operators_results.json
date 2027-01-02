@@ -1,0 +1,357 @@
+{
+  "checks": [
+    {
+      "bhavana_norm_invariant": true,
+      "discriminants": [
+        {
+          "D": 61,
+          "cf_steps": 22,
+          "chakravala_bhavana_steps": 2,
+          "chakravala_pure_steps": 13,
+          "fundamental_x_digits": 10,
+          "k_trace_bhavana": [
+            3,
+            -4,
+            1
+          ]
+        },
+        {
+          "D": 109,
+          "cf_steps": 30,
+          "chakravala_bhavana_steps": 4,
+          "chakravala_pure_steps": 21,
+          "fundamental_x_digits": 15,
+          "k_trace_bhavana": [
+            -9,
+            5,
+            7,
+            -4,
+            1
+          ]
+        },
+        {
+          "D": 181,
+          "cf_steps": 42,
+          "chakravala_bhavana_steps": 4,
+          "chakravala_pure_steps": 29,
+          "fundamental_x_digits": 19,
+          "k_trace_bhavana": [
+            -12,
+            5,
+            3,
+            -4,
+            1
+          ]
+        },
+        {
+          "D": 313,
+          "cf_steps": 34,
+          "chakravala_bhavana_steps": 13,
+          "chakravala_pure_steps": 25,
+          "fundamental_x_digits": 17,
+          "k_trace_bhavana": [
+            11,
+            -8,
+            3,
+            16,
+            -9,
+            13
+          ]
+        }
+      ],
+      "id": "C01",
+      "kuttaka_4_cases_exact": true,
+      "pass": true,
+      "speedup_ratio_CF_over_bhavana": "128/23",
+      "step_totals_CF_pure_bhavana": [
+        128,
+        88,
+        23
+      ],
+      "title": "Bharatiya Ganita: Chakravala+Bhavana (23 steps) vs Unsigned CF (128 steps) & Kuttaka"
+    },
+    {
+      "fangcheng_max_bits": 25,
+      "id": "C02",
+      "jiuzhang_ch8_prob1_exact": [
+        "37/4",
+        "17/4",
+        "11/4"
+      ],
+      "naive_rational_max_denominator": 5711,
+      "naive_unreduced_xmul_bits": 67,
+      "pass": true,
+      "prime5_exact_recovery": true,
+      "prime5_fangcheng_det": 5296736,
+      "title": "Suanxue Jiuzhang Fangcheng Fraction-Free Elimination vs 15.7T x Blowup & Q-Denominators"
+    },
+    {
+      "apollonian_3gen_quadruples": 40,
+      "apollonian_o31_lorentz_invariance": true,
+      "id": "C03",
+      "pass": true,
+      "seki_res_values": [
+        -81,
+        -400,
+        5398
+      ],
+      "seki_shared_root_res": 0,
+      "title": "Wasan: Seki 1683 5x5 Sylvester Resultant & Sangaku Apollonian O(3,1;Z) Reflections"
+    },
+    {
+      "haytham_40_telescoping_checks": true,
+      "haytham_S4_closed_form_n1_to_20": true,
+      "id": "C04",
+      "pass": true,
+      "samawal_fibonacci_12_exact": true,
+      "samawal_laurent_first_4_terms": [
+        "10/3",
+        "5",
+        "-20/3",
+        "-10"
+      ],
+      "title": "Riyaziyat: Al-Samaw'al Laurent Inverse & Ibn al-Haytham Exact Telescoping S_1..S_4"
+    },
+    {
+      "cardano_complex_radicands": [
+        "-3/4",
+        "-100/27"
+      ],
+      "id": "C05",
+      "pass": true,
+      "title": "Omar Khayyam Conic Cubics Avoiding Cardano Casus Irreducibilis (Exact Sturm Over Q)",
+      "x3_m3x_m1_khayyam_real_bracket": [
+        "1879/1000",
+        "47/25"
+      ],
+      "x3_m3x_m1_real_and_pos_roots": [
+        3,
+        1
+      ]
+    },
+    {
+      "decimal_survival_ratio_vs_b60": "6/13",
+      "id": "C06",
+      "pass": true,
+      "plimpton_5_triples_decimal_losses": 4,
+      "plimpton_triples": [
+        {
+          "base10_exact": false,
+          "base60_exact": true,
+          "p": 12,
+          "q": 5,
+          "triple": [
+            120,
+            119,
+            169
+          ]
+        },
+        {
+          "base10_exact": false,
+          "base60_exact": true,
+          "p": 64,
+          "q": 27,
+          "triple": [
+            3456,
+            3367,
+            4825
+          ]
+        },
+        {
+          "base10_exact": false,
+          "base60_exact": true,
+          "p": 75,
+          "q": 32,
+          "triple": [
+            4800,
+            4601,
+            6649
+          ]
+        },
+        {
+          "base10_exact": false,
+          "base60_exact": true,
+          "p": 54,
+          "q": 25,
+          "triple": [
+            2700,
+            2291,
+            3541
+          ]
+        },
+        {
+          "base10_exact": true,
+          "base60_exact": true,
+          "p": 2,
+          "q": 1,
+          "triple": [
+            4,
+            3,
+            5
+          ]
+        }
+      ],
+      "terminating_counts_le_60_b60_b10_b2": [
+        26,
+        12,
+        6
+      ],
+      "title": "Babylonian 5-Smooth Lattice (26/60 vs 12/60 Decimal vs 6/60 Binary) & Plimpton 322"
+    },
+    {
+      "id": "C07",
+      "local_stone_carry_100_pairs_exact": true,
+      "pass": true,
+      "title": "Andean Khipu-Yupana Zeckendorf Non-Adjacency (1..200) & Local Stone-Carry Addition (100 Pairs)",
+      "zeckendorf_1_to_200_valid": true
+    },
+    {
+      "conservation_and_origin_skip_exact": true,
+      "id": "C08",
+      "lap13_landing_pit": 2,
+      "pass": true,
+      "title": "Oware-Ayo Z/12Z 48-Seed Conservation, Origin-Skip Invariant & Exact Periodic Chase",
+      "two_seed_labeled_orbit_period": 12,
+      "two_seed_unlabeled_cycle_period": 6
+    },
+    {
+      "all_64_grids_exact": true,
+      "id": "C09",
+      "monolinear_grids_in_8x8": 43,
+      "pass": true,
+      "samples": {
+        "3x5": {
+          "loops": 1,
+          "segments": 60
+        },
+        "4x6": {
+          "loops": 2,
+          "segments": 96
+        },
+        "5x7": {
+          "loops": 1,
+          "segments": 140
+        }
+      },
+      "title": "Luchazi Sona Mirror-Billiard Theorem: C(m,n) == gcd(m,n) on All 64/64 Grids (1..8)^2"
+    },
+    {
+      "algebraic_core_survival_fraction": "5/5",
+      "id": "C10",
+      "pass": true,
+      "scoreboard": [
+        {
+          "algebraic_core_invariant": true,
+          "loss_ratio_exact": "128/23",
+          "tradition": "Bharatiya_Ganita_Chakravala",
+          "translation_loss_metric": "CF_steps / Chakravala_Bhavana_steps = 128/23"
+        },
+        {
+          "algebraic_core_invariant": true,
+          "loss_ratio_exact": "5711/1",
+          "tradition": "Suanxue_Fangcheng_Wasan_O31Z",
+          "translation_loss_metric": "Naive_Q_denom_5711 & unred_xmul_67b vs Fangcheng_denom_1_23b"
+        },
+        {
+          "algebraic_core_invariant": true,
+          "loss_ratio_exact": "-3/4",
+          "tradition": "Riyaziyat_Khayyam_Samawal_Haytham",
+          "translation_loss_metric": "Cardano_forces_C_radicand_-3/4_vs_Khayyam_real_conics"
+        },
+        {
+          "algebraic_core_invariant": true,
+          "loss_ratio_exact": "6/13",
+          "tradition": "Babylonian_5Smooth_Yupana",
+          "translation_loss_metric": "Decimal_survival_vs_Base60_le_60 = 12/26 = 6/13"
+        },
+        {
+          "algebraic_core_invariant": true,
+          "loss_ratio_exact": "43/64",
+          "tradition": "Luchazi_Sona_Oware_Z12Z",
+          "translation_loss_metric": "Monolinear_fraction_in_8x8 = 43/64 (coprime_iff_1_loop)"
+        }
+      ],
+      "title": "Bayt al-Hikma #43 Translation-Invariance Scoreboard (5/5 Core Invariant vs Quantified Losses)",
+      "traditions_benchmarked": 5
+    }
+  ],
+  "core_summary": "10/10 PASS",
+  "payload_sha256_12": "fe90ddaa4cb7",
+  "study": "World Historical Mathematical Operators x Bayt al-Hikma Issue #43 Conceptual Survival/Loss Translation Benchmark",
+  "trap_summary": "8/8 FIRED",
+  "traps": [
+    {
+      "cf_vs_chakravala_bhavana_D61": [
+        22,
+        2
+      ],
+      "fired": true,
+      "id": "T01",
+      "title": "Trap: Unsigned CF takes 22 steps vs 2 for Chakravala+Bhavana on D=61 (11x step blowup)"
+    },
+    {
+      "fired": true,
+      "id": "T02",
+      "max_q_denominator": 5711,
+      "title": "Trap: Unreduced cross-mul explodes to 67 bits (15.7T x) & Q-elim hits denom 5711",
+      "unreduced_xmul_bits": 67
+    },
+    {
+      "fired": true,
+      "id": "T03",
+      "perturbed_Q_descartes": -1,
+      "shared_root_resultant": 0,
+      "title": "Trap: Perturbed Soddy quadruple breaks Descartes Q=0; shared root kills Seki resultant"
+    },
+    {
+      "cardano_radicand": "-3/4",
+      "fired": true,
+      "id": "T04",
+      "three_real_roots_certified": true,
+      "title": "Trap: Cardano casus irreducibilis radicand -3/4 < 0 forces C despite 3 real roots"
+    },
+    {
+      "fired": true,
+      "id": "T05",
+      "seven_fails_base60": true,
+      "three_survives_60_loses_10": true,
+      "title": "Trap: Denominator 7 fails base-60; denominator 3 survives base-60 but fails decimal"
+    },
+    {
+      "colliding_representations": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "fired": true,
+      "id": "T06",
+      "title": "Trap: Dropping Yupana non-adjacency breaks uniqueness (F_0+F_1 = F_2 = 3)"
+    },
+    {
+      "fired": true,
+      "id": "T07",
+      "landing_skip_vs_noskip": [
+        1,
+        0
+      ],
+      "title": "Trap: Omitting Oware origin-pit skip misplaces 12-seed sow landing (pit 0 vs pit 1)"
+    },
+    {
+      "fired": true,
+      "id": "T08",
+      "loops_4x6_and_6x9": [
+        2,
+        3
+      ],
+      "title": "Trap: Non-coprime Sona grids 4x6 & 6x9 break monolinearity (2 & 3 disjoint loops)"
+    }
+  ],
+  "verdict": "CERTIFIED"
+}
