@@ -1175,8 +1175,8 @@ theorem allBitLists_length (k : Nat) : (allBitLists k).length = 2 ^ k := by
     simp [allBitLists, ih, Nat.pow_succ]
     omega
 
-/-- Constructive enumeration of all `2^(K - 1)` even-weight vectors in `F_2^K`, isomorphic
-    via `a ↦ (a, a)` to the bicycle space `B(K_{2,K}) = C(K_{2,K}) ∩ C*(K_{2,K})`. -/
+/-- Constructive list of `2^(K - 1)` pairs (a, a) with even-weight a for K >= 1.
+    Lean proves each is a bicycle; completeness and distinctness are not formalized. -/
 def k2kBicycleSpace : Nat → List (List Bool × List Bool)
   | 0 => [([], [])]
   | k + 1 =>
@@ -1209,8 +1209,8 @@ theorem k2kBicycleSpace_sound (k : Nat) (p : List Bool × List Bool)
   · simp only [xorList]
     exact xor_self_bool (xorList xs)
 
-/-- Universal `GU-5` `K_{2,K}` Bicycle Cardinality Law: for all `K >= 1`,
-    `|B(K_{2,K})| = 2^(K - 1)` (`dim_{F_2} B(K_{2,K}) = K - 1`). -/
+/-- The constructed list `k2kBicycleSpace K` has length `2^(K - 1)` for K >= 1;
+    this is not a formal bicycle-space cardinality or dimension theorem. -/
 theorem k2kBicycleSpace_card (K : Nat) (hK : K ≥ 1) :
     (k2kBicycleSpace K).length = 2 ^ (K - 1) := by
   match K with
@@ -1218,8 +1218,7 @@ theorem k2kBicycleSpace_card (K : Nat) (hK : K ≥ 1) :
   | k + 1 =>
     simp [k2kBicycleSpace, allBitLists_length]
 
-/-- Universal `GU-5` Non-LCD Law for `K_{2,K}`: for `K >= 1`, `|B(K_{2,K})| = 1` (`dim = 0`, LCD)
-    if and only if `K = 1`; hence every `K_{2,K}` with `K >= 2` is non-LCD. -/
+/-- The constructed list `k2kBicycleSpace K` has length 1 iff K = 1 (K >= 1). -/
 theorem k2k_lcd_iff_k_eq_one (K : Nat) (hK : K ≥ 1) :
     (k2kBicycleSpace K).length = 1 ↔ K = 1 := by
   rw [k2kBicycleSpace_card K hK]
@@ -1235,8 +1234,8 @@ theorem k2k_lcd_iff_k_eq_one (K : Nat) (hK : K ≥ 1) :
     · intro hEq
       omega
 
-/-- Exact `GU-5` `K_{2,K}` bicycle cardinalities `[4, 8, 16, 32, 64]` and dimensions
-    `[2, 3, 4, 5, 6]` across `K = 3..7` (`dim = 5`, `|B| = 32` at `K = 6`). -/
+/-- Constructed-list lengths `[4, 8, 16, 32, 64]` paired with K - 1 for K=3..7;
+    neither completeness nor distinctness is proved here. -/
 theorem gu5_k2k_bicycle_census_k3_to_k7 :
     ([3, 4, 5, 6, 7].map (fun K => ((k2kBicycleSpace K).length, K - 1))) =
       [(4, 2), (8, 3), (16, 4), (32, 5), (64, 6)] := by

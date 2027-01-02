@@ -21,7 +21,7 @@ A mover with seeds wins if there is an available capture or no legal feeding mov
 
 ### 2. Independent graph and modular calculations
 
-The K2,K binary bicycle calculation, modular stride counts, and cycle-matrix results have no formal connection to the sowing game. No stride-s game moves are defined. For K=6 the bicycle dimension is five and size 32; the modular census yields 4/11 full orbits mod 12, 10/10 mod 11, and 6/8 mod 9. The C12 reduced matrix identity P L' Q = diag(1^10,12) holds with the specified matrices; no quotient isomorphism to Z/12Z is formalized.
+The K2,K binary bicycle calculation, modular stride counts, and cycle-matrix results have no formal connection to the sowing game. No stride-s game moves are defined. Lean proves list soundness and length (32 for K=6), not completeness, distinctness or bicycle-space cardinality/dimension. The Python verifier checks the dimension for K=1..8 (five at K=6); the modular census yields 4/11 full orbits mod 12, 10/10 mod 11, and 6/8 mod 9. The C12 reduced matrix identity P L' Q = diag(1^10,12) holds with the specified matrices; no quotient isomorphism to Z/12Z is formalized.
 
 ### 3. Tchoukaillon and stars-and-bars
 
