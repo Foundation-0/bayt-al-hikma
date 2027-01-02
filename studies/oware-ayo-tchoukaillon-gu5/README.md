@@ -1,60 +1,35 @@
-# Akan Oware, Yoruba Ayo, and Tchoukaillon sowing dynamics in Lean 4
+# Oware-inspired first-capture game, modular arithmetic, and Tchoukaillon
 
-This study formalizes the finite sowing, capture, and solitaire rules of Akan *Oware*, Yoruba *Ayo*, and *Tchoukaillon* in Lean 4.37.1 using only core `Init`. It proves complete 12-pit retrograde endgame databases for 1, 2, and 3 seeds, compares skip-origin ring arithmetic against complete-bipartite binary bicycle spaces and cycle sandpiles, and includes an exact integer Python verifier.
+A standalone Lean 4.37.1 package with 90 public theorems and an exact Python verifier. The 12-pit game is a first-capture variant, not full tournament Oware. No separate Ayo rules are defined; legacy filenames and identifiers retain the old labels for compatibility.
 
-The Lean definitions model the codified tournament rules of Akan *Oware* (also called *Awari*) alongside standard solitaire *Tchoukaillon*. Regional West African mancala traditions include many rule variants, and this package makes no claim to reduce that wider cultural practice to a single rule set.
+## Sources and scope
 
-### Sources, attribution, and scope
+- [The Oware Society, Abapa rules](https://www.oware.org/abapa.asp) describes origin-skipping sowing, backward captures of two or three seeds, feeding, and forfeiture when a capture empties the opponent's side. The modeled variant uses these move mechanics but does not implement official score and repetition/end rules. The 22-pit threshold concerns the specific opponent arrangement below, not a general grand-slam law.
+- John W. Romein and Henri E. Bal, [*Solving Awari with parallel retrograde analysis*](https://doi.org/10.1109/MC.2003.1236468), *Computer* 36(10), 26–33 (2003), as confirmed from [publisher-deposited Crossref metadata](https://api.crossref.org/works/10.1109/MC.2003.1236468). This is antecedent work on retrograde analysis; the present game outcomes do not reproduce that database.
+- David M. Broline and Daniel E. Loeb, [*The Combinatorics of Mancala-Type Games: Ayo, Tchoukaillon, and 1/pi*](https://arxiv.org/abs/math/9502225), 1995, antecedent for the solitaire sieve; Pierre Rosenstiehl and Ronald C. Read, [*On the Principal Edge Tripartition of a Graph*](https://doi.org/10.1016/S0167-5060(08)70508-9), 1978, antecedent for binary bicycle spaces. The source texts were not independently replayed. No priority claim for these classical results.
 
-- Tournament Akan *Oware* on a 12-pit (`2 x 6`) board sows counterclockwise while skipping the starting pit on 12 or more seeds, captures opponent pits of 2 or 3 backward, requires feeding an empty opponent when possible, and forfeits *Kroo* Grand Slam captures that would clear all opponent seeds.
+## Results
 
-- John W. Romein and Henri E. Bal, [*Solving the Game of Awari using Parallel Retrograde Analysis*](https://doi.org/10.1109/MC.2002.1039515), *Computer* 35(10), 2002, introduced parallel retrograde databases indexed by stars-and-bars multinomial ranks across 12 pits.
+### 1. First-capture variant
 
-- David M. Broline and Daniel E. Loeb, [*The Combinatorics of Mancala-Type Games: Ayo, Tchoukaillon, and 1/pi*](https://arxiv.org/abs/math/9502225), *The UMAP Journal* 16(1), 1995, analyzed solitaire *Tchoukaillon* (Veronique Gautheron, 1977) and proved its pit-reach ceiling sieve grows as `m^2 / pi`.
+A mover with seeds wins if there is an available capture or no legal feeding move. An empty mover side is terminal loss. Noncapturing moves pass to the other player; draw is the residual label of the finite reachability game. Captured-score history and repetition/end-of-match rules are absent. W/L/D labels below are not tournament game outcomes.
 
-- Pierre Rosenstiehl and Ronald C. Read, [*On the Principal Edge Tripartition of a Graph*](https://doi.org/10.1016/S0167-5060(08)70508-9), *Annals of Discrete Mathematics* 3, 1978, defined the binary bicycle space (cycles that are also cuts). Cycle spanning-tree determinants follow Kirchhoff's matrix-tree law.
+- Sowing conservation and noncommutativity witnesses; opponent survival with capture forfeiture. Against the fixed opponent board (0,0,0,0,0,1), the minimum raw six-pit sweep for starting pit p=0..5 is 22−p; a separate specified board (0,0,0,0,0,3) with 21−p seeds gives the ten-seed capture check.
+- Abstract uniqueness and infinite-draw trajectory theorems assume ValidRetrogradeCert; no Lean bridge from the finite Boolean checker to this predicate (or successor closure) is supplied.
+- Finite certificate partitions: S=1, 12 states (5 W,7 L,0 D); S=2, 78 states (24 W,41 L,13 D); S=3, 364 states (121 W,179 L,64 D). Explicit S=2 cycle/transient checks and finite S=3 successor-label checks are separate from the abstract theorem.
+- Immediate wins number 5,14,35 and empty-mover losses 6,21,56 for S=1,2,3 respectively, as noted by independent reviewer.
 
-The contribution here is a zero-dependency Lean 4.37.1 proof package and exact integer Python verifier uniting these game automata, solitaire sieves, and bipartite or cyclic linear-algebra contrasts. No priority claim is made for the classical game rules, the Broline-Loeb sieve, Romein-Bal indexing, or binary bicycle theory.
+### 2. Independent graph and modular calculations
 
-## What this study proves
+The K2,K binary bicycle calculation, modular stride counts, and cycle-matrix results have no formal connection to the sowing game. No stride-s game moves are defined. For K=6 the bicycle dimension is five and size 32; the modular census yields 4/11 full orbits mod 12, 10/10 mod 11, and 6/8 mod 9. The C12 reduced matrix identity P L' Q = diag(1^10,12) holds with the specified matrices; no quotient isomorphism to Z/12Z is formalized.
 
-`OwareAyoTchoukaillonGu5Core.lean` proves 90 public theorems in Lean 4.37.1 (`Init` only, zero `sorry`, zero `native_decide`, zero `ofReduceBool`), replayed from scratch with `leanchecker --fresh` and checked by `check_axioms.lean`.
+### 3. Tchoukaillon and stars-and-bars
 
-### 1. Akan Oware sowing, Kroo thresholds, and 1-to-3-seed retrograde endgames
+Constructed W(n) has n seeds and clears in n moves; uniqueness is not established. The finite simulation matches the Broline–Loeb sieve for m=1..27, b(m) is even for m≥2, and the exact m=200 ratio 10000/3183 lies in (3141/1000,3142/1000). In Lean, both rank/unrank directions are checked for S=1..3; S=4 checks rank(unrank(r))=r, length and sum, not the converse. The separate Python verifier tests both directions for S=1..5. Binomial identities at 48 seeds are arithmetic counts.
 
-In a sowing move, a player empties one pit and drops one seed counterclockwise into successive pits, skipping the origin pit whenever twelve or more seeds wrap around the board.
+## Verification record
 
-- **Non-abelian sowing and conservation (`sowRing6_preserves_sum`, `sowRing6_non_abelian_commutator`, `owareSowP0_conservation`):** Consecutive sowing moves do not commute. On `(1, 1, 0, 0, 0, 0)`, sowing pit 0 then pit 1 gives `(0, 0, 1, 1, 0, 0)` while pit 1 then pit 0 gives `(0, 1, 1, 0, 0, 0)`, with board seeds plus captures conserved.
-
-- **Kroo threshold and Grand Slam survival (`owareSowP0_grand_slam_opponent_survives`, `oware_kroo_min_seeds_22_sub_pit`, `oware_kroo_near_slam_legal_ten_capture`):** Against `(0^5, 1)` at pit 11, at least `22 - p` (`22..17`) seeds at pit `p` are needed to sweep all six opponent pits into `{2, 3}`. Grand Slam rules forfeit that wipeout, while `21 - p` seeds against `(0^5, 3)` capture 10.
-
-- **Zermelo-Bellman uniqueness (`retrograde_cert_unique`, `retrograde_draw_infinite_orbit`):** Retrograde analysis works backward from terminal positions to classify every state. Symbolic induction on rank proves any two valid retrograde certificates assign identical win, loss, and draw labels to all states, and draw states admit endless draw play.
-
-- **`S = 1` endgame (`oware_endgame_S1_certified_partition`, `oware_S1_pit5_mandatory_feed_inversion`):** Across all `12` one-seed states, `5` win for the mover, `7` lose, and `0` draw. Pits `0..4` win immediately because no move reaches the empty opponent, whereas pit `5` must feed pit `6` and loses.
-
-- **`S = 2` endgame (`oware_endgame_S2_certified_partition`, `oware_S2_unique_12cycle_and_transient`):** Across `78` two-seed states, `24` win, `41` lose, and `13` draw. Those `13` draws split into `11` one-versus-one chase states and `2` mandatory-feed bridges `(0, 5)` and `(1, 5)`, forming one `12`-cycle attractor plus transient `(1, 5) -> (0, 7)`.
-
-- **`S = 3` endgame (`oware_endgame_S3_certified_partition`, `oware_S3_draws_closed_64`):** Across all `364` three-seed states, kernel-verified retrograde certificates indexed by Romein-Bal stars-and-bars ranks establish `121` mover wins, `179` losses, and `64` closed infinite-loop draws.
-
-### 2. Bipartite bicycle degeneracy, skip-origin prime 11, and the C12 sandpile
-
-A `2 x K` pit board can be viewed either as a complete bipartite graph `K_{2,K}` connecting two player rows to `K` pit columns or as a directed `2K`-cycle `C_{2K}`.
-
-- **Complete-bipartite bicycle law (`k2k_every_cycle_is_cut`, `k2k_cycle_gram_zero`, `k2kBicycleSpace_card`, `k2k_lcd_iff_k_eq_one`):** Over `F2`, every binary cycle of `K_{2,K}` is also a cut and pairs to zero with every cycle (`C C^T = 0`). The bicycle space has size `2^(K - 1)` (dimension `5` at `K = 6`) and is trivial only at `K = 1`.
-
-- **Skip-origin prime puncture (`full_ring_stride_two_never_visits_one`, `oware_k6_puncture_prime_11_all_hamiltonian`, `ayo_k6_mod12_and_k5_mod9_orbit_fracture`):** Stride 2 never visits pit 1 on any `2K` ring, and only `4 / 11` strides span `12` pits. Skipping the origin at `K = 6` punctures `12` to prime `11`, giving `10 / 10` full-cycle strides (versus `6 / 8` mod `9` at `K = 5`).
-
-- **Cycle sandpile Smith Normal Form (`tridiagLaplacianDet_eq_succ`, `c12_sandpile_unimodular_P`, `c12_sandpile_unimodular_Q`, `c12_sandpile_smith_normal_form_12`):** Induction proves `det L'(C_{m+1}) = m + 1` for all `m`. Explicit `11 x 11` integer unimodular matrices `P` and `Q` satisfy `P * L'(C_12) * Q = diag(1, ..., 1, 12)`, giving cyclic sandpile order `12`.
-
-### 3. Tchoukaillon solitaire, Broline-Loeb sieve, and Romein-Bal bijections
-
-In *Tchoukaillon*, a single player repeatedly harvests a pit at distance `k` holding `k` seeds, dropping one seed into each closer pit and the last seed into a store at `0`.
-
-- **Inverse sowing and solvability (`tchoukaillonBoard_seed_sum`, `tchoukaillonHarvest_step_inverse`, `tchoukaillonBoard_solvable_in_n_moves`):** Inverse sowing fills the nearest empty pit `k` with `k` seeds while subtracting `1` from pits `1..k-1`. For all `n`, `W(n)` holds `n` seeds, forward harvesting inverts inverse sowing, and `W(n)` clears in `n` moves.
-
-- **Broline-Loeb sieve and pi bracket (`brolineLoebSieve_even_of_ge_two`, `tchoukaillon_simulation_matches_broline_loeb_m1_to_27`, `brolineLoeb_m200_pi_rational_bracket`):** Simulated pit-reach counts match `b(m)` across `m = 1..27` (`b(27) = 240`). Every `b(m)` for `m >= 2` is even, and `b(200) = 12732` gives `200^2 / b(200) = 10000 / 3183` inside `(3141 / 1000, 3142 / 1000)`.
-
-- **Romein-Bal bijections (`romeinBal_counts_S1_to_S4`, `romeinBal_unrank_left_right_inverse_S1_to_S4`, `romeinBal_awari_S48_slice_and_cumulative`):** Certifies two-sided `rank` and `unrank` inverses across all `1,819` twelve-pit boards for `S = 1..4` (`12, 78, 364, 1365`) and evaluates `C(59, 11) = 279,871,768,995` and `C(60, 12) = 1,399,358,844,975`.
+Independent review at original head f51dcea2 reproduced Lean compile/fresh checker, the 90 axiom outputs, three Python modes (22,064 checks; identical JSON 04321343c876…), and 4/4 manifest. The root unit test passed; root verify_all_standalone.py failed 6/8 (HERITAGE-ATLAS, ARABIC-MESH), with identical failures at base a8eb180. This documentation-only correction does not claim a fresh full replay. Legacy Python output keys mentioning Ayo or endgames describe modular counts or the first-capture variant only.
 
 ## Files
 

@@ -1,36 +1,8 @@
 #!/usr/bin/env python3
-"""Independent exact integer verifier for:
-  1. Akan Oware and Yoruba Ayo Sowing & Capture Automaton:
-     - Non-abelian 6-pit and 12-pit skip-origin sowing commutators & seed conservation;
-     - Akan Kroo two-lap Grand Slam seed threshold (22 - pit for pit = 0..5),
-       Grand Slam capture-forfeiture opponent-survival law, and near-slam 10-seed capture;
-     - Complete 12-pit retrograde endgame databases and independent Zermelo-Bellman
-       optimality certificates for S = 1 (12 = 5W / 7L / 0D + pit-5 mandatory-feeding
-       inversion), S = 2 (78 = 24W / 41L / 13D with 11 1-vs-1 chase states + 2 2-vs-0
-       bridge states forming a unique 12-cycle attractor + 1 transient entry), and
-       S = 3 (364 = 121W / 179L / 64D), plus negative certificate-mutation traps.
-  2. Collision with Complete-Bipartite K_{2,K} Binary Bicycle Space & C_12 Sandpile:
-     - Direct F_2 boundary/coboundary Gaussian-elimination verification on K_{2,K}
-       for K = 1..8 confirming C(K_{2,K}) <= C*(K_{2,K}), C C^T = 0 over F_2, and
-       dim_{F_2}(C(K_{2,K}) cap C*(K_{2,K})) = K - 1 (LCD iff K = 1; dim = 5 at K = 6);
-     - Even-ring stride-2 parity trap across K = 1..12 and Akan skip-origin primality
-       puncture Z / 12Z -> Z / 11Z (10 / 10 nontrivial strides Hamiltonian at K = 6 vs
-       4 / 11 on full-ring Ayo mod 12 and 6 / 8 at K = 5 mod 9);
-     - Exact rational Bareiss determinant det L'(C_{2K}) = 2K and explicit 11 x 11
-       unimodular integer Smith Normal Form P * L'(C_12) * Q = diag(1^10, 12).
-  3. Tchoukaillon / Mancala Solitaire, Broline-Loeb Sieve, & Romein-Bal Bijections:
-     - Direct Tchoukaillon inverse-sowing simulation W(n) and forward n-move solitaire
-       harvesting verification across n = 0..250;
-     - Exact match between simulated pit-reach thresholds and the Broline-Loeb ceiling
-       sieve across m = 1..27 (b(27) = 240), evenness 2 | b(m) for m = 2..250, and
-       b(200) = 12732 rational pi bracket 200^2 / b(200) = 10000 / 3183 in
-       (3141 / 1000, 3142 / 1000);
-     - Exhaustive two-sided Romein-Bal stars-and-bars rank/unrank bijection checks across
-       S = 1..5 on 12 pits (12, 78, 364, 1365, 4368 = 6,187 configurations) and exact
-       S = 48 Awari binomial slices C(59, 11) and C(60, 12).
-
-Pure Python stdlib, exact int and Fraction arithmetic only (zero floats), zero bare asserts,
-deterministic byte-identical JSON output across -I -B, -I -O -B, and -I -B -W error.
+"""Exact finite checks for an Oware-inspired first-capture variant, independent
+graph and modular arithmetic, and Tchoukaillon/indexing. Game W/L/D labels
+do not describe tournament match outcomes. No Ayo rules are implemented;
+legacy output field names are retained. See README for scope and references.
 """
 from __future__ import annotations
 
@@ -104,7 +76,7 @@ def mat_mul_int(a: list[list[int]], b: list[list[int]]) -> list[list[int]]:
 
 
 # =============================================================================
-# Pillar 1: Akan Oware & Yoruba Ayo Sowing, Kroo Structure, & S=1,2,3 Endgames
+# Pillar 1: First-capture variant, S=1,2,3 finite certificate checks
 # =============================================================================
 
 def sow_ring_capture_free(board: tuple[int, ...], pit: int) -> tuple[int, ...]:
@@ -245,7 +217,7 @@ def verify_pillar1_oware() -> dict[str, object]:
     nb10_12 = oware_sow(oware_sow(s0_12, 1, 0)[0], 0, 0)[0]
     require(nb01_12 != nb10_12, "12-pit sowing commutator must be non-trivial")
 
-    # 1B. Akan Kroo 22 - pit threshold, Grand Slam forfeiture, & near-slam 10-seed capture
+    # 1B. Specified board sweep threshold and capture forfeiture checks
     kroo_thresholds: list[int] = []
     for pit in range(6):
         found = None

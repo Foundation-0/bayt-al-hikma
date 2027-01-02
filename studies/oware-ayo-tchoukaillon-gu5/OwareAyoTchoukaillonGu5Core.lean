@@ -1,40 +1,25 @@
 /-!
-# Akan Oware, Yoruba Ayo, and Tchoukaillon Sowing Dynamics x Complete-Bipartite Bicycle Rank
+# Oware-inspired first-capture variant, modular arithmetic, and Tchoukaillon
 
-Pure-`Init` Lean 4.37.1 formalization (zero external dependencies, zero `sorry`,
-zero `native_decide`, zero `ofReduceBool`) across three mathematically linked pillars:
+Pure-Init Lean 4.37.1 (90 public theorems). The Oware-inspired automaton
+implements skip-origin sowing, backward 2/3 capture, starvation feeding and
+capture forfeiture. It does not track captured scores or match termination.
+The finite W/L/D labels for S=1,2,3 are for the first-capture reachability
+game: capture availability or no feeding move gives a win if the mover has
+seeds; an empty mover side gives loss. Draw is the residual label, not a match
+draw. Generic certificate uniqueness and infinite-draw theorems are not
+instantiated for the finite board certificates; explicit S=2 cycle checks
+and the stated finite S=3 successor checks are separate results.
 
-- **Pillar 1 (Akan Oware and Yoruba Ayo Sowing & Capture Automaton):**
-  Non-abelian capture-free skip-origin sowing commutator on 6-pit and 12-pit rings,
-  universal symbolic seed-conservation laws, Akan *Kroo* two-lap Grand Slam seed
-  threshold `22 - pit` (`pit = 0..5`) with universal Grand Slam capture-forfeiture
-  opponent-survival law and near-slam 10-seed capture contrast, universal symbolic
-  Zermelo-Bellman retrograde certificate uniqueness and infinite-draw trajectory
-  theorems, and complete kernel-certified 12-pit Akan Oware retrograde endgames for
-  `S = 1` (`12 = 5W / 7L / 0D` + pit-5 mandatory-feeding inversion),
-  `S = 2` (`78 = 24W / 41L / 13D` with `11` 1-vs-1 chase states + `2` 2-vs-0 bridge
-  states forming one unique `12`-cycle attractor + `1` transient entry), and
-  `S = 3` (`364 = 121W / 179L / 64D`).
-
-- **Pillar 2 (Collision with Complete-Bipartite `K_{2,K}` Binary Bicycle Rank & `C_12` Sandpile):**
-  Universal binary cycle-is-cut inclusion `C(K_{2,K}) ⊆ C*(K_{2,K})`, universal vanishing
-  cycle-Gram pairing over `F_2`, exact bicycle cardinality `2^(K - 1)` (dimension `K - 1`,
-  giving `5` at `K = 6` and non-LCD for every `K >= 2`), universal failure of full-ring
-  stride-2 coprimality on every `2K`-pit board, exact Akan skip-origin primality puncture
-  `Z / 12Z -> Z / 11Z` (`10 / 10` nontrivial strides Hamiltonian at `K = 6` vs `4 / 11`
-  on full-ring Ayo mod `12` and `6 / 8` at `K = 5` mod `9`), universal Kirchhoff
-  tridiagonal determinant `det L'(C_{m+1}) = m + 1`, and explicit `11 x 11` unimodular
-  integer Smith Normal Form `P * L'(C_12) * Q = diag(1^10, 12)`.
-
-- **Pillar 3 (Tchoukaillon / Mancala Solitaire, Broline-Loeb Sieve, & Romein-Bal Bijections):**
-  Universal symbolic Tchoukaillon inverse-sowing conservation, forward-harvesting
-  duality, and `n`-move solvability for all `n`, exact match between simulated
-  Tchoukaillon pit-reach thresholds and the Broline-Loeb ceiling sieve across `m = 1..27`,
-  universal symbolic evenness `2 | b(m)` for all `m >= 2`, exact `b(200) = 12732`
-  rational `pi` bracket `200^2 / b(200) = 10000 / 3183 in (3141/1000, 3142/1000)`,
-  and two-sided Romein-Bal stars-and-bars rank/unrank bijections across `S = 1..4`
-  (`12, 78, 364, 1365` states) plus exact `S = 48` Awari binomial slices.
+The K_{2,K} bicycle, modular stride, and cycle matrix results are independent
+mathematical calculations, not consequences of sowing rules. No separate Ayo
+rules are defined. The S=4 Lean rank/unrank check is rank(unrank(r))=r, with
+length/sum checks; both directions are checked for S=1..3. Tchoukaillon
+construction solvability is established, not uniqueness. The C12 Smith
+normal form is a matrix identity, not a formal quotient isomorphism.
+See README for source and exact scope; legacy identifiers are retained.
 -/
+
 
 namespace OwareAyoTchoukaillonGu5
 
@@ -185,7 +170,7 @@ theorem sowRing6_non_abelian_commutator :
 -- Section 2: 12-Pit Akan Oware Automaton, Conservation & Kroo 22-Pit Structure
 -- ============================================================================
 
-/-- Standard 12-pit Akan Oware / Yoruba Ayo board (`p0..p5` = South/P0, `p6..p11` = North/P1). -/
+/-- Twelve-pit board of the Oware-inspired automaton; p0..p5 mover, p6..p11 opponent. No separate Ayo rules. -/
 structure Board12 where
   p0 : Nat
   p1 : Nat
@@ -466,8 +451,7 @@ def minRawKrooSeedsAux (pit : Nat) : Nat → Nat → Option Nat
 def minRawKrooSeeds (pit : Nat) : Option Nat :=
   minRawKrooSeedsAux pit 40 1
 
-/-- Akan *Kroo* `22 - pit` two-lap structure: across `pit = 0..5`, the minimum seed count
-    sweeping `(0, 0, 0, 0, 0, 1)` into `[2, 2, 2, 2, 2, 3]` ending on pit `11` is `22 - pit`. -/
+/-- Finite minimum raw capture sweep in the specified opposing board (0,0,0,0,0,1), pit 0..5. -/
 theorem oware_kroo_min_seeds_22_sub_pit :
     ([0, 1, 2, 3, 4, 5].map minRawKrooSeeds) =
       [some 22, some 21, some 20, some 19, some 18, some 17] := by
@@ -493,7 +477,7 @@ theorem oware_kroo_near_slam_legal_ten_capture :
   decide
 
 -- ============================================================================
--- Section 3: Legal Moves, Universal Zermelo-Bellman Uniqueness & S=1,2,3 Endgames
+-- Section 3: Legal Moves, Abstract Certificate Uniqueness and First-Capture Tables
 -- ============================================================================
 
 /-- Candidate non-empty pit moves `(pit, nextBoard, captured)` for Player 0. -/
@@ -610,9 +594,7 @@ theorem retrograde_win_loss_transfer {α : Type}
             rw [hW2] at hD2
             cases hD2
 
-/-- Universal Zermelo-Bellman Retrograde Uniqueness Theorem: any two valid retrograde
-    certificates on the same game graph assign identical outcomes (`win`/`loss`/`draw`)
-    to every state. -/
+/-- Abstract uniqueness for any two ValidRetrogradeCert certificates; not instantiated for the finite Oware-inspired tables. -/
 theorem retrograde_cert_unique {α : Type}
     {termWin termLoss : α → Bool} {succ : α → List α}
     {out1 out2 : α → GameVal} {rk1 rk2 : α → Nat}
@@ -771,12 +753,11 @@ def PTree.insert {α : Type} : Nat → PTree α → Nat → α → PTree α
     else
       PTree.node val l (PTree.insert d r (idx / 2) v)
 
-/-- Akan Oware endgame terminal-loss predicate (`S in {1, 2, 3}`): P0 holds 0 seeds. -/
+/-- First-capture variant terminal-loss predicate: mover holds no seeds. -/
 def owareTermLoss (b : Board12) : Bool :=
   b.sumP0 == 0
 
-/-- Akan Oware endgame terminal-win predicate (`S in {1, 2, 3}`): P0 holds seeds, and either
-    P1 has 0 seeds with no feeding move, or P0 can capture `>= 2` seeds immediately. -/
+/-- First-capture variant terminal-win predicate: mover holds seeds and either no legal move exists or an immediate capture is available. No captured-score match outcome. -/
 def owareTermWin (b : Board12) : Bool :=
   if b.sumP0 == 0 then false
   else
@@ -919,8 +900,7 @@ theorem oware_S1_solver_matches_certTree :
 theorem oware_endgame_S1_state_count : (statesS 1).length = 12 := by
   decide
 
-/-- `S = 1` Zermelo-Bellman retrograde certificate is valid across all 12 states and
-    partitions them into `5` P0-wins, `7` P0-losses, and `0` draws. -/
+/-- Finite first-capture certificate checks: 12 states, labels 5/7/0, not match outcomes. -/
 theorem oware_endgame_S1_certified_partition :
     checkRetrogradeCertOnList (statesS 1) certTreeS1 = true ∧
       tallyEndgame (statesS 1) certTreeS1 = (5, 7, 0) := by
@@ -947,8 +927,7 @@ theorem oware_S1_pit5_mandatory_feed_inversion :
 theorem oware_endgame_S2_state_count : (statesS 2).length = 78 := by
   decide
 
-/-- `S = 2` Zermelo-Bellman retrograde certificate is valid across all 78 states and
-    partitions them into `24` P0-wins, `41` P0-losses, and `13` infinite-loop draws. -/
+/-- Finite first-capture certificate checks: 78 states, labels 24/41/13, not match outcomes. -/
 theorem oware_endgame_S2_certified_partition :
     checkRetrogradeCertOnList (statesS 2) certTreeS2 = true ∧
       tallyEndgame (statesS 2) certTreeS2 = (24, 41, 13) := by
@@ -1035,15 +1014,13 @@ theorem oware_S2_unique_12cycle_and_transient :
 theorem oware_endgame_S3_state_count : (statesS 3).length = 364 := by
   decide
 
-/-- `S = 3` Zermelo-Bellman retrograde certificate is valid across all 364 states and
-    partitions them into `121` P0-wins, `179` P0-losses, and `64` infinite-loop draws. -/
+/-- Finite first-capture certificate checks: 364 states, labels 121/179/64, not match outcomes. -/
 theorem oware_endgame_S3_certified_partition :
     checkRetrogradeCertOnList (statesS 3) certTreeS3 = true ∧
       tallyEndgame (statesS 3) certTreeS3 = (121, 179, 64) := by
   decide
 
-/-- All `64` infinite-loop draw states of the `S = 3` 12-pit Oware endgame form a closed
-    non-terminal invariant set avoiding every `Loss` transition. -/
+/-- Finite successor-label checks on the 64 draw-labelled states of the S=3 first-capture variant; no match-end convention. -/
 theorem oware_S3_draws_closed_64 :
     let draws := (statesS 3).filter (fun b => (lookupCert certTreeS3 b).1 == GameVal.draw)
     draws.length = 64 ∧
@@ -1266,7 +1243,7 @@ theorem gu5_k2k_bicycle_census_k3_to_k7 :
   decide
 
 -- ============================================================================
--- Section 5: Skip-Origin Prime-11 Puncture vs Ayo Mod-12 & C_12 Sandpile SNF
+-- Section 5: Independent Modular Strides and C_12 Matrix SNF
 -- ============================================================================
 
 /-- Position reached after `steps` hops of stride `2` from pit `0` on a `2K`-pit ring. -/
@@ -1311,8 +1288,7 @@ def strideOrbit (M stride : Nat) : List Nat :=
     | rem + 1, pos => pos :: loop rem ((pos + stride) % M)
   loop M 0
 
-/-- Exact stride-symmetry collision across `K = 3..7` comparing full-ring Ayo (`2K`)
-    against skip-origin punctured Oware (`2K - 1`) and `GU-5` `K_{2,K}` bicycle dimension `K - 1`. -/
+/-- Modular stride census for moduli 2K and 2K-1, K=3..7; independent of game rules. -/
 theorem ayo_vs_oware_hamiltonian_census_k3_to_k7 :
     ([3, 4, 5, 6, 7].map (fun K =>
       (hamiltonianStrideCount (2 * K),
@@ -1326,8 +1302,7 @@ theorem ayo_vs_oware_hamiltonian_census_k3_to_k7 :
      (6, 12, true, 6)] := by
   decide
 
-/-- At `K = 6` (`12`-pit board), Akan skip-origin puncturing shifts `Z / 12Z -> Z / 11Z`,
-    making `10 / 10` nontrivial strides Hamiltonian (`11` distinct pits visited in one cycle). -/
+/-- All ten nonzero strides mod 11 have full modular orbit, not a legal-move theorem. -/
 theorem oware_k6_puncture_prime_11_all_hamiltonian :
     hamiltonianStrideCount 11 = 10 ∧
     ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].all (fun s =>
@@ -1340,9 +1315,7 @@ def distinctOrbitSize (M s : Nat) : Nat :=
   let orb := strideOrbit M s
   (orb.foldl (fun acc x => if acc.contains x then acc else x :: acc) []).length
 
-/-- On full-ring Ayo (`M = 12`, `K = 6`), only `4` of `11` nontrivial strides (`{1, 5, 7, 11}`)
-    visit all `12` pits, while `7` strides fracture into `6`-, `4`-, `3`-, and `2`-cycles;
-    similarly `K = 5` skip-origin (`M = 9`) fractures at strides `3` and `6`. -/
+/-- Exact modular orbit sizes mod 12 and 9; neither computes Ayo nor Oware play. -/
 theorem ayo_k6_mod12_and_k5_mod9_orbit_fracture :
     ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map (distinctOrbitSize 12)) =
       [12, 6, 4, 3, 12, 2, 12, 3, 4, 6, 12] ∧
@@ -1462,7 +1435,7 @@ def tchoukaillonStepAux : Nat → List Nat → List Nat
 def tchoukaillonStep (w : List Nat) : List Nat :=
   tchoukaillonStepAux 1 w
 
-/-- Unique winning Tchoukaillon board `W(n)` for `n` total seeds. -/
+/-- Constructed solvable Tchoukaillon board W(n) with n seeds; uniqueness not proved. -/
 def tchoukaillonBoard : Nat → List Nat
   | 0 => []
   | n + 1 => tchoukaillonStep (tchoukaillonBoard n)
@@ -1822,18 +1795,10 @@ theorem romeinBal_awari_S48_slice_and_cumulative :
   decide
 
 -- ============================================================================
--- Section 7: Master Cross-Pillar Synthesis Theorem
+-- Section 7: Conjunction of Independent Results
 -- ============================================================================
 
-/-- Grand synthesis theorem uniting:
-    (1) non-abelian Akan Oware / Ayo skip-origin sowing, *Kroo* `22 - pit` structure,
-        and certified `S = 1, 2, 3` 12-pit retrograde partitions (`5/7/0`, `24/41/13`
-        with unique `12`-cycle + `1` transient, `121/179/64`);
-    (2) collision with `GU-5` `K_{2,6}` binary bicycle degeneracy (`dim = 5`, `|B| = 32`),
-        skip-origin prime-11 puncture (`10 / 10` Hamiltonian strides vs `4 / 11` mod `12`),
-        and `C_12` abelian sandpile Smith Normal Form `diag(1^10, 12)`; and
-    (3) Tchoukaillon inverse-sowing / forward-harvesting solvability, Broline-Loeb `m = 1..27`
-        equivalence & `10000 / 3183` rational `pi` bracket, and Romein-Bal `S = 1..4` bijections. -/
+/-- Conjunction of finite first-capture label counts, specified sowing and modular/graph computations, matrix identity, solitaire checks and rank-after-unrank checks. No theorem linking these subjects. -/
 theorem oware_ayo_tchoukaillon_gu5_master_closure :
     (sowRing6 (sowRing6 commWitness6 0) 1 ≠ sowRing6 (sowRing6 commWitness6 1) 0) ∧
     (([0, 1, 2, 3, 4, 5].map minRawKrooSeeds) =
