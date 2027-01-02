@@ -1,0 +1,457 @@
+{
+  "benchmark": "bayt_al_hikma_issue43_cross_tradition_shared_invariants",
+  "checks": {
+    "C01_bharatiya_ganita_chakravala_bhavana_madhava": {
+      "bhavana_composition_verified": true,
+      "madhava_R1_R2_R3_exact_telescoping": true,
+      "madhava_R3_n20_bracket_width": "1/5432422100",
+      "madhava_n20_accel_ratio_R0_over_R3": "132498100",
+      "passed": true,
+      "pell_by_discriminant": {
+        "109": {
+          "cf_steps": 29,
+          "chakravala_bhavana_steps": 3,
+          "step_ratio": "29/3",
+          "x_digits": 15
+        },
+        "181": {
+          "cf_steps": 41,
+          "chakravala_bhavana_steps": 3,
+          "step_ratio": "41/3",
+          "x_digits": 19
+        },
+        "313": {
+          "cf_steps": 33,
+          "chakravala_bhavana_steps": 12,
+          "step_ratio": "11/4",
+          "x_digits": 17
+        },
+        "409": {
+          "cf_steps": 41,
+          "chakravala_bhavana_steps": 16,
+          "step_ratio": "41/16",
+          "x_digits": 23
+        },
+        "61": {
+          "cf_steps": 21,
+          "chakravala_bhavana_steps": 1,
+          "step_ratio": "21",
+          "x_digits": 10
+        }
+      },
+      "pell_step_ratio_exact": "33/7",
+      "pell_total_cf_vs_chakravala": [
+        165,
+        35
+      ]
+    },
+    "C02_riyaziyat_tusi_kashi_karaji": {
+      "al_karaji": {
+        "binomial_rows_0_to_12": true,
+        "cubes_gnomon_n1_to_30": true
+      },
+      "al_kashi_sin1deg": {
+        "base60_10_places": [
+          0,
+          1,
+          2,
+          49,
+          43,
+          11,
+          14,
+          44,
+          16,
+          26
+        ],
+        "interval_width": "6.8475e-23",
+        "lipschitz_on_0_to_1_40": "1/400"
+      },
+      "al_tusi_cubic_a3": {
+        "critical_x0": "2",
+        "double_root_c4": true,
+        "max_M_4a3_over_27": "4",
+        "taylor_shift_identity": true,
+        "two_pos_roots_c3": true,
+        "zero_pos_roots_c5": true
+      },
+      "passed": true
+    },
+    "C03_suanxue_wasan_fangcheng_seki_complex_sangaku": {
+      "fangcheng_3x3_det": 12,
+      "fangcheng_6x6_bits_ff_vs_unreduced": [
+        20,
+        98
+      ],
+      "fangcheng_6x6_swell_ratio": "3.8162e+23",
+      "passed": true,
+      "sangaku_complex_descartes_Qi_exact": true,
+      "sangaku_real_quadruples_certified": 31,
+      "seki_quartic_resultant": 2304,
+      "seki_shared_root_resultant": 0
+    },
+    "C04_toan_hoc_dai_thanh_toan_phap_mixed_radix": {
+      "casting_out_9_and_15_exact": true,
+      "frustum_cross_tradition_invariant_cases": 3,
+      "mixed_radix_1mau_in_tac": 1500,
+      "mixed_radix_1sao_in_tac": 150,
+      "parcel_addition_normal_form": [
+        2,
+        2,
+        5,
+        5
+      ],
+      "passed": true,
+      "provenance_distinction": {
+        "attested_scope": "Dai thanh toan phap (1463) surveying/mensuration, Dai Viet mau-sao-thuoc-tac units, counting-rod rules",
+        "folklore_excluded": "boat-displacement elephant-weighing anecdote is popular folklore, not a certified surviving theorem text"
+      }
+    },
+    "C05_reh_aha_rmp_pareto_and_false_position": {
+      "aha_rmp24_exact_solution": "133/8",
+      "double_false_position_affine_exact": true,
+      "passed": true,
+      "ratio_2_over_101_greedy_vs_rmp": "17/2",
+      "rmp_beats_greedy_max_den_count": 7,
+      "rmp_entries_verified": 12,
+      "rmp_vs_greedy_pareto_table": {
+        "2/101": {
+          "greedy_max_den": 5151,
+          "greedy_over_rmp_max_den": "17/2",
+          "greedy_terms": 2,
+          "rmp_max_den": 606,
+          "rmp_terms": 4
+        },
+        "2/11": {
+          "greedy_max_den": 66,
+          "greedy_over_rmp_max_den": "1",
+          "greedy_terms": 2,
+          "rmp_max_den": 66,
+          "rmp_terms": 2
+        },
+        "2/13": {
+          "greedy_max_den": 91,
+          "greedy_over_rmp_max_den": "7/8",
+          "greedy_terms": 2,
+          "rmp_max_den": 104,
+          "rmp_terms": 3
+        },
+        "2/17": {
+          "greedy_max_den": 153,
+          "greedy_over_rmp_max_den": "9/4",
+          "greedy_terms": 2,
+          "rmp_max_den": 68,
+          "rmp_terms": 3
+        },
+        "2/19": {
+          "greedy_max_den": 190,
+          "greedy_over_rmp_max_den": "5/3",
+          "greedy_terms": 2,
+          "rmp_max_den": 114,
+          "rmp_terms": 3
+        },
+        "2/23": {
+          "greedy_max_den": 276,
+          "greedy_over_rmp_max_den": "1",
+          "greedy_terms": 2,
+          "rmp_max_den": 276,
+          "rmp_terms": 2
+        },
+        "2/29": {
+          "greedy_max_den": 435,
+          "greedy_over_rmp_max_den": "15/8",
+          "greedy_terms": 2,
+          "rmp_max_den": 232,
+          "rmp_terms": 4
+        },
+        "2/37": {
+          "greedy_max_den": 703,
+          "greedy_over_rmp_max_den": "19/8",
+          "greedy_terms": 2,
+          "rmp_max_den": 296,
+          "rmp_terms": 3
+        },
+        "2/43": {
+          "greedy_max_den": 946,
+          "greedy_over_rmp_max_den": "22/7",
+          "greedy_terms": 2,
+          "rmp_max_den": 301,
+          "rmp_terms": 4
+        },
+        "2/5": {
+          "greedy_max_den": 15,
+          "greedy_over_rmp_max_den": "1",
+          "greedy_terms": 2,
+          "rmp_max_den": 15,
+          "rmp_terms": 2
+        },
+        "2/53": {
+          "greedy_max_den": 1431,
+          "greedy_over_rmp_max_den": "9/5",
+          "greedy_terms": 2,
+          "rmp_max_den": 795,
+          "rmp_terms": 3
+        },
+        "2/7": {
+          "greedy_max_den": 28,
+          "greedy_over_rmp_max_den": "1",
+          "greedy_terms": 2,
+          "rmp_max_den": 28,
+          "rmp_terms": 2
+        }
+      }
+    },
+    "C06_nikkassu_plimpton322_5smooth_vs_base10_base2": {
+      "historiography_note": "Generating-pair reconstruction follows Neugebauer/Friberg/Robson; pedagogical purpose remains discussed.",
+      "passed": true,
+      "plimpton322_decimal_survival_ratio": "1/15",
+      "plimpton322_rows_verified": 15,
+      "reciprocal_census_1_to_120": {
+        "base10_2_5smooth": 15,
+        "base2_2smooth": 7,
+        "base60_5smooth": 36,
+        "binary_over_base60_ratio": "7/36",
+        "decimal_over_base60_ratio": "5/12"
+      },
+      "terminating_rows_base60_base10_base2": [
+        15,
+        1,
+        1
+      ]
+    },
+    "C07_khipu_yupana_zeckendorf_and_sum_check_parity": {
+      "historiography_note": "Top-cord summation follows Locke/Ascher/Urton; carryless Fibonacci rewrite & fault-localization are modern formal models.",
+      "khipu_grand_sum": 528,
+      "khipu_single_cord_detection_and_group_localization": "24/24",
+      "passed": true,
+      "yupana_local_rewrite_120_pairs_exact": true,
+      "yupana_max_local_rewrites": 13,
+      "yupana_zeckendorf_unique_1_to_250": true
+    },
+    "C08_sona_oware_lusona_billiard_and_z12_sowing": {
+      "lusona_10x10_all_100_match_gcd": true,
+      "lusona_10x10_monolinear_ratio": "63/100",
+      "lusona_bridge_surgery": {
+        "4x6": {
+          "after_loops": 1,
+          "before_loops": 2,
+          "bridges": 1,
+          "segments": 96
+        },
+        "4x8": {
+          "after_loops": 1,
+          "before_loops": 4,
+          "bridges": 3,
+          "segments": 128
+        },
+        "6x9": {
+          "after_loops": 1,
+          "before_loops": 3,
+          "bridges": 2,
+          "segments": 216
+        }
+      },
+      "oware_13seed_origin_skip_pit2": true,
+      "oware_2seed_chase_labeled_period": 12,
+      "oware_48_conservation": true,
+      "oware_grand_slam_protection": true,
+      "passed": true
+    },
+    "C09_quadrivium_anthyphairesis_means_archytas_commas": {
+      "anthyphairesis_sqrt2_sqrt3_sqrt7": {
+        "sqrt2": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "sqrt3": [
+          1,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          1
+        ],
+        "sqrt7": [
+          2,
+          1,
+          1,
+          1,
+          4,
+          1,
+          1,
+          1,
+          4
+        ]
+      },
+      "archytas_superparticular_n1_to_500_no_square": true,
+      "err_12tet_vs_53tet": [
+        "1.3643e-02",
+        "2.0903e-03"
+      ],
+      "passed": true,
+      "pythagorean_comma": "531441/524288",
+      "pythagorean_means_pairs_verified": 190,
+      "syntonic_comma": "81/80",
+      "tet53_beats_12tet_by_gt_6x": true
+    },
+    "C10_issue43_cross_tradition_scoreboard_and_guards": {
+      "core_invariants_preserved_ratio": "1",
+      "issue43_non_overclaim_guards": {
+        "no_language_semantic_superiority_claim": true,
+        "no_universal_invariant_claim": true,
+        "no_unmeasured_neural_compute_claim": true
+      },
+      "passed": true,
+      "scoreboard": [
+        {
+          "algorithmic_residual": "CF/Chakravala=33/7; Madhava_R3_accel=132498100x",
+          "core_invariant_survives": true,
+          "historiography": "ATTESTED_PROCEDURE",
+          "representational_residual": "signed_norm_shortcuts_and_antya_samskara_tail",
+          "tradition": "Bharatiya_Ganita"
+        },
+        {
+          "algorithmic_residual": "al_Kashi_Lipschitz=1/400_per_step_10_sexagesimal_places",
+          "core_invariant_survives": true,
+          "historiography": "ATTESTED_PROCEDURE",
+          "representational_residual": "al_Tusi_derivative_max_4a3_over_27_avoids_complex_Cardano",
+          "tradition": "Riyaziyat"
+        },
+        {
+          "algorithmic_residual": "Fangcheng_6x6_unreduced_swell=3.8162e+23x",
+          "core_invariant_survives": true,
+          "historiography": "ATTESTED_WITH_MODERN_MODEL",
+          "representational_residual": "exact_integer_pivots_and_Qi_complex_Descartes_closure",
+          "tradition": "Suanxue_Tianyuanshu_Wasan"
+        },
+        {
+          "algorithmic_residual": "exact_mod9_mod15_counting_rod_checks",
+          "core_invariant_survives": true,
+          "historiography": "ATTESTED_FOLKLORE_EXCLUDED",
+          "representational_residual": "1sao=150tac_exact_3_5_15_divisibility_lost_in_binary",
+          "tradition": "Toan_Hoc"
+        },
+        {
+          "algorithmic_residual": "single_false_position_1trial_linear_vs_2trial_affine",
+          "core_invariant_survives": true,
+          "historiography": "ATTESTED_PROCEDURE",
+          "representational_residual": "RMP_2/101_max_den_ratio=17/2x_vs_greedy",
+          "tradition": "Reh_Aha"
+        },
+        {
+          "algorithmic_residual": "5smooth_exact_reciprocal_multiplication",
+          "core_invariant_survives": true,
+          "historiography": "ATTESTED_WITH_CONTESTED_PEDAGOGY_NOTED",
+          "representational_residual": "Plimpton322_decimal_survival=1/15; census_120=5/12",
+          "tradition": "Nikkassu"
+        },
+        {
+          "algorithmic_residual": "Zeckendorf_local_rewrites_max=13; Khipu_localization=24/24",
+          "core_invariant_survives": true,
+          "historiography": "ATTESTED_WITH_MODERN_MODEL",
+          "representational_residual": "non_adjacent_uniqueness_and_hierarchical_parity_blind_to_intra_group_cancel",
+          "tradition": "Khipu_Yupana"
+        },
+        {
+          "algorithmic_residual": "g_minus_1_bridge_surgery_restores_Eulerian_tour",
+          "core_invariant_survives": true,
+          "historiography": "ATTESTED_PROCEDURE",
+          "representational_residual": "Lusona_10x10_monolinear=63/100; Oware_origin_skip_and_grand_slam",
+          "tradition": "Sona_Oware_Ayo"
+        },
+        {
+          "algorithmic_residual": "53TET_beats_12TET_comma_gt_6x",
+          "core_invariant_survives": true,
+          "historiography": "ATTESTED_PROCEDURE",
+          "representational_residual": "Archytas_superparticular_irrationality_and_anthyphairesis_unimodularity",
+          "tradition": "Quadrivium_Mathematike"
+        }
+      ],
+      "traditions_scored": 9
+    }
+  },
+  "oracle_discipline": {
+    "all_passed": true,
+    "core_passed": 10,
+    "core_ratio": "1",
+    "core_total": 10,
+    "pure_stdlib_zero_float": true,
+    "score_exact": "1",
+    "trap_ratio": "1",
+    "traps_caught": 8,
+    "traps_total": 8
+  },
+  "payload_sha256_before_self": "f97efa4ac9c10641518ae913f16eed85dfb329b2e197096572b0ee585af69a23",
+  "refs_issue": "Foundation-0/bayt-al-hikma#43",
+  "traps": {
+    "T01_ganita_cf_blowup_and_wrong_sign_R3": {
+      "D61_cf_vs_chakravala_steps": [
+        21,
+        1
+      ],
+      "caught": true,
+      "wrong_sign_R3_error_blowup_factor": "1.3572e+08"
+    },
+    "T02_riyaziyat_tusi_superthreshold_and_kashi_unstable_branch": {
+      "caught": true,
+      "kashi_from_9_over_10_after_5_steps": "5.8859e+04",
+      "tusi_c5_gt_4_zero_pos_roots": true
+    },
+    "T03_wasan_perturbed_real_and_complex_descartes": {
+      "caught": true,
+      "perturbed_complex_lhs_ne_rhs": true,
+      "perturbed_real_Q": "-1"
+    },
+    "T04_toan_hoc_binary_1_3_sao_loss_and_frustum_prism_bias": {
+      "caught": true,
+      "dyadic16_error_on_one_third_sao": "1/196608",
+      "naive_avg_prism_overestimate": "15/2"
+    },
+    "T05_reh_aha_affine_false_position_and_radix_termination_gap": {
+      "caught": true,
+      "denom_3_base60_ok_base10_fail": true,
+      "denom_7_base60_fail": true,
+      "single_false_position_wrong_x": "40/11",
+      "true_x": "5"
+    },
+    "T06_yupana_non_uniqueness_and_khipu_intragroup_cancellation": {
+      "caught": true,
+      "khipu_intragroup_plus5_minus5_silent_bypass": true,
+      "yupana_colliding_encodings_for_3": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    "T07_sona_noncoprime_split_and_oware_skip_omission": {
+      "caught": true,
+      "lusona_4x6_and_6x9_loops": [
+        2,
+        3
+      ],
+      "oware_12seed_landing_true_vs_no_skip": [
+        1,
+        0
+      ]
+    },
+    "T08_quadrivium_whole_tone_bisection_and_pythagorean_comma": {
+      "72_is_perfect_square": false,
+      "caught": true,
+      "pythagorean_comma_excess": "7153/524288"
+    }
+  }
+}
