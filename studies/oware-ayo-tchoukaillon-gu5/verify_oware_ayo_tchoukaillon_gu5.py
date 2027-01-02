@@ -628,7 +628,7 @@ def verify_pillar3_tchoukaillon_romein_bal() -> dict[str, object]:
             cur = tchoukaillon_harvest(cur)
         require(cur == [], f"n-step solitaire clear failed at n={n_test}")
 
-    # 3B. Broline-Loeb sieve equivalence across m = 1..27, universal parity, and m = 200 pi bracket
+    # 3B. Broline-Loeb sieve equivalence across m = 1..27, finite parity checks m = 2..250, and m = 200 pi bracket
     require(max(first_reach.keys()) == 27, f"expected max reached pit 27 at n<=250, got {max(first_reach.keys())}")
     for m in range(1, 28):
         require(m in first_reach, f"missing pit threshold m={m}")

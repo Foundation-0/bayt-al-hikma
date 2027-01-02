@@ -842,7 +842,7 @@ def lookupCert (tree : PTree (GameVal × Nat)) (b : Board12) : GameVal × Nat :=
   | none => (GameVal.draw, 0)
 
 /-- Executable boolean verifier checking every Zermelo-Bellman optimality condition
-    directly on all `Board12` states in `states` (including successor invariance). -/
+    directly on all `Board12` states in `states` (including successor seed-total preservation, not successor membership). -/
 def checkRetrogradeCertOnList (states : List Board12)
     (tree : PTree (GameVal × Nat)) : Bool :=
   states.all (fun b =>
@@ -1326,9 +1326,8 @@ theorem ayo_k6_mod12_and_k5_mod9_orbit_fracture :
 -- Kirchhoff Tridiagonal Cycle-Laplacian Determinant & C_12 Smith Normal Form
 -- ----------------------------------------------------------------------------
 
-/-- Cofactor determinant recurrence `d_m = det L'(C_{m+1})` of the `m x m` reduced
-    cycle Laplacian (`2` on diagonal, `-1` on super/sub-diagonal):
-    `d_0 = 1`, `d_1 = 2`, `d_{m+2} = 2 * d_{m+1} - d_m`. -/
+/-- Scalar recurrence `d_0 = 1`, `d_1 = 2`, `d_{m+2} = 2 * d_{m+1} - d_m`,
+    matching on paper the cofactor expansion of `det L'(C_{m+1})`; that link is not formalized. -/
 def tridiagLaplacianDet : Nat → Int
   | 0 => 1
   | 1 => 2
@@ -1346,9 +1345,8 @@ theorem tridiagLaplacianDet_pair (m : Nat) :
     simp only [tridiagLaplacianDet, ih.1, ih.2]
     omega
 
-/-- Universal Kirchhoff Cycle-Laplacian Determinant Law: for every `m`, the `m x m`
-    reduced Laplacian of the `(m + 1)`-cycle `C_{m+1}` has determinant `m + 1`
-    (specifically `det L'(C_12) = 12` at `m = 11`). -/
+/-- The scalar recurrence `tridiagLaplacianDet m` equals `m + 1`.
+    Its identification with the determinant of the reduced cycle Laplacian is not formalized. -/
 theorem tridiagLaplacianDet_eq_succ (m : Nat) :
     tridiagLaplacianDet m = (m : Int) + 1 :=
   (tridiagLaplacianDet_pair m).1
@@ -1747,8 +1745,8 @@ theorem checkUnrankSlice_add (S r a b : Nat) :
       cases listSum (romeinBalUnrank 12 S r) == S <;>
       cases romeinBalRank (romeinBalUnrank 12 S r) == r <;> rfl
 
-/-- Single-pass indexed two-sided bijection check over `compositions S 12` for `S = 1..3`
-    plus full rank-slice verification for `S = 1..4`. -/
+/-- Despite the legacy name, checks one direction only: rank after unrank,
+    with length and sum, for every rank. -/
 def checkTwoSidedRomeinBal (S : Nat) : Bool :=
   checkUnrankSlice S 0 (binomFast (S + 11) S)
 
@@ -1765,6 +1763,8 @@ theorem romeinBal_unrank_bijection_S4 :
     checkUnrankSlice 4 910 455 = true := by
   decide
 
+/-- Despite the legacy name, S=1..4 checks rank after unrank (with length and sum) only.
+    Both directions appear in `romeinBal_unrank_bijection_S1_to_S3`. -/
 theorem romeinBal_unrank_left_right_inverse_S1_to_S4 :
     ([1, 2, 3, 4].all checkTwoSidedRomeinBal) = true := by
   have h13 := romeinBal_unrank_bijection_S1_to_S3
